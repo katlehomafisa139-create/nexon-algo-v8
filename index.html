@@ -3,35 +3,35 @@
 <head>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07050f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nexon v8">
 <title>Nexon Algo v8 VIP</title>
+<link rel="icon" type="image/png" href="file_00000000cc2c9211a82229545453501a.png">
+<link rel="apple-touch-icon" href="file_00000000cc2c9211a82229545453501a.png">
+<link id="pwaManifest" rel="manifest">
 <style>
-body{margin:0;background:radial-gradient(circle at top,#1a0b2e 0%,#07050f 65%);color:#fff;font-family:system-ui,-apple-system,sans-serif;display:flex;justify-content:center;min-height:100vh}
+body{margin:0;background:linear-gradient(rgba(7,5,15,0.72),rgba(7,5,15,0.85)),url('file_00000000cc2c9211a82229545453501a.png') center/cover fixed no-repeat;color:#fff;font-family:system-ui,-apple-system,sans-serif;display:flex;justify-content:center;min-height:100vh}
 .app{width:100%;max-width:420px;padding:18px;box-sizing:border-box}
-.card{background:rgba(19,12,36,0.92);border:1px solid rgba(168,85,247,0.4);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 8px 30px rgba(139,92,246,0.18)}
+.card{background:rgba(19,12,36,0.82);backdrop-filter:blur(8px);border:1px solid rgba(168,85,247,0.45);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 8px 30px rgba(139,92,246,0.22)}
 .gold{background:linear-gradient(90deg,#fde047,#eab308,#ca8a04);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;letter-spacing:1px}
 .purple-glow{color:#c084fc;text-shadow:0 0 12px rgba(192,132,252,0.7)}
 .btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;font-size:15px;letter-spacing:0.8px;cursor:pointer;margin-top:10px;transition:0.2s}
 .btn-vip{background:linear-gradient(135deg,#9333ea 0%,#6b21a8 50%,#eab308 100%);color:#fff;box-shadow:0 0 20px rgba(168,85,247,0.45)}
 .btn-stop{background:linear-gradient(90deg,#dc2626,#991b1b);color:#fff}
-input,select{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1px solid #581c87;background:#0c0718;color:#fde047;font-weight:600;box-sizing:border-box}
+input,select{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1px solid #581c87;background:rgba(12,7,24,0.9);color:#fde047;font-weight:600;box-sizing:border-box}
 .badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:800;background:linear-gradient(90deg,rgba(234,179,8,0.2),rgba(168,85,247,0.25));border:1px solid #eab308;color:#fde047}
 .row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(168,85,247,0.2);font-size:14px}
 .hidden{display:none}
 .sigbox{background:linear-gradient(135deg,#130926,#1e1106);border:1px solid #eab308;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;box-shadow:0 0 15px rgba(234,179,8,0.2)}
-.logo-ring{width:74px;height:74px;margin:0 auto 8px auto;border-radius:50%;background:radial-gradient(circle,#2e1065,#090514);border:2px solid #eab308;display:flex;align-items:center;justify-content:center;box-shadow:0 0 25px rgba(168,85,247,0.6)}
+.logo-ring{width:82px;height:82px;margin:0 auto 8px auto;border-radius:50%;overflow:hidden;border:2px solid #eab308;box-shadow:0 0 25px rgba(168,85,247,0.7)}
+.logo-ring img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
 <div class="app">
   <div style="text-align:center;margin-bottom:16px">
     <div class="logo-ring">
-      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="1.8">
-        <rect x="4" y="7" width="16" height="12" rx="3" stroke="#c084fc"/>
-        <path d="M12 3v4M8 3h8" stroke="#fde047"/>
-        <circle cx="9" cy="12" r="1.5" fill="#fde047"/>
-        <circle cx="15" cy="12" r="1.5" fill="#fde047"/>
-        <path d="M9 16h6" stroke="#c084fc" stroke-linecap="round"/>
-      </svg>
+      <img src="file_00000000cc2c9211a82229545453501a.png" alt="Nexon v8">
     </div>
     <h2 class="gold" style="margin:2px 0;font-size:24px">NEXON ALGO v8</h2>
     <span class="purple-glow" style="font-size:11px;font-weight:700;letter-spacing:2px">VIP QUANTUM EDITION</span>
@@ -81,6 +81,18 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1p
 </div>
 
 <script>
+const appUrl = "https://github.io";
+const manifest = {
+  name: "Nexon Algo v8 VIP",
+  short_name: "Nexon v8",
+  start_url: appUrl,
+  display: "standalone",
+  background_color: "#07050f",
+  theme_color: "#07050f",
+  icons: [{ src: appUrl + "file_00000000cc2c9211a82229545453501a.png", sizes: "512x512", type: "image/png" }]
+};
+document.getElementById('pwaManifest').setAttribute('href', 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest)));
+
 let running = false;
 const pairs = [
   {n:'T100 (US Tech 100)', t:'NQ=F', d:2},
@@ -154,3 +166,4 @@ async function scanLive() {
 </script>
 </body>
 </html>
+
