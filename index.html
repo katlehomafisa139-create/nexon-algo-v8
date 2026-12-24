@@ -1,60 +1,38 @@
 <!DOCTYPE html>
 <html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-body{background:#000;margin:0;font-family:Arial;color:white}
-.app{max-width:390px;margin:auto;background:radial-gradient(circle at top,#1a001a,#050005);min-height:100vh;padding:15px;border-radius:25px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;letter-spacing:2px;font-size:18px}
-.logo span{color:#FFD700}
-.logo small{display:block;font-size:8px;letter-spacing:3px;color:#aaa;font-weight:400}
-.active{background:#0a3d1e;border:1px solid #00ff88;color:#00ff88;font-size:10px;padding:6px 12px;border-radius:20px;font-weight:700}
-.row{display:flex;justify-content:space-between;margin-top:20px}
-.row b{font-size:10px;letter-spacing:2px;color:#FFD700}
-.platform{background:#0a3d1e;border:1px solid #00ff88;color:#00ff88;font-size:9px;padding:8px 12px;border-radius:20px;text-align:center;line-height:1.2}
-.robot{margin:20px auto;text-align:center}
-.robot img{width:240px;height:240px;object-fit:cover;border-radius:50%;border:3px solid #FFD700;box-shadow:0 0 40px #FFD700,0 0 60px #a100ff}
-.robot h3{letter-spacing:4px;font-size:12px;margin:10px 0 0}
-.btns{display:flex;gap:10px;margin-top:15px}
-.start{flex:1;background:#FF2D55;border:none;color:white;padding:14px;border-radius:12px;font-weight:900}
-.stop{flex:1;background:#222;border:1px solid #444;color:white;padding:14px;border-radius:12px;font-weight:900}
-.add{margin-top:12px;background:#1a1a2e;border:1px solid #FFD700;padding:14px;border-radius:12px}
-.add b{letter-spacing:1px}
-.add small{color:#aaa;font-size:10px}
-.status{margin-top:20px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:1px;color:#aaa}
-.box{background:#111;padding:12px;border-radius:12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center}
-.box b{font-size:14px}
-.nav{display:flex;justify-content:space-around;margin-top:25px;color:#888;font-size:10px;text-align:center}
-.nav b{color:white}
-</style>
-</head>
-<body>
-<div class="app">
-  <div class="top">
-    <div class="logo">NEXON <span>ALGO</span> <small>TRADING ROBOT • v8</small></div>
-    <div class="active">● STATUS: ACTIVE</div>
+<head><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body style="background:black;color:white;font-family:Arial;padding:15px">
+<h2>NEXON <span style="color:gold">ALGO v8</span> <span style="color:#00ff88;font-size:12px">● LIVE</span></h2>
+
+<div style="background:#111;border:1px solid gold;border-radius:15px;padding:15px">
+  <small style="color:#aaa">TRADING ACCOUNT • <span id="acc">CONNECTING...</span></small>
+  <h1 id="bal">$1,000.00</h1>
+  <div style="display:flex;justify-content:space-between">
+    <div>XAUUSD<br><b id="gold" style="color:gold">Loading...</b></div>
+    <div>Floating P/L<br><b id="pl" style="color:#00ff88">+$0.00</b></div>
   </div>
-
-  <div class="row"><b>AUTONOMOUS ROBOT<br>INTERFACE</b><div class="platform">PLATFORM<br>ACTIVE</div></div>
-
-  <div class="robot">
-    <!-- Replace this link with your robot image -->
-    <img src="https://i.imgur.com/8QZxYqY.png">
-    <h3>NEXON ROBOT CORE</h3>
-  </div>
-
-  <div class="btns">
-    <button class="start" onclick="alert('Robot Started')">▶ START ROBOT</button>
-    <button class="stop" onclick="alert('Robot Stopped')">■ STOP ROBOT</button>
-  </div>
-
-  <div class="add"><b>+ ADD ROBOT</b><br><small>ACTIVATE YOUR ROBOT ACCESS</small></div>
-
-  <div class="status"><span>ROBOT STATUS</span><span style="color:#00ff88">● PLATFORM ACTIVE</span></div>
-  <div class="box"><div>EXECUTION<br><b>Standby</b></div><div>XAUUSD<br><b style="color:#FFD700">LIVE</b></div></div>
-
-  <div class="nav"><div>🏠<br><b>HOME</b></div><div>⚙️<br>SETTINGS</div></div>
 </div>
+
+<button onclick="startBot()" style="width:100%;background:#FF2D55;color:white;padding:15px;border:none;border-radius:12px;margin-top:15px;font-weight:900">▶ START ROBOT</button>
+<p id="status" style="text-align:center;color:#aaa">Robot: Stopped</p>
+
+<script>
+let startPrice = 0;
+async function getGold(){
+  try{
+    let r = await fetch('https://data-asg.goldprice.org/dbXRates/USD');
+    let d = await r.json();
+    let price = d.items[0].curr + ' ' + d.items[0].xauPrice;
+    document.getElementById('gold').innerText = d.items[0].xauPrice.toFixed(2);
+    if(startPrice===0) startPrice = d.items[0].xauPrice;
+    let profit = (d.items[0].xauPrice - startPrice) * 10;
+    document.getElementById('pl').innerText = (profit>=0?'+$':'-$') + Math.abs(profit).toFixed(2);
+    document.getElementById('acc').innerText = 'DEMO • 12345678';
+  }catch(e){ document.getElementById('gold').innerText='Check internet'; }
+}
+setInterval(getGold, 3000);
+getGold();
+function startBot(){ document.getElementById('status').innerText='Robot: RUNNING ✅'; startPrice=0; alert('Robot Started - Now watching LIVE Gold'); }
+</script>
 </body>
 </html>
