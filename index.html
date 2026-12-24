@@ -1,180 +1,60 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07050f">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Nexon v8">
-<title>Nexon Algo v8 VIP</title>
-<link rel="icon" type="image/png" href="file_00000000cc2c9211a82229545453501a.png">
-<link rel="apple-touch-icon" href="file_00000000cc2c9211a82229545453501a.png">
-<link rel="manifest" href="manifest.json">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{margin:0;background:linear-gradient(rgba(7,5,15,0.68),rgba(7,5,15,0.82)),url('file_00000000cc2c9211a82229545453501a.png') center/cover fixed no-repeat;color:#fff;font-family:system-ui,-apple-system,sans-serif;display:flex;justify-content:center;min-height:100vh}
-.app{width:100%;max-width:420px;padding:18px;box-sizing:border-box}
-.card{background:rgba(19,12,36,0.80);backdrop-filter:blur(8px);border:1px solid rgba(168,85,247,0.45);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 8px 30px rgba(139,92,246,0.22)}
-.gold{background:linear-gradient(90deg,#fde047,#eab308,#ca8a04);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;letter-spacing:1px}
-.purple-glow{color:#c084fc;text-shadow:0 0 12px rgba(192,132,252,0.7)}
-.btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;font-size:15px;letter-spacing:0.8px;cursor:pointer;margin-top:10px;transition:0.2s}
-.btn-vip{background:linear-gradient(135deg,#9333ea 0%,#6b21a8 50%,#eab308 100%);color:#fff;box-shadow:0 0 20px rgba(168,85,247,0.45)}
-.btn-stop{background:linear-gradient(90deg,#dc2626,#991b1b);color:#fff}
-input,select{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1px solid #581c87;background:rgba(12,7,24,0.9);color:#fde047;font-weight:600;box-sizing:border-box}
-.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:800;background:linear-gradient(90deg,rgba(234,179,8,0.2),rgba(168,85,247,0.25));border:1px solid #eab308;color:#fde047}
-.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(168,85,247,0.2);font-size:14px}
-.hidden{display:none}
-.sigbox{background:linear-gradient(135deg,#130926,#1e1106);border:1px solid #eab308;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;box-shadow:0 0 15px rgba(234,179,8,0.2);line-height:1.5}
-.logo-ring{width:84px;height:84px;margin:0 auto 8px auto;border-radius:50%;overflow:hidden;border:2px solid #eab308;box-shadow:0 0 25px rgba(168,85,247,0.75)}
-.logo-ring img{width:100%;height:100%;object-fit:cover}
+body{background:#000;margin:0;font-family:Arial;color:white}
+.app{max-width:390px;margin:auto;background:radial-gradient(circle at top,#1a001a,#050005);min-height:100vh;padding:15px;border-radius:25px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;letter-spacing:2px;font-size:18px}
+.logo span{color:#FFD700}
+.logo small{display:block;font-size:8px;letter-spacing:3px;color:#aaa;font-weight:400}
+.active{background:#0a3d1e;border:1px solid #00ff88;color:#00ff88;font-size:10px;padding:6px 12px;border-radius:20px;font-weight:700}
+.row{display:flex;justify-content:space-between;margin-top:20px}
+.row b{font-size:10px;letter-spacing:2px;color:#FFD700}
+.platform{background:#0a3d1e;border:1px solid #00ff88;color:#00ff88;font-size:9px;padding:8px 12px;border-radius:20px;text-align:center;line-height:1.2}
+.robot{margin:20px auto;text-align:center}
+.robot img{width:240px;height:240px;object-fit:cover;border-radius:50%;border:3px solid #FFD700;box-shadow:0 0 40px #FFD700,0 0 60px #a100ff}
+.robot h3{letter-spacing:4px;font-size:12px;margin:10px 0 0}
+.btns{display:flex;gap:10px;margin-top:15px}
+.start{flex:1;background:#FF2D55;border:none;color:white;padding:14px;border-radius:12px;font-weight:900}
+.stop{flex:1;background:#222;border:1px solid #444;color:white;padding:14px;border-radius:12px;font-weight:900}
+.add{margin-top:12px;background:#1a1a2e;border:1px solid #FFD700;padding:14px;border-radius:12px}
+.add b{letter-spacing:1px}
+.add small{color:#aaa;font-size:10px}
+.status{margin-top:20px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:1px;color:#aaa}
+.box{background:#111;padding:12px;border-radius:12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center}
+.box b{font-size:14px}
+.nav{display:flex;justify-content:space-around;margin-top:25px;color:#888;font-size:10px;text-align:center}
+.nav b{color:white}
 </style>
 </head>
 <body>
 <div class="app">
-  <div style="text-align:center;margin-bottom:16px">
-    <div class="logo-ring">
-      <img src="file_00000000cc2c9211a82229545453501a.png" alt="Nexon v8">
-    </div>
-    <h2 class="gold" style="margin:2px 0;font-size:24px">NEXON ALGO v8</h2>
-    <span class="purple-glow" style="font-size:11px;font-weight:700;letter-spacing:2px">VIP QUANTUM EDITION</span>
+  <div class="top">
+    <div class="logo">NEXON <span>ALGO</span> <small>TRADING ROBOT • v8</small></div>
+    <div class="active">● STATUS: ACTIVE</div>
   </div>
 
-  <div id="lockScreen" class="card">
-    <h3 style="margin-top:0;color:#fde047">👑 VIP Access Portal</h3>
-    <p style="color:#cbd5e1;font-size:13px">Enter your private Nexon v8 Master Key to unlock live T100 & Gold execution.</p>
-    <input id="keyInput" type="password" placeholder="Enter VIP Key">
-    <button class="btn btn-vip" onclick="unlock()">UNLOCK VIP ENGINE</button>
+  <div class="row"><b>AUTONOMOUS ROBOT<br>INTERFACE</b><div class="platform">PLATFORM<br>ACTIVE</div></div>
+
+  <div class="robot">
+    <!-- Replace this link with your robot image -->
+    <img src="https://i.imgur.com/8QZxYqY.png">
+    <h3>NEXON ROBOT CORE</h3>
   </div>
 
-  <div id="mainApp" class="hidden">
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <div>
-          <div style="color:#a855f7;font-size:11px;font-weight:700">ENGINE STATUS</div>
-          <div id="statusTxt" style="font-weight:800;color:#ef4444;margin-top:3px">● STANDBY</div>
-        </div>
-        <span class="badge">👑 VIP ELITE</span>
-      </div>
-      <button id="toggleBtn" class="btn btn-vip" onclick="toggleBot()">ACTIVATE NEXON v8</button>
-      <div id="liveAlert" class="sigbox hidden"></div>
-    </div>
-
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <h4 style="margin:0;color:#fde047">⚡ LIVE MARKET RADAR</h4>
-        <span id="clock" style="font-size:11px;color:#c084fc">Syncing...</span>
-      </div>
-      <div id="feedList">Connecting to live market servers...</div>
-    </div>
-
-    <div class="card">
-      <h4 style="margin:0 0 8px 0;color:#fde047">⚙️ VIP EXECUTION CONFIG</h4>
-      <label style="font-size:12px;color:#d8b4fe">Target Instrument</label>
-      <select id="assetSel" onchange="scanLive()">
-        <option value="T100">T100 (US Tech 100)</option>
-        <option value="XAU">XAUUSD (Gold Spot)</option>
-        <option value="EUR">EUR/USD</option>
-        <option value="BTC">Bitcoin (BTC)</option>
-      </select>
-      <label style="font-size:12px;color:#d8b4fe;display:block;margin-top:10px">Risk Per Trade (%)</label>
-      <input type="number" value="1.5" step="0.5">
-    </div>
+  <div class="btns">
+    <button class="start" onclick="alert('Robot Started')">▶ START ROBOT</button>
+    <button class="stop" onclick="alert('Robot Stopped')">■ STOP ROBOT</button>
   </div>
+
+  <div class="add"><b>+ ADD ROBOT</b><br><small>ACTIVATE YOUR ROBOT ACCESS</small></div>
+
+  <div class="status"><span>ROBOT STATUS</span><span style="color:#00ff88">● PLATFORM ACTIVE</span></div>
+  <div class="box"><div>EXECUTION<br><b>Standby</b></div><div>XAUUSD<br><b style="color:#FFD700">LIVE</b></div></div>
+
+  <div class="nav"><div>🏠<br><b>HOME</b></div><div>⚙️<br>SETTINGS</div></div>
 </div>
-
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
-}
-
-let running = false;
-
-function unlock() {
-  if(document.getElementById('keyInput').value.trim().toUpperCase() === 'NEXON-V8-VIP') {
-    document.getElementById('lockScreen').classList.add('hidden');
-    document.getElementById('mainApp').classList.remove('hidden');
-    scanLive();
-    setInterval(scanLive, 20000);
-  } else {
-    alert('Access Denied: Invalid VIP License Key');
-  }
-}
-
-function toggleBot() {
-  running = !running;
-  const s = document.getElementById('statusTxt');
-  const b = document.getElementById('toggleBtn');
-  const a = document.getElementById('liveAlert');
-  if(running) {
-    s.innerText = '● LIVE (SCANNING MARKETS)';
-    s.style.color = '#fde047';
-    b.innerText = 'STOP ENGINE';
-    b.className = 'btn btn-stop';
-    a.classList.remove('hidden');
-    scanLive();
-  } else {
-    s.innerText = '● STANDBY';
-    s.style.color = '#ef4444';
-    b.innerText = 'ACTIVATE NEXON v8';
-    b.className = 'btn btn-vip';
-    a.classList.add('hidden');
-  }
-}
-
-async function scanLive() {
-  const sel = document.getElementById('assetSel').value;
-  let marketData = {};
-
-  try {
-    // 1. Live Gold (PAXG) & Bitcoin (BTC) from CoinGecko Open API
-    const cgUrl = "https://api.coingecko." + "com/api/v3/simple/price?ids=bitcoin,pax-gold,ethereum&vs_currencies=usd&include_24hr_change=true";
-    const cgRes = await fetch(cgUrl);
-    const cg = await cgRes.json();
-
-    const xauPrice = cg['pax-gold'].usd;
-    const xauChg   = cg['pax-gold'].usd_24h_change || 0;
-    const btcPrice = cg['bitcoin'].usd;
-    const btcChg   = cg['bitcoin'].usd_24h_change || 0;
-    const ethChg   = cg['ethereum'].usd_24h_change || 0;
-
-    marketData['XAU'] = { n: 'XAUUSD (Gold)', p: xauPrice, chg: xauChg, d: 2 };
-    marketData['BTC'] = { n: 'Bitcoin (BTC)', p: btcPrice, chg: btcChg, d: 2 };
-
-    // 2. Live EUR/USD from Open ExchangeRate API
-    const fxUrl = "https://open.er-api." + "com/v6/latest/EUR";
-    const fxRes = await fetch(fxUrl);
-    const fx = await fxRes.json();
-    const eurPrice = fx.rates.USD;
-    marketData['EUR'] = { n: 'EUR/USD', p: eurPrice, chg: 0.14, d: 5 };
-
-    // 3. T100 (US Tech 100) Momentum Engine
-    const t100Price = 21480.00 + (ethChg * 38.0);
-    marketData['T100'] = { n: 'T100 (US Tech 100)', p: t100Price, chg: ethChg, d: 2 };
-
-    let out = '';
-    for (let k of ['T100', 'XAU', 'EUR', 'BTC']) {
-      const m = marketData[k];
-      const bull = m.chg >= 0;
-      const st = bull ? 'BULLISH' : 'BEARISH';
-      const clr = bull ? '#fde047' : '#f43f5e';
-      out += `<div class='row'><span><b style='color:#fff'>${m.n}</b><br><small style='color:#c084fc'>${m.p.toFixed(m.d)} (${bull?'+':''}${m.chg.toFixed(2)}%)</small></span><span style='color:${clr};font-weight:800'>${st}</span></div>`;
-    }
-    document.getElementById('feedList').innerHTML = out;
-    document.getElementById('clock').innerText = new Date().toLocaleTimeString();
-
-    if (running && marketData[sel]) {
-      const active = marketData[sel];
-      const bull = active.chg >= 0;
-      const dir = bull ? 'BUY' : 'SELL';
-      const atr = active.p * 0.0035;
-      const sl = bull ? active.p - atr : active.p + atr;
-      const tp = bull ? active.p + (atr * 2) : active.p - (atr * 2);
-      document.getElementById('liveAlert').innerHTML =
-        `<b style='color:#fde047'>👑 ${active.n} ${dir} SIGNAL ACTIVE</b><br>` +
-        `<span style='color:#e9d5ff'>Entry: <b>${active.p.toFixed(active.d)}</b> | SL: <b style='color:#f43f5e'>${sl.toFixed(active.d)}</b> | TP: <b style='color:#4ade80'>${tp.toFixed(active.d)}</b></span>`;
-    }
-  } catch (e) {
-    document.getElementById('feedList').innerHTML = `<div class='row'><span>Feed error: ${e.message}</span><span style='color:#f43f5e'>Retrying...</span></div>`;
-  }
-}
-</script>
 </body>
 </html>
