@@ -1,0 +1,17 @@
+{
+  "name": "Nexon Algo v8 VIP",
+  "short_name": "Nexon v8",
+  "start_url": "/nexon-algo-v8/",
+  "scope": "/nexon-algo-v8/",
+  "display": "standalone",
+  "background_color": "#07050f",
+  "theme_color": "#07050f",
+  "icons": [
+    {
+      "src": "file_00000000cc2c9211a82229545453501a.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
