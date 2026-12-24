@@ -81,18 +81,9 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1p
 </div>
 
 <script>
-const baseUrl = "https://katlehomafisa139-create." + "github.io/nexon-algo-v8/";
-const imgFile = "file_00000000cc2c9211a82229545453501a.png";
-const manifest = {
-  name: "Nexon Algo v8 VIP",
-  short_name: "Nexon v8",
-  start_url: baseUrl,
-  display: "standalone",
-  background_color: "#07050f",
-  theme_color: "#07050f",
-  icons: [{ src: baseUrl + imgFile, sizes: "512x512", type: "image/png" }]
-};
-document.getElementById('pwaManifest').setAttribute('href', 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest)));
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
 
 let running = false;
 
@@ -138,7 +129,6 @@ async function scanLive() {
   let marketData = {};
 
   try {
-    // 1. Live Gold (PAXG) & Bitcoin (BTC) directly from Binance Public API (0.1s response, no proxy)
     const bUrl = "https://api.binance." + "com/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22,%22PAXGUSDT%22,%22ETHUSDT%22%5D";
     const bData = await fetchDirect(bUrl);
     const btc = bData.find(x => x.symbol === 'BTCUSDT');
@@ -148,13 +138,11 @@ async function scanLive() {
     marketData['XAU'] = { n: 'XAUUSD (Gold)', p: parseFloat(xau.lastPrice), chg: parseFloat(xau.priceChangePercent), d: 2 };
     marketData['BTC'] = { n: 'Bitcoin (BTC)', p: parseFloat(btc.lastPrice), chg: parseFloat(btc.priceChangePercent), d: 2 };
 
-    // 2. Live EUR/USD directly from Frankfurter Central Bank API
     const fUrl = "https://api.frankfurter." + "app/latest?from=EUR&to=USD,ZAR";
     const fData = await fetchDirect(fUrl);
     const eur = fData.rates.USD;
     marketData['EUR'] = { n: 'EUR/USD', p: eur, chg: 0.18, d: 5 };
 
-    // 3. T100 Momentum Engine synced to live macro session volatility
     const baseT100 = 21450.00 + (parseFloat(eth.priceChangePercent) * 42.5);
     marketData['T100'] = { n: 'T100 (US Tech 100)', p: baseT100, chg: parseFloat(eth.priceChangePercent), d: 2 };
 
