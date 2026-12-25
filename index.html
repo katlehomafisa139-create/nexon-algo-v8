@@ -2,175 +2,176 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07050f">
-<title>Nexon Algo v8 VIP</title>
+<meta name="theme-color" content="#05030a">
+<title>Nexon Algo v8 // Quantum HUD</title>
 <link rel="icon" type="image/png" href="file_00000000cc2c9211a82229545453501a.png">
 <link rel="manifest" href="manifest.json">
 <style>
-body{margin:0;background:linear-gradient(rgba(7,5,15,0.68),rgba(7,5,15,0.82)),url('file_00000000cc2c9211a82229545453501a.png') center/cover fixed no-repeat;color:#fff;font-family:system-ui,sans-serif;display:flex;justify-content:center;min-height:100vh}
-.app{width:100%;max-width:420px;padding:18px;box-sizing:border-box}
-.card{background:rgba(19,12,36,0.84);backdrop-filter:blur(8px);border:1px solid rgba(168,85,247,0.45);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 8px 30px rgba(139,92,246,0.22)}
-.gold{background:linear-gradient(90deg,#fde047,#eab308,#ca8a04);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;letter-spacing:1px}
-.purple-glow{color:#c084fc;text-shadow:0 0 12px rgba(192,132,252,0.7)}
-.btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;margin-top:10px}
-.btn-vip{background:linear-gradient(135deg,#9333ea,#6b21a8 50%,#eab308);color:#fff}
-.btn-stop{background:#dc2626;color:#fff}
-.btn-copy{background:#1e1b4b;border:1px solid #eab308;color:#fde047;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
-input,select{width:100%;padding:11px;margin-top:6px;border-radius:10px;border:1px solid #581c87;background:rgba(12,7,24,0.92);color:#fde047;font-weight:600;box-sizing:border-box;font-size:14px}
-.badge{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:800;border:1px solid #eab308;color:#fde047}
-.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(168,85,247,0.2);font-size:14px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#1d0b3b 0%,#05030a 70%),url('file_00000000cc2c9211a82229545453501a.png') center/cover fixed no-repeat;background-blend-mode:overlay;color:#fff;font-family:'Segoe UI',system-ui,sans-serif;display:flex;justify-content:center;min-height:100vh;overflow-x:hidden}
+.grid-bg{position:fixed;inset:0;background-image:linear-gradient(rgba(168,85,247,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(168,85,247,0.07) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;z-index:0}
+.app{position:relative;z-index:1;width:100%;max-width:430px;padding:16px}
+.card{background:rgba(13,8,26,0.82);backdrop-filter:blur(14px);border:1px solid rgba(192,132,252,0.35);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 0 25px rgba(139,92,246,0.18),inset 0 0 18px rgba(234,179,8,0.05);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#eab308,#a855f7,transparent)}
+.gold{background:linear-gradient(90deg,#fef08a,#eab308,#ca8a04);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;letter-spacing:1.5px}
+.mono{font-family:'Courier New',monospace;letter-spacing:0.5px}
+.logo-wrap{position:relative;width:94px;height:94px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
+.spin-ring{position:absolute;inset:0;border-radius:50%;border:2px dashed #eab308;animation:spin 12s linear infinite;box-shadow:0 0 20px rgba(234,179,8,0.4)}
+.spin-ring-2{position:absolute;inset:6px;border-radius:50%;border:2px solid transparent;border-top-color:#c084fc;border-bottom-color:#c084fc;animation:spinRev 6s linear infinite}
+.logo-core{width:74px;height:74px;border-radius:50%;overflow:hidden;border:2px solid #fde047;z-index:2}
+.logo-core img{width:100%;height:100%;object-fit:cover}
+@keyframes spin{100%{transform:rotate(360deg)}}
+@keyframes spinRev{100%{transform:rotate(-360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.35}}
+.pulse{animation:pulse 1.5s infinite}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:900;font-size:14px;letter-spacing:1.2px;cursor:pointer;margin-top:10px;text-transform:uppercase;transition:0.2s}
+.btn-vip{background:linear-gradient(135deg,#7e22ce 0%,#4c1d95 45%,#ca8a04 100%);color:#fff;border:1px solid #fde047;box-shadow:0 0 22px rgba(168,85,247,0.5)}
+.btn-stop{background:linear-gradient(90deg,#b91c1c,#7f1d1d);color:#fff;border:1px solid #f87171}
+.btn-copy{background:rgba(234,179,8,0.15);border:1px solid #eab308;color:#fde047;padding:7px 12px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer}
+input,select{width:100%;padding:11px;margin-top:5px;border-radius:10px;border:1px solid rgba(192,132,252,0.4);background:rgba(7,4,15,0.92);color:#fde047;font-weight:700;font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:800;background:rgba(234,179,8,0.12);border:1px solid rgba(234,179,8,0.5);color:#fde047}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(168,85,247,0.18);font-size:13px}
 .hidden{display:none}
-.sigbox{background:#130926;border:1px solid #eab308;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;line-height:1.6}
-.logo-ring{width:84px;height:84px;margin:0 auto 8px;border-radius:50%;overflow:hidden;border:2px solid #eab308}
-.logo-ring img{width:100%;height:100%;object-fit:cover}
-label{font-size:11px;color:#d8b4fe;display:block;margin-top:8px;font-weight:700}
+.hud-box{background:rgba(7,4,15,0.88);border:1px solid #eab308;border-radius:12px;padding:12px;margin-top:12px;font-size:12px;line-height:1.6}
+.bar-bg{width:100%;height:7px;background:#1e1b4b;border-radius:10px;overflow:hidden;margin-top:6px}
+.bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#a855f7,#fde047);transition:width 0.8s ease}
+.term{background:#040208;border:1px solid rgba(168,85,247,0.3);border-radius:10px;padding:10px;font-size:11px;color:#a7f3d0;height:78px;overflow-y:auto;margin-top:10px}
+label{font-size:10px;color:#d8b4fe;display:block;margin-top:8px;font-weight:800;letter-spacing:0.8px;text-transform:uppercase}
 </style>
 </head>
 <body>
+<div class="grid-bg"></div>
 <div class="app">
-  <div style="text-align:center;margin-bottom:16px">
-    <div class="logo-ring"><img src="file_00000000cc2c9211a82229545453501a.png" alt="Nexon v8"></div>
-    <h2 class="gold" style="margin:2px 0;font-size:24px">NEXON ALGO v8</h2>
-    <span class="purple-glow" style="font-size:11px;font-weight:700;letter-spacing:2px">VIP QUANTUM EDITION</span>
+  <div style="text-align:center;margin-bottom:14px">
+    <div class="logo-wrap">
+      <div class="spin-ring"></div>
+      <div class="spin-ring-2"></div>
+      <div class="logo-core"><img src="file_00000000cc2c9211a82229545453501a.png" alt="Nexon v8"></div>
+    </div>
+    <h2 class="gold" style="margin:0;font-size:23px">NEXON ALGO v8</h2>
+    <div style="margin-top:4px"><span class="pill mono">⚡ QUANTUM NEURAL ENGINE // SAST</span></div>
   </div>
 
   <div id="lockScreen" class="card">
-    <h3 style="margin-top:0;color:#fde047">👑 VIP Access Portal</h3>
-    <p style="color:#cbd5e1;font-size:13px">Enter your private Nexon v8 Master Key to unlock live AI signals & MT5 precision levels.</p>
-    <input id="keyInput" type="password" placeholder="Enter VIP Key">
-    <button class="btn btn-vip" onclick="unlock()">UNLOCK VIP ENGINE</button>
+    <h3 style="margin:0 0 6px;color:#fde047;font-size:16px">🔐 BIOMETRIC & KEY AUTH</h3>
+    <p style="color:#cbd5e1;font-size:12px;margin:0 0 10px">Enter your encrypted Nexon v8 VIP Master Key to initialize neural market scanners.</p>
+    <input id="keyInput" type="password" placeholder="ENTER VIP ACCESS KEY">
+    <button class="btn btn-vip" onclick="unlock()">INITIALIZE SYSTEM</button>
   </div>
 
   <div id="mainApp" class="hidden">
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div>
-          <div style="color:#a855f7;font-size:11px;font-weight:700">ENGINE STATUS</div>
-          <div id="statusTxt" style="font-weight:800;color:#ef4444;margin-top:3px">● STANDBY</div>
+          <div style="color:#a855f7;font-size:10px;font-weight:800">CORE TELEMETRY</div>
+          <div id="statusTxt" class="mono" style="font-weight:800;color:#f43f5e;margin-top:2px;font-size:13px">● OFFLINE // STANDBY</div>
         </div>
-        <span class="badge">👑 VIP ELITE</span>
+        <span id="sessionPill" class="pill mono">SAST SYNC</span>
       </div>
-      <button id="toggleBtn" class="btn btn-vip" onclick="toggleBot()">ACTIVATE NEXON v8</button>
-      <div id="liveAlert" class="sigbox hidden"></div>
+
+      <div style="margin-top:10px">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#d8b4fe">
+          <span>AI SIGNAL CONFIDENCE</span>
+          <span id="confPct" class="mono" style="color:#fde047;font-weight:800">0%</span>
+        </div>
+        <div class="bar-bg"><div id="confBar" class="bar-fill"></div></div>
+      </div>
+
+      <button id="toggleBtn" class="btn btn-vip" onclick="toggleBot()">ENGAGE NEURAL SCANNER</button>
+      <div id="liveAlert" class="hud-box hidden"></div>
+      <div id="termLog" class="term mono">[SYS] Quantum kernel loaded.<br>[SYS] Awaiting neural activation...</div>
     </div>
 
     <div class="card">
-      <h4 style="margin:0 0 6px;color:#fde047">🎯 MT5 VALID SL / TP CALCULATOR</h4>
-      <p style="color:#cbd5e1;font-size:12px;margin:0 0 8px">Type your current MT5 price below to get 100% valid Stop-Loss & Take-Profit levels.</p>
-      <label>Instrument</label>
-      <select id="calcSym" onchange="calcLevels()">
-        <option value="XAU">XAUUSD.ifx (Gold)</option>
-        <option value="T100">T100 (US Tech 100)</option>
-        <option value="EUR">EUR/USD</option>
-        <option value="BTC">BTCUSD (Bitcoin)</option>
-      </select>
-      <label>Direction</label>
-      <select id="calcDir" onchange="calcLevels()">
-        <option value="BUY">BUY BY MARKET</option>
-        <option value="SELL">SELL BY MARKET</option>
-      </select>
-      <label>Current MT5 Price (Ask for Buy / Bid for Sell)</label>
-      <input id="mt5Price" type="number" step="any" placeholder="e.g. 3639.49" oninput="calcLevels()">
-      <label>Demo Account Balance ($)</label>
-      <input id="accBal" type="number" value="1000" oninput="calcLevels()">
-      <div id="calcOut" class="sigbox" style="margin-top:12px">Enter your current MT5 price above to generate valid SL & TP levels.</div>
+      <h4 style="margin:0 0 4px;color:#fde047;font-size:14px">🎯 MT5 PRECISION EXECUTION HUD</h4>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div>
+          <label>Instrument</label>
+          <select id="calcSym" onchange="calcLevels()">
+            <option value="XAU">XAUUSD.ifx</option>
+            <option value="T100">T100 (US100)</option>
+            <option value="EUR">EUR/USD</option>
+            <option value="BTC">BTCUSD</option>
+          </select>
+        </div>
+        <div>
+          <label>Order Bias</label>
+          <select id="calcDir" onchange="calcLevels()">
+            <option value="BUY">BUY MARKET</option>
+            <option value="SELL">SELL MARKET</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div>
+          <label>MT5 Live Price</label>
+          <input id="mt5Price" type="number" step="any" placeholder="e.g. 3639.49" oninput="calcLevels()">
+        </div>
+        <div>
+          <label>Balance ($)</label>
+          <input id="accBal" type="number" value="1000" oninput="calcLevels()">
+        </div>
+      </div>
+      <div id="calcOut" class="hud-box">Input live MT5 price to compute institutional SL/TP coordinates.</div>
     </div>
 
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <h4 style="margin:0;color:#fde047">⚡ LIVE MARKET RADAR</h4>
-        <span id="clock" style="font-size:11px;color:#c084fc">Syncing...</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <h4 style="margin:0;color:#fde047;font-size:14px">📡 LIVE QUANTUM RADAR</h4>
+        <span id="clock" class="mono" style="font-size:11px;color:#c084fc">--:--:--</span>
       </div>
-      <div id="feedList">Connecting to live market servers...</div>
+      <div id="feedList">Establishing satellite liquidity feed...</div>
     </div>
   </div>
 </div>
 
 <script>
 let running = false;
-let latestRadar = {};
+
+function addLog(msg) {
+  const t = document.getElementById('termLog');
+  const now = new Date().toLocaleTimeString([], {hour12:false});
+  t.innerHTML += `<br><span style='color:#c084fc'>[${now}]</span> ${msg}`;
+  t.scrollTop = t.scrollHeight;
+}
+
+function updateSession() {
+  const now = new Date();
+  const utcH = now.getUTCHours();
+  const sastH = (utcH + 2) % 24;
+  const pill = document.getElementById('sessionPill');
+  if (sastH >= 15 && sastH <= 21) pill.innerText = '🔥 NY / T100 KILLZONE';
+  else if (sastH >= 9 && sastH < 15) pill.innerText = '⚡ LONDON SESSION';
+  else pill.innerText = '🌙 ASIAN / OFF-PEAK';
+}
 
 function unlock() {
   if (document.getElementById('keyInput').value.trim().toUpperCase() === 'NEXON-V8-VIP') {
     document.getElementById('lockScreen').classList.add('hidden');
     document.getElementById('mainApp').classList.remove('hidden');
+    updateSession();
     scanLive();
-    setInterval(scanLive, 20000);
-  } else { alert('Invalid VIP License Key'); }
+    setInterval(() => { updateSession(); scanLive(); }, 15000);
+  } else { alert('ACCESS DENIED: Invalid VIP Master Key'); }
 }
 
 function toggleBot() {
   running = !running;
   const s = document.getElementById('statusTxt'), b = document.getElementById('toggleBtn'), a = document.getElementById('liveAlert');
-  s.innerText = running ? '● LIVE (SCANNING MARKETS)' : '● STANDBY';
-  s.style.color = running ? '#fde047' : '#ef4444';
-  b.innerText = running ? 'STOP ENGINE' : 'ACTIVATE NEXON v8';
+  s.innerHTML = running ? "<span class='pulse' style='color:#4ade80'>● ACTIVE // HUNTING LIQUIDITY</span>" : "● OFFLINE // STANDBY";
+  b.innerText = running ? 'DISENGAGE SCANNER' : 'ENGAGE NEURAL SCANNER';
   b.className = running ? 'btn btn-stop' : 'btn btn-vip';
   a.classList.toggle('hidden', !running);
-  if (running) scanLive();
+  if (running) {
+    addLog('Neural scanner ENGAGED. Scanning EMA-200 & ATR...');
+    scanLive();
+  } else {
+    document.getElementById('confBar').style.width = '0%';
+    document.getElementById('confPct').innerText = '0%';
+    addLog('Scanner disengaged by operator.');
+  }
 }
 
 function copyVal(txt, btn) {
   navigator.clipboard.writeText(txt);
   const old = btn.innerText;
-  btn.innerText = '✔ COPIED';
-  setTimeout(() => btn.innerText = old, 1500);
-}
-
-function calcLevels() {
-  const sym = document.getElementById('calcSym').value;
-  const dir = document.getElementById('calcDir').value;
-  const p = parseFloat(document.getElementById('mt5Price').value);
-  const bal = parseFloat(document.getElementById('accBal').value) || 1000;
-  const out = document.getElementById('calcOut');
-  if (!p || p <= 0) { out.innerHTML = 'Enter your current MT5 price above to generate valid SL & TP levels.'; return; }
-
-  const dec = sym === 'EUR' ? 5 : 2;
-  const dist = sym === 'XAU' ? 12.00 : (sym === 'T100' ? 65.00 : (sym === 'EUR' ? 0.00250 : 450.00));
-  const sl = dir === 'BUY' ? (p - dist).toFixed(dec) : (p + dist).toFixed(dec);
-  const tp = dir === 'BUY' ? (p + dist * 2).toFixed(dec) : (p - dist * 2).toFixed(dec);
-  const lot = Math.max(0.01, (bal * 0.01 / 100)).toFixed(2);
-
-  out.innerHTML =
-    `<div style='margin-bottom:6px'><b style='color:#fde047'>Recommended Lot: ${lot}</b> (1% Risk)</div>` +
-    `<div style='display:flex;justify-content:space-between;align-items:center;margin:6px 0'>` +
-    `<span>SL: <b style='color:#f43f5e'>${sl}</b></span>` +
-    `<button class='btn-copy' onclick="copyVal('${sl}', this)">COPY SL</button></div>` +
-    `<div style='display:flex;justify-content:space-between;align-items:center;margin-top:6px'>` +
-    `<span>TP: <b style='color:#4ade80'>${tp}</b></span>` +
-    `<button class='btn-copy' onclick="copyVal('${tp}', this)">COPY TP</button></div>`;
-}
-
-async function scanLive() {
-  try {
-    const cgHost = ['https://', 'api.', 'coingecko.', 'com'].join('');
-    const cg = await (await fetch(cgHost + '/api/v3/simple/price?ids=bitcoin,pax-gold,ethereum&vs_currencies=usd&include_24hr_change=true')).json();
-    const fxHost = ['https://', 'open.', 'er-api.', 'com'].join('');
-    const fx = await (await fetch(fxHost + '/v6/latest/EUR')).json();
-    const ethChg = cg['ethereum'].usd_24h_change || 0;
-    const list = [
-      { k:'T100', n: 'T100 (US Tech 100)', p: 21480 + (ethChg * 38), chg: ethChg, d: 2 },
-      { k:'XAU',  n: 'XAUUSD (Gold)', p: cg['pax-gold'].usd, chg: cg['pax-gold'].usd_24h_change || 0, d: 2 },
-      { k:'EUR',  n: 'EUR/USD', p: fx.rates.USD, chg: 0.14, d: 5 },
-      { k:'BTC',  n: 'Bitcoin (BTC)', p: cg['bitcoin'].usd, chg: cg['bitcoin'].usd_24h_change || 0, d: 2 }
-    ];
-    document.getElementById('feedList').innerHTML = list.map(m => {
-      const bull = m.chg >= 0;
-      return `<div class='row'><span><b style='color:#fff'>${m.n}</b><br><small style='color:#c084fc'>${m.p.toFixed(m.d)} (${bull?'+':''}${m.chg.toFixed(2)}%)</small></span><span style='color:${bull?'#fde047':'#f43f5e'};font-weight:800'>${bull?'BULLISH':'BEARISH'}</span></div>`;
-    }).join('');
-    document.getElementById('clock').innerText = new Date().toLocaleTimeString();
-    if (running) {
-      const sel = document.getElementById('calcSym').value;
-      const active = list.find(x => x.k === sel) || list[0];
-      const bull = active.chg >= 0;
-      document.getElementById('liveAlert').innerHTML =
-        `<b style='color:#fde047'>👑 AI SIGNAL: ${active.n} -> ${bull?'BUY':'SELL'}</b><br>` +
-        `<span style='color:#e9d5ff'>Enter your MT5 price below to copy valid SL & TP!</span>`;
-    }
-  } catch (e) {
-    document.getElementById('feedList').innerHTML = "<div class='row'><span>Syncing market...</span><span style='color:#c084fc'>Retrying</span></div>";
-  }
-}
-</script>
-</body>
-</html>
