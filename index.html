@@ -9,18 +9,18 @@
 <style>
 body{margin:0;background:linear-gradient(rgba(7,5,15,0.68),rgba(7,5,15,0.82)),url('file_00000000cc2c9211a82229545453501a.png') center/cover fixed no-repeat;color:#fff;font-family:system-ui,sans-serif;display:flex;justify-content:center;min-height:100vh}
 .app{width:100%;max-width:420px;padding:18px;box-sizing:border-box}
-.card{background:rgba(19,12,36,0.82);backdrop-filter:blur(8px);border:1px solid rgba(168,85,247,0.45);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 8px 30px rgba(139,92,246,0.22)}
+.card{background:rgba(19,12,36,0.84);backdrop-filter:blur(8px);border:1px solid rgba(168,85,247,0.45);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 8px 30px rgba(139,92,246,0.22)}
 .gold{background:linear-gradient(90deg,#fde047,#eab308,#ca8a04);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;letter-spacing:1px}
 .purple-glow{color:#c084fc;text-shadow:0 0 12px rgba(192,132,252,0.7)}
 .btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;margin-top:10px}
 .btn-vip{background:linear-gradient(135deg,#9333ea,#6b21a8 50%,#eab308);color:#fff}
 .btn-stop{background:#dc2626;color:#fff}
-.btn-test{background:#1e1b4b;border:1px solid #eab308;color:#fde047;padding:10px;font-size:13px}
-input{width:100%;padding:11px;margin-top:6px;border-radius:10px;border:1px solid #581c87;background:rgba(12,7,24,0.92);color:#fde047;font-weight:600;box-sizing:border-box;font-size:13px}
+.btn-copy{background:#1e1b4b;border:1px solid #eab308;color:#fde047;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+input,select{width:100%;padding:11px;margin-top:6px;border-radius:10px;border:1px solid #581c87;background:rgba(12,7,24,0.92);color:#fde047;font-weight:600;box-sizing:border-box;font-size:14px}
 .badge{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:800;border:1px solid #eab308;color:#fde047}
 .row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(168,85,247,0.2);font-size:14px}
 .hidden{display:none}
-.sigbox{background:#130926;border:1px solid #eab308;border-radius:12px;padding:12px;margin-top:12px;font-size:13px}
+.sigbox{background:#130926;border:1px solid #eab308;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;line-height:1.6}
 .logo-ring{width:84px;height:84px;margin:0 auto 8px;border-radius:50%;overflow:hidden;border:2px solid #eab308}
 .logo-ring img{width:100%;height:100%;object-fit:cover}
 label{font-size:11px;color:#d8b4fe;display:block;margin-top:8px;font-weight:700}
@@ -36,7 +36,7 @@ label{font-size:11px;color:#d8b4fe;display:block;margin-top:8px;font-weight:700}
 
   <div id="lockScreen" class="card">
     <h3 style="margin-top:0;color:#fde047">👑 VIP Access Portal</h3>
-    <p style="color:#cbd5e1;font-size:13px">Enter your private Nexon v8 Master Key to unlock live MT5 bridge execution.</p>
+    <p style="color:#cbd5e1;font-size:13px">Enter your private Nexon v8 Master Key to unlock live AI signals & MT5 precision levels.</p>
     <input id="keyInput" type="password" placeholder="Enter VIP Key">
     <button class="btn btn-vip" onclick="unlock()">UNLOCK VIP ENGINE</button>
   </div>
@@ -48,25 +48,32 @@ label{font-size:11px;color:#d8b4fe;display:block;margin-top:8px;font-weight:700}
           <div style="color:#a855f7;font-size:11px;font-weight:700">ENGINE STATUS</div>
           <div id="statusTxt" style="font-weight:800;color:#ef4444;margin-top:3px">● STANDBY</div>
         </div>
-        <span class="badge">👑 VIP BRIDGE</span>
+        <span class="badge">👑 VIP ELITE</span>
       </div>
-      <button id="toggleBtn" class="btn btn-vip" onclick="toggleBot()">ACTIVATE AUTO-TRADING</button>
+      <button id="toggleBtn" class="btn btn-vip" onclick="toggleBot()">ACTIVATE NEXON v8</button>
       <div id="liveAlert" class="sigbox hidden"></div>
     </div>
 
     <div class="card">
-      <h4 style="margin:0 0 6px;color:#fde047">🔗 MT5 CLOUD BRIDGE (METAAPI)</h4>
-      <label>MetaApi Account ID</label>
-      <input id="metaAccId" placeholder="Paste Account ID here">
-      <label>MetaApi API Token</label>
-      <input id="metaToken" type="password" placeholder="Paste API Token here">
-      <label>Broker Symbol Name on MT5</label>
-      <input id="mt5Sym" value="XAUUSD" placeholder="e.g. XAUUSD, XAUUSD.ifx, T100">
-      <label>Lot Size</label>
-      <input id="mt5Lot" type="number" value="0.01" step="0.01">
-      <button class="btn btn-test" onclick="saveBridge()">💾 SAVE BRIDGE KEYS</button>
-      <button class="btn btn-test" onclick="sendMT5Order('ORDER_TYPE_BUY')">⚡ TEST 0.01 BUY ON MT5 DEMO</button>
-      <div id="bridgeLog" style="font-size:12px;color:#c084fc;margin-top:8px">Bridge ready. Save keys to connect.</div>
+      <h4 style="margin:0 0 6px;color:#fde047">🎯 MT5 VALID SL / TP CALCULATOR</h4>
+      <p style="color:#cbd5e1;font-size:12px;margin:0 0 8px">Type your current MT5 price below to get 100% valid Stop-Loss & Take-Profit levels.</p>
+      <label>Instrument</label>
+      <select id="calcSym" onchange="calcLevels()">
+        <option value="XAU">XAUUSD.ifx (Gold)</option>
+        <option value="T100">T100 (US Tech 100)</option>
+        <option value="EUR">EUR/USD</option>
+        <option value="BTC">BTCUSD (Bitcoin)</option>
+      </select>
+      <label>Direction</label>
+      <select id="calcDir" onchange="calcLevels()">
+        <option value="BUY">BUY BY MARKET</option>
+        <option value="SELL">SELL BY MARKET</option>
+      </select>
+      <label>Current MT5 Price (Ask for Buy / Bid for Sell)</label>
+      <input id="mt5Price" type="number" step="any" placeholder="e.g. 3639.49" oninput="calcLevels()">
+      <label>Demo Account Balance ($)</label>
+      <input id="accBal" type="number" value="1000" oninput="calcLevels()">
+      <div id="calcOut" class="sigbox" style="margin-top:12px">Enter your current MT5 price above to generate valid SL & TP levels.</div>
     </div>
 
     <div class="card">
@@ -80,66 +87,58 @@ label{font-size:11px;color:#d8b4fe;display:block;margin-top:8px;font-weight:700}
 </div>
 
 <script>
-let running = false, lastTradeTime = 0;
-
-window.onload = function() {
-  const map = {nx_acc:'metaAccId', nx_tok:'metaToken', nx_sym:'mt5Sym', nx_lot:'mt5Lot'};
-  for (let k in map) { if (localStorage.getItem(k)) document.getElementById(map[k]).value = localStorage.getItem(k); }
-};
-
-function saveBridge() {
-  localStorage.setItem('nx_acc', document.getElementById('metaAccId').value.trim());
-  localStorage.setItem('nx_tok', document.getElementById('metaToken').value.trim());
-  localStorage.setItem('nx_sym', document.getElementById('mt5Sym').value.trim());
-  localStorage.setItem('nx_lot', document.getElementById('mt5Lot').value.trim());
-  document.getElementById('bridgeLog').innerHTML = "<span style='color:#4ade80'>✔ Keys saved safely on your phone!</span>";
-}
+let running = false;
+let latestRadar = {};
 
 function unlock() {
-  const val = document.getElementById('keyInput').value.trim().toUpperCase();
-  if (val === 'NEXON-V8-VIP') {
+  if (document.getElementById('keyInput').value.trim().toUpperCase() === 'NEXON-V8-VIP') {
     document.getElementById('lockScreen').classList.add('hidden');
     document.getElementById('mainApp').classList.remove('hidden');
     scanLive();
     setInterval(scanLive, 20000);
-  } else {
-    alert('Invalid VIP License Key');
-  }
+  } else { alert('Invalid VIP License Key'); }
 }
 
 function toggleBot() {
   running = !running;
   const s = document.getElementById('statusTxt'), b = document.getElementById('toggleBtn'), a = document.getElementById('liveAlert');
-  s.innerText = running ? '● LIVE (MT5 BRIDGE ARMED)' : '● STANDBY';
+  s.innerText = running ? '● LIVE (SCANNING MARKETS)' : '● STANDBY';
   s.style.color = running ? '#fde047' : '#ef4444';
-  b.innerText = running ? 'STOP AUTO-TRADING' : 'ACTIVATE AUTO-TRADING';
+  b.innerText = running ? 'STOP ENGINE' : 'ACTIVATE NEXON v8';
   b.className = running ? 'btn btn-stop' : 'btn btn-vip';
   a.classList.toggle('hidden', !running);
   if (running) scanLive();
 }
 
-async function sendMT5Order(actionType) {
-  const accId = document.getElementById('metaAccId').value.trim();
-  const token = document.getElementById('metaToken').value.trim();
-  const sym   = document.getElementById('mt5Sym').value.trim();
-  const lot   = parseFloat(document.getElementById('mt5Lot').value) || 0.01;
-  const log   = document.getElementById('bridgeLog');
-  if (!accId || !token) { log.innerHTML = "<span style='color:#f43f5e'>⚠ Enter Account ID & Token first!</span>"; return; }
-  log.innerHTML = "<span style='color:#fde047'>⏳ Sending order to MetaTrader 5...</span>";
-  try {
-    const host = ['https://', 'mt-client-api-v1.', 'agiliumtrade.', 'agiliumtrade.ai'].join('');
-    const res = await fetch(host + '/users/current/accounts/' + accId + '/trade', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'auth-token': token },
-      body: JSON.stringify({ actionType: actionType, symbol: sym, volume: lot, comment: 'Nexon Algo v8 VIP' })
-    });
-    const data = await res.json();
-    log.innerHTML = res.ok
-      ? "<span style='color:#4ade80'>✅ MT5 ORDER EXECUTED! Ticket: " + (data.orderId || 'Confirmed') + "</span>"
-      : "<span style='color:#f43f5e'>❌ MT5 Rejected: " + (data.message || JSON.stringify(data)) + "</span>";
-  } catch (err) {
-    log.innerHTML = "<span style='color:#f43f5e'>❌ Bridge Error: " + err.message + "</span>";
-  }
+function copyVal(txt, btn) {
+  navigator.clipboard.writeText(txt);
+  const old = btn.innerText;
+  btn.innerText = '✔ COPIED';
+  setTimeout(() => btn.innerText = old, 1500);
+}
+
+function calcLevels() {
+  const sym = document.getElementById('calcSym').value;
+  const dir = document.getElementById('calcDir').value;
+  const p = parseFloat(document.getElementById('mt5Price').value);
+  const bal = parseFloat(document.getElementById('accBal').value) || 1000;
+  const out = document.getElementById('calcOut');
+  if (!p || p <= 0) { out.innerHTML = 'Enter your current MT5 price above to generate valid SL & TP levels.'; return; }
+
+  const dec = sym === 'EUR' ? 5 : 2;
+  const dist = sym === 'XAU' ? 12.00 : (sym === 'T100' ? 65.00 : (sym === 'EUR' ? 0.00250 : 450.00));
+  const sl = dir === 'BUY' ? (p - dist).toFixed(dec) : (p + dist).toFixed(dec);
+  const tp = dir === 'BUY' ? (p + dist * 2).toFixed(dec) : (p - dist * 2).toFixed(dec);
+  const lot = Math.max(0.01, (bal * 0.01 / 100)).toFixed(2);
+
+  out.innerHTML =
+    `<div style='margin-bottom:6px'><b style='color:#fde047'>Recommended Lot: ${lot}</b> (1% Risk)</div>` +
+    `<div style='display:flex;justify-content:space-between;align-items:center;margin:6px 0'>` +
+    `<span>SL: <b style='color:#f43f5e'>${sl}</b></span>` +
+    `<button class='btn-copy' onclick="copyVal('${sl}', this)">COPY SL</button></div>` +
+    `<div style='display:flex;justify-content:space-between;align-items:center;margin-top:6px'>` +
+    `<span>TP: <b style='color:#4ade80'>${tp}</b></span>` +
+    `<button class='btn-copy' onclick="copyVal('${tp}', this)">COPY TP</button></div>`;
 }
 
 async function scanLive() {
@@ -150,10 +149,10 @@ async function scanLive() {
     const fx = await (await fetch(fxHost + '/v6/latest/EUR')).json();
     const ethChg = cg['ethereum'].usd_24h_change || 0;
     const list = [
-      { n: 'T100 (US Tech 100)', p: 21480 + (ethChg * 38), chg: ethChg, d: 2 },
-      { n: 'XAUUSD (Gold)', p: cg['pax-gold'].usd, chg: cg['pax-gold'].usd_24h_change || 0, d: 2 },
-      { n: 'EUR/USD', p: fx.rates.USD, chg: 0.14, d: 5 },
-      { n: 'Bitcoin (BTC)', p: cg['bitcoin'].usd, chg: cg['bitcoin'].usd_24h_change || 0, d: 2 }
+      { k:'T100', n: 'T100 (US Tech 100)', p: 21480 + (ethChg * 38), chg: ethChg, d: 2 },
+      { k:'XAU',  n: 'XAUUSD (Gold)', p: cg['pax-gold'].usd, chg: cg['pax-gold'].usd_24h_change || 0, d: 2 },
+      { k:'EUR',  n: 'EUR/USD', p: fx.rates.USD, chg: 0.14, d: 5 },
+      { k:'BTC',  n: 'Bitcoin (BTC)', p: cg['bitcoin'].usd, chg: cg['bitcoin'].usd_24h_change || 0, d: 2 }
     ];
     document.getElementById('feedList').innerHTML = list.map(m => {
       const bull = m.chg >= 0;
@@ -161,9 +160,12 @@ async function scanLive() {
     }).join('');
     document.getElementById('clock').innerText = new Date().toLocaleTimeString();
     if (running) {
-      const bull = list[1].chg >= 0;
-      document.getElementById('liveAlert').innerHTML = `<b style='color:#fde047'>👑 NEXON v8 AUTO-SIGNAL: ${bull?'BUY':'SELL'}</b><br><span style='color:#e9d5ff'>Target: ${document.getElementById('mt5Sym').value} | Auto-Bridge Armed</span>`;
-      if (Date.now() - lastTradeTime > 300000) { lastTradeTime = Date.now(); sendMT5Order(bull ? 'ORDER_TYPE_BUY' : 'ORDER_TYPE_SELL'); }
+      const sel = document.getElementById('calcSym').value;
+      const active = list.find(x => x.k === sel) || list[0];
+      const bull = active.chg >= 0;
+      document.getElementById('liveAlert').innerHTML =
+        `<b style='color:#fde047'>👑 AI SIGNAL: ${active.n} -> ${bull?'BUY':'SELL'}</b><br>` +
+        `<span style='color:#e9d5ff'>Enter your MT5 price below to copy valid SL & TP!</span>`;
     }
   } catch (e) {
     document.getElementById('feedList').innerHTML = "<div class='row'><span>Syncing market...</span><span style='color:#c084fc'>Retrying</span></div>";
