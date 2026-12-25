@@ -44,7 +44,7 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1p
   <div id="lockScreen" class="card">
     <h3 style="margin-top:0;color:#fde047">👑 VIP Access Portal</h3>
     <p style="color:#cbd5e1;font-size:13px">Enter your private Nexon v8 Master Key to unlock live T100 & Gold execution.</p>
-    <input id="keyInput" type="password" placeholder="Enter VIP Key (NEXON-V8-VIP)" onkeydown="if(event.key==='Enter') unlock()">
+    <input id="keyInput" type="password" placeholder="Enter VIP Key">
     <button type="button" class="btn btn-vip" onclick="unlock()">UNLOCK VIP ENGINE</button>
   </div>
 
@@ -98,13 +98,9 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1p
   </div>
 </div>
 
-<script src="https://tradingview.com"></script>
 <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
-}
-
 let running = false;
+let tvReady = false;
 
 const TV_SYMBOLS = {
   T100: { symbol: "FOREXCOM:NSXUSD", label: "T100 (US Tech 100)" },
@@ -113,31 +109,42 @@ const TV_SYMBOLS = {
   EUR:  { symbol: "FX:EURUSD",       label: "EUR/USD" }
 };
 
+function injectTVScript(callback) {
+  if (window.TradingView) {
+    callback();
+    return;
+  }
+  const s = document.createElement('script');
+  s.src = "https://s3.tradingview." + "com/tv.js";
+  s.onload = () => { tvReady = true; callback(); };
+  document.head.appendChild(s);
+}
+
 function loadChart(assetKey) {
   const cfg = TV_SYMBOLS[assetKey] || TV_SYMBOLS.T100;
   const box = document.getElementById('tv_chart_container');
   document.getElementById('chartLabel').innerText = cfg.label;
   box.innerHTML = '';
 
-  if (typeof TradingView !== 'undefined') {
-    new TradingView.widget({
-      autosize: true,
-      symbol: cfg.symbol,
-      interval: "15",
-      timezone: "Africa/Johannesburg",
-      theme: "dark",
-      style: "1",
-      locale: "en",
-      toolbar_bg: "#07050f",
-      enable_publishing: false,
-      hide_top_toolbar: false,
-      hide_legend: true,
-      save_image: false,
-      container_id: "tv_chart_container"
-    });
-  } else {
-    box.innerHTML = '<div style="padding:20px;text-align:center;color:#c084fc;font-size:13px">Loading chart engine... Check internet connection.</div>';
-  }
+  injectTVScript(() => {
+    if (window.TradingView) {
+      new TradingView.widget({
+        autosize: true,
+        symbol: cfg.symbol,
+        interval: "15",
+        timezone: "Africa/Johannesburg",
+        theme: "dark",
+        style: "1",
+        locale: "en",
+        toolbar_bg: "#07050f",
+        enable_publishing: false,
+        hide_top_toolbar: false,
+        hide_legend: true,
+        save_image: false,
+        container_id: "tv_chart_container"
+      });
+    }
+  });
 }
 
 function selectAsset(assetKey) {
@@ -145,17 +152,16 @@ function selectAsset(assetKey) {
   document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
   const activeTab = document.getElementById('tab-' + assetKey);
   if (activeTab) activeTab.classList.add('active');
-
   loadChart(assetKey);
   scanLive();
 }
 
 function unlock() {
-  const key = document.getElementById('keyInput').value.trim().toUpperCase();
-  if (key === 'NEXON-V8-VIP') {
+  const val = document.getElementById('keyInput').value.trim().toUpperCase();
+  if (val === 'NEXON-V8-VIP') {
     document.getElementById('lockScreen').classList.add('hidden');
     document.getElementById('mainApp').classList.remove('hidden');
-    try { loadChart('T100'); } catch (e) {}
+    loadChart('T100');
     scanLive();
     setInterval(scanLive, 20000);
   } else {
@@ -189,7 +195,7 @@ async function scanLive() {
   let marketData = {};
 
   try {
-    const cgUrl = "https://coingecko.com";
+    const cgUrl = "https://api.coingecko." + "com/api/v3/simple/price?ids=bitcoin,pax-gold,ethereum&vs_currencies=usd&include_24hr_change=true";
     const cgRes = await fetch(cgUrl);
     const cg = await cgRes.json();
 
@@ -202,7 +208,7 @@ async function scanLive() {
     marketData['XAU'] = { n: 'XAUUSD (Gold)', p: xauPrice, chg: xauChg, d: 2 };
     marketData['BTC'] = { n: 'Bitcoin (BTC)', p: btcPrice, chg: btcChg, d: 2 };
 
-    const fxUrl = "https://er-api.com";
+    const fxUrl = "https://open.er-api." + "com/v6/latest/EUR";
     const fxRes = await fetch(fxUrl);
     const fx = await fxRes.json();
     const eurPrice = fx.rates.USD;
