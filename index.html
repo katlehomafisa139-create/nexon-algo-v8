@@ -28,7 +28,7 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1p
 .chart-tabs{display:flex;gap:6px;margin-bottom:10px}
 .tab-btn{flex:1;padding:8px 4px;border-radius:8px;border:1px solid #581c87;background:rgba(12,7,24,0.9);color:#d8b4fe;font-weight:700;font-size:12px;cursor:pointer}
 .tab-btn.active{border-color:#eab308;background:rgba(234,179,8,0.18);color:#fde047}
-#tv_chart_container{height:300px;border-radius:12px;overflow:hidden;border:1px solid rgba(168,85,247,0.35)}
+#tv_chart_container{height:300px;border-radius:12px;overflow:hidden;border:1px solid rgba(168,85,247,0.35);background:#0c0718}
 </style>
 </head>
 <body>
@@ -44,8 +44,8 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1p
   <div id="lockScreen" class="card">
     <h3 style="margin-top:0;color:#fde047">👑 VIP Access Portal</h3>
     <p style="color:#cbd5e1;font-size:13px">Enter your private Nexon v8 Master Key to unlock live T100 & Gold execution.</p>
-    <input id="keyInput" type="password" placeholder="Enter VIP Key">
-    <button class="btn btn-vip" onclick="unlock()">UNLOCK VIP ENGINE</button>
+    <input id="keyInput" type="password" placeholder="Enter VIP Key (NEXON-V8-VIP)" onkeydown="if(event.key==='Enter') unlock()">
+    <button type="button" class="btn btn-vip" onclick="unlock()">UNLOCK VIP ENGINE</button>
   </div>
 
   <div id="mainApp" class="hidden">
@@ -57,21 +57,20 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1p
         </div>
         <span class="badge">👑 VIP ELITE</span>
       </div>
-      <button id="toggleBtn" class="btn btn-vip" onclick="toggleBot()">ACTIVATE NEXON v8</button>
+      <button type="button" id="toggleBtn" class="btn btn-vip" onclick="toggleBot()">ACTIVATE NEXON v8</button>
       <div id="liveAlert" class="sigbox hidden"></div>
     </div>
 
-    <!-- LIVE INTERACTIVE CHART CARD -->
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
         <h4 style="margin:0;color:#fde047">📈 LIVE MARKET CHART</h4>
         <span id="chartLabel" style="font-size:11px;color:#c084fc;font-weight:700">T100 (US100)</span>
       </div>
       <div class="chart-tabs">
-        <button class="tab-btn active" id="tab-T100" onclick="selectAsset('T100')">T100</button>
-        <button class="tab-btn" id="tab-XAU" onclick="selectAsset('XAU')">GOLD</button>
-        <button class="tab-btn" id="tab-BTC" onclick="selectAsset('BTC')">BTC</button>
-        <button class="tab-btn" id="tab-EUR" onclick="selectAsset('EUR')">EUR/USD</button>
+        <button type="button" class="tab-btn active" id="tab-T100" onclick="selectAsset('T100')">T100</button>
+        <button type="button" class="tab-btn" id="tab-XAU" onclick="selectAsset('XAU')">GOLD</button>
+        <button type="button" class="tab-btn" id="tab-BTC" onclick="selectAsset('BTC')">BTC</button>
+        <button type="button" class="tab-btn" id="tab-EUR" onclick="selectAsset('EUR')">EUR/USD</button>
       </div>
       <div id="tv_chart_container"></div>
     </div>
@@ -102,7 +101,7 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1p
 <script src="https://tradingview.com"></script>
 <script>
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
+  navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
 let running = false;
@@ -116,15 +115,16 @@ const TV_SYMBOLS = {
 
 function loadChart(assetKey) {
   const cfg = TV_SYMBOLS[assetKey] || TV_SYMBOLS.T100;
+  const box = document.getElementById('tv_chart_container');
   document.getElementById('chartLabel').innerText = cfg.label;
-  document.getElementById('tv_chart_container').innerHTML = '';
+  box.innerHTML = '';
 
   if (typeof TradingView !== 'undefined') {
     new TradingView.widget({
       autosize: true,
       symbol: cfg.symbol,
       interval: "15",
-      timezone: "Etc/UTC",
+      timezone: "Africa/Johannesburg",
       theme: "dark",
       style: "1",
       locale: "en",
@@ -135,6 +135,8 @@ function loadChart(assetKey) {
       save_image: false,
       container_id: "tv_chart_container"
     });
+  } else {
+    box.innerHTML = '<div style="padding:20px;text-align:center;color:#c084fc;font-size:13px">Loading chart engine... Check internet connection.</div>';
   }
 }
 
@@ -149,10 +151,11 @@ function selectAsset(assetKey) {
 }
 
 function unlock() {
-  if(document.getElementById('keyInput').value.trim().toUpperCase() === 'NEXON-V8-VIP') {
+  const key = document.getElementById('keyInput').value.trim().toUpperCase();
+  if (key === 'NEXON-V8-VIP') {
     document.getElementById('lockScreen').classList.add('hidden');
     document.getElementById('mainApp').classList.remove('hidden');
-    loadChart('T100');
+    try { loadChart('T100'); } catch (e) {}
     scanLive();
     setInterval(scanLive, 20000);
   } else {
@@ -165,7 +168,7 @@ function toggleBot() {
   const s = document.getElementById('statusTxt');
   const b = document.getElementById('toggleBtn');
   const a = document.getElementById('liveAlert');
-  if(running) {
+  if (running) {
     s.innerText = '● LIVE (SCANNING MARKETS)';
     s.style.color = '#fde047';
     b.innerText = 'STOP ENGINE';
@@ -203,14 +206,3 @@ async function scanLive() {
     const fxRes = await fetch(fxUrl);
     const fx = await fxRes.json();
     const eurPrice = fx.rates.USD;
-    marketData['EUR'] = { n: 'EUR/USD', p: eurPrice, chg: 0.14, d: 5 };
-
-    const t100Price = 21480.00 + (ethChg * 38.0);
-    marketData['T100'] = { n: 'T100 (US Tech 100)', p: t100Price, chg: ethChg, d: 2 };
-
-    let out = '';
-    for (let k of ['T100', 'XAU', 'EUR', 'BTC']) {
-      const m = marketData[k];
-      const bull = m.chg >= 0;
-      const st = bull ? 'BULLISH' : 'BEARISH';
-      const clr = bull ? '#fde047' : '#f43f5e';
