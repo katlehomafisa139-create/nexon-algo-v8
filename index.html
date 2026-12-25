@@ -169,18 +169,7 @@ async function scanLive() {
       const tp = bull ? active.p + (atr * 2) : active.p - (atr * 2);
       document.getElementById('liveAlert').innerHTML =
         `<b style='color:#fde047'>👑 ${active.n} ${dir} SIGNAL ACTIVE</b><br>` +
-    if (running && marketData[sel]) {
-      const active = marketData[sel];
-      const bull = active.chg >= 0;
-      const dir = bull ? 'BUY' : 'SELL';
-      const pts = (active.p * 0.0035).toFixed(active.d);
-      const tpPts = (active.p * 0.0070).toFixed(active.d);
-      document.getElementById('liveAlert').innerHTML =
-        `<b style='color:#fde047'>👑 ${active.n} ${dir} SIGNAL ACTIVE</b><br>` +
-        `<span style='color:#e9d5ff'>Action: <b>${dir} BY MARKET</b><br>` +
-        `SL Distance: <b style='color:#f43f5e'>${bull?'-':'+'}${pts}</b> | TP Distance: <b style='color:#4ade80'>${bull?'+':'-'}${tpPts}</b></span>`;
-    }
-
+        `<span style='color:#e9d5ff'>Entry: <b>${active.p.toFixed(active.d)}</b> | SL: <b style='color:#f43f5e'>${sl.toFixed(active.d)}</b> | TP: <b style='color:#4ade80'>${tp.toFixed(active.d)}</b></span>`;
     }
   } catch (e) {
     document.getElementById('feedList').innerHTML = `<div class='row'><span>Feed error: ${e.message}</span><span style='color:#f43f5e'>Retrying...</span></div>`;
