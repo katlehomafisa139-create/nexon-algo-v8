@@ -85,10 +85,7 @@ label{font-size:11px;color:#d8b4fe;display:block;margin-top:8px;font-weight:700}
 </div>
 
 <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
-}
-
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
 let running = false;
 let lastTradeTime = 0;
 
@@ -113,9 +110,7 @@ function unlock() {
     document.getElementById('mainApp').classList.remove('hidden');
     scanLive();
     setInterval(scanLive, 20000);
-  } else {
-    alert('Access Denied: Invalid VIP License Key');
-  }
+  } else { alert('Access Denied: Invalid VIP License Key'); }
 }
 
 function toggleBot() {
@@ -124,17 +119,12 @@ function toggleBot() {
   const b = document.getElementById('toggleBtn');
   const a = document.getElementById('liveAlert');
   if(running) {
-    s.innerText = '● LIVE (MT5 BRIDGE ARMED)';
-    s.style.color = '#fde047';
-    b.innerText = 'STOP AUTO-TRADING';
-    b.className = 'btn btn-stop';
-    a.classList.remove('hidden');
-    scanLive();
+    s.innerText = '● LIVE (MT5 BRIDGE ARMED)'; s.style.color = '#fde047';
+    b.innerText = 'STOP AUTO-TRADING'; b.className = 'btn btn-stop';
+    a.classList.remove('hidden'); scanLive();
   } else {
-    s.innerText = '● STANDBY';
-    s.style.color = '#ef4444';
-    b.innerText = 'ACTIVATE AUTO-TRADING';
-    b.className = 'btn btn-vip';
+    s.innerText = '● STANDBY'; s.style.color = '#ef4444';
+    b.innerText = 'ACTIVATE AUTO-TRADING'; b.className = 'btn btn-vip';
     a.classList.add('hidden');
   }
 }
@@ -145,38 +135,19 @@ async function sendMT5Order(actionType) {
   const sym   = document.getElementById('mt5Sym').value.trim();
   const lot   = parseFloat(document.getElementById('mt5Lot').value) || 0.01;
   const log   = document.getElementById('bridgeLog');
-
-  if(!accId || !token) {
-    log.innerHTML = "<span style='color:#f43f5e'>⚠ Enter Account ID & Token first!</span>";
-    return;
-  }
-
+  if(!accId || !token) { log.innerHTML = "<span style='color:#f43f5e'>⚠ Enter Account ID & Token first!</span>"; return; }
   log.innerHTML = "<span style='color:#fde047'>⏳ Sending order to MetaTrader 5...</span>";
   try {
     const apiHost = ['https://', 'mt-client-api-v1.', 'agiliumtrade.', 'agiliumtrade.ai'].join('');
-    const endpoint = `${apiHost}/users/current/accounts/${accId}/trade`;
-    const res = await fetch(endpoint, {
+    const res = await fetch(`${apiHost}/users/current/accounts/${accId}/trade`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'auth-token': token
-      },
-      body: JSON.stringify({
-        actionType: actionType,
-        symbol: sym,
-        volume: lot,
-        comment: 'Nexon Algo v8 VIP'
-      })
+      headers: { 'Content-Type': 'application/json', 'auth-token': token },
+      body: JSON.stringify({ actionType: actionType, symbol: sym, volume: lot, comment: 'Nexon Algo v8 VIP' })
     });
     const data = await res.json();
-    if(res.ok) {
-      log.innerHTML = `<span style='color:#4ade80'>✅ MT5 ORDER EXECUTED! Ticket: ${data.orderId || 'Confirmed'}</span>`;
-    } else {
-      log.innerHTML = `<span style='color:#f43f5e'>❌ MT5 Rejected: ${data.message || JSON.stringify(data)}</span>`;
-    }
-  } catch (err) {
-    log.innerHTML = `<span style='color:#f43f5e'>❌ Bridge Error: ${err.message}</span>`;
-  }
+    if(res.ok) { log.innerHTML = `<span style='color:#4ade80'>✅ MT5 ORDER EXECUTED! Ticket: ${data.orderId || 'Confirmed'}</span>`; }
+    else { log.innerHTML = `<span style='color:#f43f5e'>❌ MT5 Rejected: ${data.message || JSON.stringify(data)}</span>`; }
+  } catch (err) { log.innerHTML = `<span style='color:#f43f5e'>❌ Bridge Error: ${err.message}</span>`; }
 }
 
 async function scanLive() {
@@ -185,15 +156,14 @@ async function scanLive() {
     const cgHost = ['https://', 'api.', 'coingecko.', 'com'].join('');
     const cgRes = await fetch(cgHost + '/api/v3/simple/price?ids=bitcoin,pax-gold,ethereum&vs_currencies=usd&include_24hr_change=true');
     const cg = await cgRes.json();
-
     marketData['XAU'] = { n: 'XAUUSD (Gold)', p: cg['pax-gold'].usd, chg: cg['pax-gold'].usd_24h_change || 0, d: 2 };
     marketData['BTC'] = { n: 'Bitcoin (BTC)', p: cg['bitcoin'].usd, chg: cg['bitcoin'].usd_24h_change || 0, d: 2 };
-
     const fxHost = ['https://', 'open.', 'er-api.', 'com'].join('');
     const fxRes = await fetch(fxHost + '/v6/latest/EUR');
     const fx = await fxRes.json();
     marketData['EUR'] = { n: 'EUR/USD', p: fx.rates.USD, chg: 0.14, d: 5 };
-
     const ethChg = cg['ethereum'].usd_24h_change || 0;
     marketData['T100'] = { n: 'T100 (US Tech 100)', p: 21480.00 + (ethChg * 38.0), chg: ethChg, d: 2 };
-
+    let out = '';
+    for (let k of ['T100', 'XAU', 'EUR', 'BTC']) {
+      const m = marketData[k]; const bull = m.chg >= 0;
