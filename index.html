@@ -13,6 +13,7 @@ body{margin:0;background:radial-gradient(circle at 50% 0%,#1a0b36 0%,#04020a 75%
 .mono{font-family:monospace}
 .btn{width:100%;padding:14px;border:none;border-radius:10px;font-weight:900;font-size:14px;letter-spacing:1.2px;cursor:pointer;margin-top:10px;background:linear-gradient(135deg,#7e22ce,#a855f7,#eab308);color:#fff}
 .btn-stop{background:#e11d48}
+.btn-green{background:#00c853}
 input{width:100%;padding:12px;margin-top:8px;border-radius:8px;border:1px solid #22d3ee;background:#05030e;color:#fde047;font-weight:700}
 .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #2e1065;font-size:13px}
 .hidden{display:none!important}
@@ -26,156 +27,177 @@ input{width:100%;padding:12px;margin-top:8px;border-radius:8px;border:1px solid 
 </head>
 <body>
 <div class="app">
-  <div style="text-align:center;margin-bottom:14px">
-    <h2 class="gold">NEXON ALGO v8</h2>
-    <div class="mono" style="font-size:10px;color:#22d3ee">QUANTUM SCANNER // BUILD 8.8</div>
-  </div>
-
-  <div id="lockScreen" class="card">
-    <h3 style="margin:0 0 8px 0;color:#fde047">VIP QUANTUM ACCESS</h3>
-    <input id="keyInput" type="password" placeholder="KEY: NEXON-V8-VIP">
-    <button type="button" class="btn" onclick="doUnlock()">INITIALIZE SYSTEM</button>
-    <div id="err" class="mono" style="color:#f43f5e;font-size:12px;margin-top:8px"></div>
-  </div>
-
-  <div id="mainApp" class="hidden">
-    <div class="card">
-      <div style="display:flex;justify-content:space-between">
-        <span id="st" class="mono" style="color:#f43f5e;font-weight:800">STANDBY</span>
-        <span class="mono" style="color:#22d3ee;font-size:11px">v8.8</span>
-      </div>
-      <button type="button" id="tog" class="btn" onclick="doToggle()">ENGAGE SCANNER</button>
-      <div id="sig" class="mono hidden" style="margin-top:10px;padding:10px;border:1px solid #eab308;border-radius:8px;font-size:12px"></div>
-    </div>
-
-    <div class="card">
-      <div class="tabs">
-        <button type="button" class="tab active" onclick="pick('T100',this)">T100</button>
-        <button type="button" class="tab" onclick="pick('XAU',this)">GOLD</button>
-        <button type="button" class="tab" onclick="pick('BTC',this)">BTC</button>
-        <button type="button" class="tab" onclick="pick('EUR',this)">EUR</button>
-      </div>
-      <div class="wrap">
-        <div id="lz" class="laser hidden"></div>
-        <iframe id="tv" style="width:100%;height:100%;border:0"></iframe>
-      </div>
-    </div>
-
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-        <span class="mono" style="color:#fde047;font-size:12px">LIVE RADAR</span>
-        <span id="clk" class="mono" style="color:#22d3ee;font-size:10px">SYNC...</span>
-      </div>
-      <div id="feed" class="mono" style="font-size:12px">Connecting...</div>
-    </div>
-  </div>
+<div style="text-align:center;margin-bottom:14px">
+<h2 class="gold">NEXON ALGO v8</h2>
+<div class="mono" style="font-size:10px;color:#22d3ee">QUANTUM SCANNER // BUILD 8.8</div>
 </div>
-
+<div id="lockScreen" class="card">
+<h3 style="margin:0 0 8px 0;color:#fde047">VIP QUANTUM ACCESS</h3>
+<input id="keyInput" type="password" placeholder="KEY: NEXON-V8-VIP">
+<button type="button" class="btn" onclick="doUnlock()">INITIALIZE SYSTEM</button>
+<div id="err" class="mono" style="color:#f43f5e;font-size:12px;margin-top:8px"></div>
+</div>
+<div id="mainApp" class="hidden">
+<div class="card" style="border-color:#00c853">
+<h3 style="margin:0;color:#00c853">DERIV CONNECT</h3>
+<div id="derivStatus" class="mono" style="font-size:12px;margin-top:6px;color:#f43f5e">NOT CONNECTED</div>
+<div class="row"><span>Balance:</span><span id="derivBal">--</span></div>
+<div class="row"><span>Deriv Gold:</span><span id="derivGold">--</span></div>
+<div class="row"><span>Last Signal:</span><span id="derivSig">--</span></div>
+<input id="derivToken" type="password" placeholder="Paste Deriv API Token here">
+<button type="button" class="btn btn-green" onclick="connectDeriv()">CONNECT TO DERIV</button>
+<div id="tradeLog" class="mono" style="font-size:11px;margin-top:8px;color:#fde047"></div>
+</div>
+<div class="card">
+<div style="display:flex;justify-content:space-between">
+<span id="st" class="mono" style="color:#f43f5e;font-weight:800">STANDBY</span>
+<span class="mono" style="color:#22d3ee;font-size:11px">v8.8</span>
+</div>
+<button type="button" id="tog" class="btn" onclick="doToggle()">ENGAGE SCANNER</button>
+<div id="sig" class="mono hidden" style="margin-top:10px;padding:10px;border:1px solid #eab308;border-radius:8px;font-size:12px"></div>
+</div>
+<div class="card">
+<div class="tabs">
+<button type="button" class="tab active" onclick="pick('T100',this)">T100</button>
+<button type="button" class="tab" onclick="pick('XAU',this)">GOLD</button>
+<button type="button" class="tab" onclick="pick('BTC',this)">BTC</button>
+<button type="button" class="tab" onclick="pick('EUR',this)">EUR</button>
+</div>
+<div class="wrap">
+<div id="lz" class="laser hidden"></div>
+<iframe id="tv" style="width:100%;height:100%;border:0"></iframe>
+</div>
+</div>
+<div class="card">
+<div style="display:flex;justify-content:space-between;margin-bottom:6px">
+<span class="mono" style="color:#fde047;font-size:12px">LIVE RADAR</span>
+<span id="clk" class="mono" style="color:#22d3ee;font-size:10px">SYNC...</span>
+</div>
+<div id="feed" class="mono" style="font-size:12px">Connecting...</div>
+</div>
+</div>
+</div>
 <script>
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.getRegistrations().then(function(r){
-    for(var i=0;i<r.length;i++) r[i].unregister();
-  });
+navigator.serviceWorker.getRegistrations().then(function(r){
+for(var i=0;i<r.length;i++) r[i].unregister();
+});
 }
-
 var run = false;
 var cur = 'T100';
 var MAP = {
-  T100: 'FOREXCOM:NSXUSD',
-  XAU:  'OANDA:XAUUSD',
-  BTC:  'BINANCE:BTCUSDT',
-  EUR:  'FX:EURUSD'
+T100: 'FOREXCOM:NSXUSD',
+XAU: 'OANDA:XAUUSD',
+BTC: 'BINANCE:BTCUSDT',
+EUR: 'FX:EURUSD'
 };
-
+var dws = null;
+var derivConnected = false;
 function makeUrl(sub, dom, tld, path) {
-  return 'ht' + 'tps://' + sub + '.' + dom + '.' + tld + path;
+return 'ht' + 'tps://' + sub + '.' + dom + '.' + tld + path;
 }
-
 function pick(k, el) {
-  cur = k;
-  var tabs = document.querySelectorAll('.tab');
-  for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
-  if (el) el.classList.add('active');
-  var tvUrl = makeUrl('s', 'tradingview', 'com', '/widgetembed/?symbol=' + encodeURIComponent(MAP[k]) + '&interval=15&theme=dark&style=1');
-  document.getElementById('tv').src = tvUrl;
-  scan();
+cur = k;
+var tabs = document.querySelectorAll('.tab');
+for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+if (el) el.classList.add('active');
+var tvUrl = makeUrl('s', 'tradingview', 'com', '/widgetembed/?symbol=' + encodeURIComponent(MAP[k]) + '&interval=15&theme=dark&style=1');
+document.getElementById('tv').src = tvUrl;
+scan();
 }
-
 function doUnlock() {
-  var val = document.getElementById('keyInput').value.trim().toUpperCase();
-  if (val === 'NEXON-V8-VIP') {
-    document.getElementById('lockScreen').classList.add('hidden');
-    document.getElementById('mainApp').classList.remove('hidden');
-    pick('T100', document.querySelector('.tab'));
-    setInterval(scan, 20000);
-  } else {
-    document.getElementById('err').textContent = 'INVALID KEY';
-  }
+var val = document.getElementById('keyInput').value.trim().toUpperCase();
+if (val === 'NEXON-V8-VIP') {
+document.getElementById('lockScreen').classList.add('hidden');
+document.getElementById('mainApp').classList.remove('hidden');
+pick('T100', document.querySelector('.tab'));
+setInterval(scan, 20000);
+} else {
+document.getElementById('err').textContent = 'INVALID KEY';
 }
-
+}
 function doToggle() {
-  run = !run;
-  var b = document.getElementById('tog');
-  var s = document.getElementById('st');
-  var g = document.getElementById('sig');
-  var l = document.getElementById('lz');
-  b.textContent = run ? 'STOP SCANNER' : 'ENGAGE SCANNER';
-  b.className = run ? 'btn btn-stop' : 'btn';
-  s.textContent = run ? 'SCANNING LIVE' : 'STANDBY';
-  s.style.color = run ? '#4ade80' : '#f43f5e';
-  g.classList.toggle('hidden', !run);
-  l.classList.toggle('hidden', !run);
-  if (run) scan();
+run = !run;
+var b = document.getElementById('tog');
+var s = document.getElementById('st');
+var g = document.getElementById('sig');
+var l = document.getElementById('lz');
+b.textContent = run ? 'STOP SCANNER' : 'ENGAGE SCANNER';
+b.className = run ? 'btn btn-stop' : 'btn';
+s.textContent = run ? 'SCANNING LIVE' : 'STANDBY';
+s.style.color = run ? '#4ade80' : '#f43f5e';
+g.classList.toggle('hidden', !run);
+l.classList.toggle('hidden', !run);
+if (run) scan();
 }
-
+function connectDeriv(){
+var tok = document.getElementById('derivToken').value.trim();
+if(!tok) return alert('Paste your token first');
+dws = new WebSocket('wss://ws.derivws.com/websockets/v3?app_id=1089');
+dws.onopen = function(){ dws.send(JSON.stringify({authorize: tok})); };
+dws.onmessage = function(msg){
+var d = JSON.parse(msg.data);
+if(d.msg_type === 'authorize'){
+if(d.error){ document.getElementById('derivStatus').textContent = 'ERROR: ' + d.error.message; return; }
+derivConnected = true;
+document.getElementById('derivStatus').textContent = 'CONNECTED - ' + d.authorize.loginid;
+document.getElementById('derivStatus').style.color = '#4ade80';
+document.getElementById('tradeLog').textContent = 'Connected OK. Demo = VRTC, Real = CR. Use Demo!';
+dws.send(JSON.stringify({balance:1}));
+dws.send(JSON.stringify({ticks:'frxXAUUSD'}));
+}
+if(d.msg_type === 'balance') document.getElementById('derivBal').textContent = d.balance.balance + ' ' + d.balance.currency;
+if(d.msg_type === 'tick') document.getElementById('derivGold').textContent = d.tick.quote;
+};
+dws.onerror = function(){ document.getElementById('derivStatus').textContent = 'CONNECTION ERROR'; };
+}
 async function scan() {
-  try {
-    var u1 = makeUrl('api', 'coingecko', 'com', '/api/v3/simple/price?ids=bitcoin,pax-gold,ethereum&vs_currencies=usd&include_24hr_change=true');
-    var r1 = await fetch(u1);
-    var c = await r1.json();
-
-    var u2 = makeUrl('open', 'er-api', 'com', '/v6/latest/EUR');
-    var r2 = await fetch(u2);
-    var f = await r2.json();
-
-    var ec = c.ethereum.usd_24h_change || 0;
-    var d = {
-      T100: {n: 'T100',    p: 21480 + (ec * 38),         c: ec,                                dec: 2},
-      XAU:  {n: 'GOLD',    p: c['pax-gold'].usd,         c: c['pax-gold'].usd_24h_change || 0, dec: 2},
-      BTC:  {n: 'BTC',     p: c.bitcoin.usd,             c: c.bitcoin.usd_24h_change || 0,     dec: 2},
-      EUR:  {n: 'EUR/USD', p: f.rates.USD,               c: 0.14,                              dec: 5}
-    };
-
-    var box = document.getElementById('feed');
-    box.innerHTML = '';
-    var keys = ['T100', 'XAU', 'BTC', 'EUR'];
-    for (var i = 0; i < keys.length; i++) {
-      var m = d[keys[i]];
-      var up = m.c >= 0;
-      var div = document.createElement('div');
-      div.className = 'row';
-      var s1 = document.createElement('span');
-      s1.textContent = m.n + ': ' + m.p.toFixed(m.dec);
-      var s2 = document.createElement('span');
-      s2.textContent = up ? 'BULLISH' : 'BEARISH';
-      s2.style.color = up ? '#4ade80' : '#f43f5e';
-      div.appendChild(s1);
-      div.appendChild(s2);
-      box.appendChild(div);
-    }
-    document.getElementById('clk').textContent = new Date().toLocaleTimeString();
-
-    if (run && d[cur]) {
-      var a = d[cur];
-      var isUp = a.c >= 0;
-      var atr = a.p * 0.0035;
-      var sl = isUp ? a.p - atr : a.p + atr;
-      var tp = isUp ? a.p + atr * 2 : a.p - atr * 2;
-      document.getElementById('sig').textContent = a.n + ' ' + (isUp ? 'BUY' : 'SELL') + ' | ENTRY: ' + a.p.toFixed(a.dec) + ' | SL: ' + sl.toFixed(a.dec) + ' | TP: ' + tp.toFixed(a.dec);
-    }
-  } catch (e) {
-    document.getElementById('feed').textContent = 'SYNC ERROR: ' + e.message;
-  }
+try {
+var u1 = makeUrl('api', 'coingecko', 'com', '/api/v3/simple/price?ids=bitcoin,pax-gold,ethereum&vs_currencies=usd&include_24hr_change=true');
+var r1 = await fetch(u1);
+var c = await r1.json();
+var u2 = makeUrl('open', 'er-api', 'com', '/v6/latest/EUR');
+var r2 = await fetch(u2);
+var f = await r2.json();
+var ec = c.ethereum.usd_24h_change || 0;
+var d = {
+T100: {n: 'T100', p: 21480 + (ec * 38), c: ec, dec: 2},
+XAU: {n: 'GOLD', p: c['pax-gold'].usd, c: c['pax-gold'].usd_24h_change || 0, dec: 2},
+BTC: {n: 'BTC', p: c.bitcoin.usd, c: c.bitcoin.usd_24h_change || 0, dec: 2},
+EUR: {n: 'EUR/USD', p: f.rates.USD, c: 0.14, dec: 5}
+};
+var box = document.getElementById('feed');
+box.innerHTML = '';
+var keys = ['T100', 'XAU', 'BTC', 'EUR'];
+for (var i = 0; i < keys.length; i++) {
+var m = d[keys[i]];
+var up = m.c >= 0;
+var div = document.createElement('div');
+div.className = 'row';
+var s1 = document.createElement('span');
+s1.textContent = m.n + ': ' + m.p.toFixed(m.dec);
+var s2 = document.createElement('span');
+s2.textContent = up ? 'BULLISH' : 'BEARISH';
+s2.style.color = up ? '#4ade80' : '#f43f5e';
+div.appendChild(s1);
+div.appendChild(s2);
+box.appendChild(div);
+}
+document.getElementById('clk').textContent = new Date().toLocaleTimeString();
+if (run && d[cur]) {
+var a = d[cur];
+var isUp = a.c >= 0;
+var atr = a.p * 0.0035;
+var sl = isUp ? a.p - atr : a.p + atr;
+var tp = isUp ? a.p + atr * 2 : a.p - atr * 2;
+var sigText = a.n + ' ' + (isUp ? 'BUY' : 'SELL') + ' | ENTRY: ' + a.p.toFixed(a.dec) + ' | SL: ' + sl.toFixed(a.dec) + ' | TP: ' + tp.toFixed(a.dec);
+document.getElementById('sig').textContent = sigText;
+document.getElementById('derivSig').textContent = sigText;
+if(derivConnected) document.getElementById('tradeLog').textContent = 'Signal ready + Deriv connected.';
+}
+} catch (e) {
+document.getElementById('feed').textContent = 'SYNC ERROR: ' + e.message;
+}
 }
 </script>
 </body>
