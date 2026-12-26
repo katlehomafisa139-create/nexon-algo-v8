@@ -3,84 +3,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXON ALGO v8 // SIGNAL ONLY</title>
+<title>NEXON ALGO v8 // CHART + SIGNAL</title>
 <style>
   *{box-sizing:border-box} body{margin:0;background:#0a0a0f;color:#fff;font-family:Arial,sans-serif;padding:12px}
   .card{background:#14141d;border:1px solid #2a2a3a;border-radius:14px;padding:14px;margin-bottom:12px}
-  h1{font-size:20px;margin:0} h1 span{color:#00e676} .sub{color:#aaa;font-size:12px}
+  h1{font-size:22px;margin:0} h1 span{color:#00e676} .sub{color:#aaa;font-size:13px}
   button{width:100%;border:none;border-radius:10px;padding:14px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
-  .green{background:#00c853;color:#fff} .red{background:#ff444f;color:#fff} .grey{background:#333;color:#fff} .blue{background:#2979ff;color:#fff}
-  select{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0a0a0f;color:#fff;margin:6px 0}
-  label{font-size:12px;color:#aaa} #status{font-size:13px;text-align:center;padding:8px}
-  .stat{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
-  #lastDigit{font-size:64px;text-align:center;font-weight:bold;margin:6px 0}
-  #signal{font-size:22px;text-align:center;font-weight:bold;padding:14px;border-radius:12px;margin:8px 0}
+  .green{background:#00c853;color:#fff} .red{background:#ff444f;color:#fff} .grey{background:#333;color:#fff}
+  select{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0a0a0f;color:#fff;margin:6px 0;font-size:16px}
+  label{font-size:13px;color:#aaa} #status{font-size:14px;text-align:center;padding:8px}
+  .stat{display:flex;justify-content:space-between;font-size:16px;padding:6px 0}
+  #lastDigit{font-size:72px;text-align:center;font-weight:bold;margin:4px 0;line-height:1}
+  #price{font-size:20px;text-align:center;color:#00e676}
+  #signal{font-size:22px;text-align:center;font-weight:bold;padding:16px;border-radius:12px;margin:10px 0}
   .sig-over{background:#00c853} .sig-under{background:#ff444f} .sig-wait{background:#333}
-  #log{font-size:12px;max-height:140px;overflow:auto;background:#000;padding:8px;border-radius:8px;color:#0f0}
+  #log{font-size:13px;max-height:140px;overflow:auto;background:#000;padding:10px;border-radius:8px;color:#0f0}
   .row{display:flex;gap:8px} .row button{flex:1}
+  canvas{width:100%;height:180px;background:#000;border-radius:10px}
+  .tv-box{height:320px;border-radius:10px;overflow:hidden;background:#000}
+  .legend{font-size:12px;color:#aaa;text-align:center;margin-top:4px}
 </style>
 </head>
 <body>
 
 <div class="card">
-  <h1>NEXON ALGO <span>v8 // SIGNAL ONLY</span></h1>
-  <div class="sub">No Login • No Token • Just Signals • You Trade Manually</div>
+  <h1>NEXON ALGO <span>v8 // CHART</span></h1>
+  <div class="sub">Signal-Only • No Login • Readable Chart</div>
   <div id="status">Connecting to live feed...</div>
 </div>
 
 <div class="card">
-  <label>Market</label>
+  <label>Market for Signal</label>
   <select id="symbol">
-    <option value="R_100">Volatility 100</option>
+    <option value="R_100">Volatility 100 - Live Deriv Chart Below</option>
     <option value="R_75">Volatility 75</option>
     <option value="R_50">Volatility 50</option>
     <option value="R_25">Volatility 25</option>
     <option value="R_10">Volatility 10</option>
   </select>
-  <div>Last Digit Live</div>
+  <div style="text-align:center;font-size:13px;color:#aaa">Last Digit - Big & Readable</div>
   <div id="lastDigit">-</div>
+  <div id="price">Price: -</div>
   <div id="signal" class="sig-wait">WAITING FOR TICK...</div>
-  <div style="font-size:12px;color:#aaa;text-align:center">Signal updates every tick. When it says BUY, open Deriv app and trade it yourself in 5 ticks.</div>
+  <div class="stat"><span>Last 10 Digits</span><b id="history">-</b></div>
 </div>
 
 <div class="card">
-  <div class="stat"><span>Wins (you tap)</span><b id="wl">0 / 0</b></div>
-  <div class="stat"><span>Last 10 Digits</span><b id="history">-</b></div>
+  <h1 style="font-size:18px">📈 Live Deriv Chart - R_100</h1>
+  <div class="legend">Green = Price Going Up • Red = Price Going Down • Updates Every Tick</div>
+  <canvas id="chart" width="600" height="180"></canvas>
+</div>
+
+<div class="card">
+  <h1 style="font-size:18px">📊 TradingView - Trend Chart</h1>
+  <div class="legend">TradingView doesn't have Volatility 100, so this shows EURUSD / BTC trend for direction. Use it + Signal above together.</div>
+  <div class="tv-box">
+    <div class="tradingview-widget-container" style="height:100%;width:100%">
+      <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+      {
+        "autosize": true,
+        "symbol": "OANDA:EURUSD",
+        "interval": "1",
+        "timezone": "Africa/Johannesburg",
+        "theme": "dark",
+        "style": "1",
+        "locale": "en",
+        "hide_top_toolbar": false,
+        "allow_symbol_change": true,
+        "calendar": false,
+        "support_host": "https://www.tradingview.com"
+      }
+      </script>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="stat"><span>Your Score</span><b id="wl">0 Wins / 0 Losses</b></div>
   <div class="row">
     <button class="green" id="winBtn">I WON ✓</button>
     <button class="red" id="lossBtn">I LOST ✗</button>
   </div>
   <button class="grey" id="resetBtn">Reset Score</button>
-  <div id="log">Signal bot ready...<br></div>
+  <div id="log">Chart bot ready...<br></div>
 </div>
 
 <script>
-let ws=null, wins=0, losses=0, digits=[];
+let ws=null, wins=0, losses=0, digits=[], prices=[];
 function log(m){ const l=document.getElementById('log'); l.innerHTML+=m+'<br>'; l.scrollTop=l.scrollHeight; }
-function setStatus(t){ document.getElementById('status').textContent=t; }
-
+function drawChart(){
+  const c=document.getElementById('chart'); const ctx=c.getContext('2d');
+  ctx.clearRect(0,0,c.width,c.height);
+  if(prices.length<2) return;
+  const min=Math.min(...prices), max=Math.max(...prices);
+  const range=(max-min)||1;
+  ctx.lineWidth=3; ctx.beginPath();
+  prices.forEach((p,i)=>{
+    const x=(i/(prices.length-1))*c.width;
+    const y=c.height-((p-min)/range)*(c.height-20)-10;
+    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  });
+  const last=prices[prices.length-1], prev=prices[prices.length-2]||last;
+  ctx.strokeStyle = last>=prev ? '#00e676' : '#ff444f';
+  ctx.stroke();
+  // last dot
+  const lx=c.width-5, ly=c.height-((last-min)/range)*(c.height-20)-10;
+  ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(lx,ly,5,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#fff'; ctx.font='bold 16px Arial'; ctx.fillText(last.toFixed(2), 10, 20);
+}
 function connect(){
   const sym=document.getElementById('symbol').value;
   if(ws) try{ws.close();}catch(e){}
-  digits=[]; document.getElementById('history').textContent='-';
-  setStatus('Connecting to live feed...');
+  digits=[]; prices=[]; document.getElementById('history').textContent='-';
   ws=new WebSocket('wss://ws.derivws.com/websockets/v3?app_id=1089');
   ws.onopen=()=>{ ws.send(JSON.stringify({ticks:sym, subscribe:1})); };
   ws.onmessage=(msg)=>{
     const d=JSON.parse(msg.data);
     if(d.msg_type==='tick'){
-      const s=String(d.tick.quote);
+      const q=Number(d.tick.quote); const s=String(d.tick.quote);
       const ld=Number(s[s.length-1]);
       document.getElementById('lastDigit').textContent=ld;
-      setStatus('LIVE • '+sym+' • '+d.tick.quote);
+      document.getElementById('price').textContent='Price: '+q.toFixed(2);
+      document.getElementById('status').textContent='LIVE • '+sym+' • '+q.toFixed(2);
       digits.push(ld); if(digits.length>10) digits.shift();
       document.getElementById('history').textContent=digits.join(' - ');
-      // Simple Quantum logic: if last 3 digits are low, next often goes OVER
-      // We show signal based on last digit + recent average
+      prices.push(q); if(prices.length>60) prices.shift();
+      drawChart();
       let sigEl=document.getElementById('signal');
-      // Count how many of last 5 were OVER 5
-      let last5=digits.slice(-5);
-      let overCount=last5.filter(x=>x>5).length;
+      let last5=digits.slice(-5); let overCount=last5.filter(x=>x>5).length;
       if(digits.length>=3){
         if(overCount<=1){ sigEl.textContent='🟢 SIGNAL: BUY DIGIT OVER 5'; sigEl.className='sig-over'; }
         else if(overCount>=4){ sigEl.textContent='🔴 SIGNAL: BUY DIGIT UNDER 5'; sigEl.className='sig-under'; }
@@ -88,12 +139,12 @@ function connect(){
       }
     }
   };
-  ws.onclose=()=>{ setStatus('Feed paused - reopening...'); setTimeout(connect,2000); };
+  ws.onclose=()=>{ setTimeout(connect,2000); };
 }
 document.getElementById('symbol').onchange=()=>{ connect(); };
-document.getElementById('winBtn').onclick=()=>{ wins++; document.getElementById('wl').textContent=wins+' / '+losses; log('You marked: WIN ✓'); };
-document.getElementById('lossBtn').onclick=()=>{ losses++; document.getElementById('wl').textContent=wins+' / '+losses; log('You marked: LOSS ✗'); };
-document.getElementById('resetBtn').onclick=()=>{ wins=0; losses=0; document.getElementById('wl').textContent='0 / 0'; log('Score reset'); };
+document.getElementById('winBtn').onclick=()=>{ wins++; document.getElementById('wl').textContent=wins+' Wins / '+losses+' Losses'; log('You marked: WIN ✓'); };
+document.getElementById('lossBtn').onclick=()=>{ losses++; document.getElementById('wl').textContent=wins+' Wins / '+losses+' Losses'; log('You marked: LOSS ✗'); };
+document.getElementById('resetBtn').onclick=()=>{ wins=0; losses=0; document.getElementById('wl').textContent='0 Wins / 0 Losses'; log('Score reset'); };
 connect();
 </script>
 </body>
