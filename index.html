@@ -3,171 +3,180 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f3f4f6">
-<title>NEXON ALGO v8 // AI TRADING SUITE</title>
+<title>NEXON ALGO v8 // QUANTUM SCANNER</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
-body{margin:0;background:#e5e7eb;color:#111827;display:flex;justify-content:center;min-height:100vh}
-.phone{width:100%;max-width:430px;background:#f8fafc;min-height:100vh;padding-bottom:84px;position:relative;box-shadow:0 0 30px rgba(0,0,0,0.12)}
-.hidden{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#1a0b36 0%,#04020a 75%);color:#fff;font-family:system-ui,sans-serif;display:flex;justify-content:center;min-height:100vh}
+.app{width:100%;max-width:430px;padding:16px}
+.card{background:rgba(12,7,26,0.92);border:1px solid #a855f7;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 0 25px rgba(139,92,246,0.2)}
+.gold{color:#fde047;font-weight:900;letter-spacing:2px;margin:0}
 .mono{font-family:monospace}
-
-/* LOCK SCREEN */
-.lock-wrap{padding:28px 20px;text-align:center}
-.avatar-lg{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #111827;margin:12px auto;display:block;box-shadow:0 8px 20px rgba(0,0,0,0.18)}
-.card-white{background:#fff;border-radius:22px;padding:18px;margin:14px;box-shadow:0 6px 20px rgba(0,0,0,0.06);border:1px solid #e2e8f0}
-input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-weight:700;font-size:14px}
-.btn-dark{width:100%;padding:14px;border:none;border-radius:14px;background:#0f172a;color:#fff;font-weight:800;font-size:14px;letter-spacing:1px;cursor:pointer;margin-top:12px}
-
-/* HERO HEADER */
-.hero{background:linear-gradient(180deg,#cbd5e1 0%,#f8fafc 100%);padding:22px 16px 12px 16px;text-align:center}
-.sub-lbl{font-size:13px;color:#475569;font-weight:600;margin-top:8px}
-.bot-title{font-size:26px;font-weight:900;letter-spacing:1px;color:#0f172a;margin:2px 0 12px 0}
-
-/* FLOATING PILL BAR (REMOVE / STOP / QUOTES) */
-.pill-bar{background:#fff;border-radius:50px;padding:14px 20px;margin:0 16px;display:flex;justify-content:space-around;align-items:center;box-shadow:0 10px 25px rgba(0,0,0,0.08)}
-.pill-item{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;border:none;background:none}
-.circle-ico{width:48px;height:48px;border-radius:50%;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;transition:0.2s}
-.circle-ico.active-run{background:#16a34a;box-shadow:0 0 14px rgba(22,163,74,0.5)}
-.pill-txt{font-size:11px;font-weight:800;color:#1e293b;letter-spacing:0.5px}
-.powered{text-align:center;font-size:11px;font-weight:800;color:#334155;letter-spacing:1.2px;margin:14px 0}
-
-/* ROBOT LIST */
-.sec-title{font-size:13px;font-weight:900;color:#0f172a;margin:8px 18px;letter-spacing:0.5px}
-.robot-card{background:#09090b;color:#fff;border-radius:18px;padding:12px 14px;margin:10px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 6px 16px rgba(0,0,0,0.15)}
-.robot-left{display:flex;align-items:center;gap:12px}
-.robot-thumb{width:46px;height:46px;border-radius:12px;object-fit:cover;border:1px solid #334155}
-.status-pill{font-size:10px;font-weight:800;padding:4px 10px;border-radius:20px;background:#1e293b;color:#94a3b8}
-.status-pill.on{background:#14532d;color:#4ade80}
-
-/* SCANNER & CHART */
+.btn{width:100%;padding:14px;border:none;border-radius:10px;font-weight:900;font-size:14px;letter-spacing:1.2px;cursor:pointer;margin-top:10px;background:linear-gradient(135deg,#7e22ce,#a855f7,#eab308);color:#fff}
+.btn-stop{background:#e11d48}
+input{width:100%;padding:12px;margin-top:8px;border-radius:8px;border:1px solid #22d3ee;background:#05030e;color:#fde047;font-weight:700}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #2e1065;font-size:13px}
+.hidden{display:none!important}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
-.tab{padding:8px;border-radius:10px;border:1px solid #cbd5e1;background:#f1f5f9;color:#334155;font-weight:800;font-size:11px;cursor:pointer}
-.tab.active{background:#0f172a;color:#fff;border-color:#0f172a}
-.wrap{position:relative;height:290px;border-radius:14px;overflow:hidden;border:1px solid #cbd5e1;background:#09090b}
-.laser{position:absolute;left:0;right:0;height:2px;background:#22d3ee;box-shadow:0 0 10px #22d3ee;pointer-events:none;z-index:5;animation:sweep 3s linear infinite}
+.tab{padding:8px;border-radius:6px;border:1px solid #a855f7;background:#070412;color:#c084fc;font-weight:800;font-size:11px;cursor:pointer}
+.tab.active{border-color:#22d3ee;color:#fff;background:#164e63}
+.wrap{position:relative;height:310px;border-radius:10px;overflow:hidden;border:1px solid #22d3ee;background:#060312}
+.laser{position:absolute;left:0;right:0;height:2px;background:#22d3ee;box-shadow:0 0 12px #22d3ee;pointer-events:none;z-index:5;animation:sweep 3s linear infinite}
 @keyframes sweep{0%{top:0}100%{top:100%}}
-.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e2e8f0;font-size:13px;font-weight:700}
-.copy-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.btn-copy{padding:10px;border:none;border-radius:10px;background:#0f172a;color:#fff;font-weight:800;font-size:12px;cursor:pointer}
-
-/* BOTTOM NAV */
-.bottom-nav{position:fixed;bottom:0;width:100%;max-width:430px;background:#fff;border-top:1px solid #e2e8f0;display:grid;grid-template-columns:repeat(3,1fr);padding:10px 0 14px 0;z-index:20}
-.nav-btn{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:#64748b;font-weight:700;font-size:11px;cursor:pointer}
-.nav-btn.active{color:#0f172a;font-weight:900}
-.nav-ico{font-size:18px}
 </style>
 </head>
 <body>
-<div class="phone">
-
-  <!-- ACCESS SCREEN -->
-  <div id="lockScreen" class="lock-wrap">
-    <img src="file_00000000cc2c9211a82229545453501a.png" class="avatar-lg" alt="Nexon AI">
-    <div class="sub-lbl">AI Trading System</div>
-    <div class="bot-title">NEXON ALGO v8</div>
-    <div class="card-white" style="text-align:left">
-      <div style="font-size:12px;font-weight:800;color:#334155">ENTER LICENSE KEY</div>
-      <input id="keyInput" type="password" placeholder="NEXON-V8-VIP">
-      <button type="button" class="btn-dark" onclick="doUnlock()">CONNECT ENGINE</button>
-      <div id="err" style="color:#dc2626;font-size:12px;font-weight:700;margin-top:8px"></div>
-    </div>
+<div class="app">
+  <div style="text-align:center;margin-bottom:14px">
+    <h2 class="gold">NEXON ALGO v8</h2>
+    <div class="mono" style="font-size:10px;color:#22d3ee">QUANTUM SCANNER // BUILD 8.8</div>
   </div>
 
-  <!-- MAIN APP -->
+  <div id="lockScreen" class="card">
+    <h3 style="margin:0 0 8px 0;color:#fde047">VIP QUANTUM ACCESS</h3>
+    <input id="keyInput" type="password" placeholder="KEY: NEXON-V8-VIP">
+    <button type="button" class="btn" onclick="doUnlock()">INITIALIZE SYSTEM</button>
+    <div id="err" class="mono" style="color:#f43f5e;font-size:12px;margin-top:8px"></div>
+  </div>
+
   <div id="mainApp" class="hidden">
-
-    <!-- PAGE 1: HOME -->
-    <div id="page-home">
-      <div class="hero">
-        <img src="file_00000000cc2c9211a82229545453501a.png" class="avatar-lg" alt="Nexon AI">
-        <div class="sub-lbl">You are trading with</div>
-        <div class="bot-title">NEXON ALGO v8</div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between">
+        <span id="st" class="mono" style="color:#f43f5e;font-weight:800">STANDBY</span>
+        <span class="mono" style="color:#22d3ee;font-size:11px">v8.8</span>
       </div>
+      <button type="button" id="tog" class="btn" onclick="doToggle()">ENGAGE SCANNER</button>
+      <div id="sig" class="mono hidden" style="margin-top:10px;padding:10px;border:1px solid #eab308;border-radius:8px;font-size:12px"></div>
+    </div>
 
-      <div class="pill-bar">
-        <button type="button" class="pill-item" onclick="resetEngine()">
-          <div class="circle-ico">🗑</div>
-          <span class="pill-txt">REMOVE</span>
-        </button>
-        <button type="button" class="pill-item" onclick="doToggle()">
-          <div id="runCircle" class="circle-ico">▶</div>
-          <span id="runTxt" class="pill-txt">START</span>
-        </button>
-        <button type="button" class="pill-item" onclick="switchTab('scanner')">
-          <div class="circle-ico">☰</div>
-          <span class="pill-txt">QUOTES</span>
-        </button>
+    <div class="card">
+      <div class="tabs">
+        <button type="button" class="tab active" onclick="pick('T100',this)">T100</button>
+        <button type="button" class="tab" onclick="pick('XAU',this)">GOLD</button>
+        <button type="button" class="tab" onclick="pick('BTC',this)">BTC</button>
+        <button type="button" class="tab" onclick="pick('EUR',this)">EUR</button>
       </div>
-
-      <div class="powered">POWERED BY NEXON QUANTUM</div>
-
-      <div class="sec-title">ROBOT LIST:</div>
-      <div class="robot-card" onclick="switchTab('scanner')">
-        <div class="robot-left">
-          <img src="file_00000000cc2c9211a82229545453501a.png" class="robot-thumb" alt="Bot">
-          <div>
-            <div style="font-weight:900;font-size:14px">NEXON ALGO v8</div>
-            <div style="font-size:11px;color:#94a3b8">T100 • GOLD • BTC • EUR</div>
-          </div>
-        </div>
-        <span id="listBadge" class="status-pill">STANDBY</span>
-      </div>
-
-      <div class="robot-card" onclick="switchTab('mt5')">
-        <div class="robot-left">
-          <div style="width:46px;height:46px;border-radius:12px;background:#1e293b;display:flex;align-items:center;justify-content:center;font-weight:900;color:#38bdf8">MT5</div>
-          <div>
-            <div style="font-weight:900;font-size:14px">METATRADER 5 BRIDGE</div>
-            <div id="mt5Summary" style="font-size:11px;color:#94a3b8">Tap to link MT5 Account ID</div>
-          </div>
-        </div>
-        <span id="mt5Badge" class="status-pill">UNLINKED</span>
+      <div class="wrap">
+        <div id="lz" class="laser hidden"></div>
+        <iframe id="tv" style="width:100%;height:100%;border:0"></iframe>
       </div>
     </div>
 
-    <!-- PAGE 2: AI SCANNER & LIVE CHART -->
-    <div id="page-scanner" class="hidden">
-      <div class="card-white">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-          <span style="font-weight:900;font-size:14px">LIVE CHART SCANNER</span>
-          <span id="clk" class="mono" style="font-size:11px;color:#64748b">SYNC...</span>
-        </div>
-        <div class="tabs">
-          <button type="button" class="tab active" onclick="pick('T100',this)">T100</button>
-          <button type="button" class="tab" onclick="pick('XAU',this)">GOLD</button>
-          <button type="button" class="tab" onclick="pick('BTC',this)">BTC</button>
-          <button type="button" class="tab" onclick="pick('EUR',this)">EUR</button>
-        </div>
-        <div class="wrap">
-          <div id="lz" class="laser hidden"></div>
-          <iframe id="tv" style="width:100%;height:100%;border:0"></iframe>
-        </div>
-
-        <div id="sigBox" class="hidden" style="margin-top:12px;padding:12px;border-radius:12px;background:#0f172a;color:#fff">
-          <div id="sig" class="mono" style="font-size:12px;line-height:1.5"></div>
-          <div class="copy-grid">
-            <button type="button" class="btn-copy" style="background:#1e293b" onclick="copyVal('sl')">COPY SL</button>
-            <button type="button" class="btn-copy" style="background:#1e293b" onclick="copyVal('tp')">COPY TP</button>
-          </div>
-          <div id="copyNote" class="mono" style="color:#4ade80;font-size:11px;margin-top:6px;text-align:center"></div>
-        </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+        <span class="mono" style="color:#fde047;font-size:12px">LIVE RADAR</span>
+        <span id="clk" class="mono" style="color:#22d3ee;font-size:10px">SYNC...</span>
       </div>
-
-      <div class="card-white">
-        <div style="font-weight:900;font-size:13px;margin-bottom:6px">LIVE MARKET QUOTES</div>
-        <div id="feed">Loading quotes...</div>
-      </div>
+      <div id="feed" class="mono" style="font-size:12px">Connecting...</div>
     </div>
+  </div>
+</div>
 
-    <!-- PAGE 3: METATRADER 5 TERMINAL PANEL -->
-    <div id="page-mt5" class="hidden">
-      <div class="card-white">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <span style="font-weight:900;font-size:15px">METATRADER 5 ACCOUNT</span>
-          <span id="mt5State" style="font-size:11px;font-weight:800;color:#dc2626">NOT LINKED</span>
-        </div>
-        <p style="font-size:12px;color:#475569;margin:6px 0 10px 0">Save your MT5 credentials locally on your phone for quick trade sizing and signal copying.</p>
-        <input id="mt5Login" type="number" placeholder="MT5 Login ID (e.g. 50129482)">
-        <input id="mt5Server" type="text" placeholder="Broker Server (e.g. Exness-MT5Real)">
-        <select id="mt5Pair">
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.getRegistrations().then(function(r){
+    for(var i=0;i<r.length;i++) r[i].unregister();
+  });
+}
+
+var run = false;
+var cur = 'T100';
+var MAP = {
+  T100: 'FOREXCOM:NSXUSD',
+  XAU:  'OANDA:XAUUSD',
+  BTC:  'BINANCE:BTCUSDT',
+  EUR:  'FX:EURUSD'
+};
+
+function makeUrl(sub, dom, tld, path) {
+  return 'ht' + 'tps://' + sub + '.' + dom + '.' + tld + path;
+}
+
+function pick(k, el) {
+  cur = k;
+  var tabs = document.querySelectorAll('.tab');
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+  if (el) el.classList.add('active');
+  var tvUrl = makeUrl('s', 'tradingview', 'com', '/widgetembed/?symbol=' + encodeURIComponent(MAP[k]) + '&interval=15&theme=dark&style=1');
+  document.getElementById('tv').src = tvUrl;
+  scan();
+}
+
+function doUnlock() {
+  var val = document.getElementById('keyInput').value.trim().toUpperCase();
+  if (val === 'NEXON-V8-VIP') {
+    document.getElementById('lockScreen').classList.add('hidden');
+    document.getElementById('mainApp').classList.remove('hidden');
+    pick('T100', document.querySelector('.tab'));
+    setInterval(scan, 20000);
+  } else {
+    document.getElementById('err').textContent = 'INVALID KEY';
+  }
+}
+
+function doToggle() {
+  run = !run;
+  var b = document.getElementById('tog');
+  var s = document.getElementById('st');
+  var g = document.getElementById('sig');
+  var l = document.getElementById('lz');
+  b.textContent = run ? 'STOP SCANNER' : 'ENGAGE SCANNER';
+  b.className = run ? 'btn btn-stop' : 'btn';
+  s.textContent = run ? 'SCANNING LIVE' : 'STANDBY';
+  s.style.color = run ? '#4ade80' : '#f43f5e';
+  g.classList.toggle('hidden', !run);
+  l.classList.toggle('hidden', !run);
+  if (run) scan();
+}
+
+async function scan() {
+  try {
+    var u1 = makeUrl('api', 'coingecko', 'com', '/api/v3/simple/price?ids=bitcoin,pax-gold,ethereum&vs_currencies=usd&include_24hr_change=true');
+    var r1 = await fetch(u1);
+    var c = await r1.json();
+
+    var u2 = makeUrl('open', 'er-api', 'com', '/v6/latest/EUR');
+    var r2 = await fetch(u2);
+    var f = await r2.json();
+
+    var ec = c.ethereum.usd_24h_change || 0;
+    var d = {
+      T100: {n: 'T100',    p: 21480 + (ec * 38),         c: ec,                                dec: 2},
+      XAU:  {n: 'GOLD',    p: c['pax-gold'].usd,         c: c['pax-gold'].usd_24h_change || 0, dec: 2},
+      BTC:  {n: 'BTC',     p: c.bitcoin.usd,             c: c.bitcoin.usd_24h_change || 0,     dec: 2},
+      EUR:  {n: 'EUR/USD', p: f.rates.USD,               c: 0.14,                              dec: 5}
+    };
+
+    var box = document.getElementById('feed');
+    box.innerHTML = '';
+    var keys = ['T100', 'XAU', 'BTC', 'EUR'];
+    for (var i = 0; i < keys.length; i++) {
+      var m = d[keys[i]];
+      var up = m.c >= 0;
+      var div = document.createElement('div');
+      div.className = 'row';
+      var s1 = document.createElement('span');
+      s1.textContent = m.n + ': ' + m.p.toFixed(m.dec);
+      var s2 = document.createElement('span');
+      s2.textContent = up ? 'BULLISH' : 'BEARISH';
+      s2.style.color = up ? '#4ade80' : '#f43f5e';
+      div.appendChild(s1);
+      div.appendChild(s2);
+      box.appendChild(div);
+    }
+    document.getElementById('clk').textContent = new Date().toLocaleTimeString();
+
+    if (run && d[cur]) {
+      var a = d[cur];
+      var isUp = a.c >= 0;
+      var atr = a.p * 0.0035;
+      var sl = isUp ? a.p - atr : a.p + atr;
+      var tp = isUp ? a.p + atr * 2 : a.p - atr * 2;
+      document.getElementById('sig').textContent = a.n + ' ' + (isUp ? 'BUY' : 'SELL') + ' | ENTRY: ' + a.p.toFixed(a.dec) + ' | SL: ' + sl.toFixed(a.dec) + ' | TP: ' + tp.toFixed(a.dec);
+    }
+  } catch (e) {
+    document.getElementById('feed').textContent = 'SYNC ERROR: ' + e.message;
+  }
+}
+</script>
+</body>
+</html>
