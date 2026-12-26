@@ -11,30 +11,36 @@
 <style>
   *{box-sizing:border-box}
   body{margin:0;font-family:Arial,sans-serif;padding:14px;color:#000;background:#000 url('wallpaper.png') no-repeat center center fixed;background-size:cover}
-  .wrap{max-width:460px;margin:0 auto}
+  .wrap{max-width:480px;margin:0 auto}
   .logo{text-align:center;padding:10px 0 6px}
   .logo img{width:115px;height:115px;border-radius:26px;border:3px solid #00c853;box-shadow:0 0 25px #00c853;object-fit:cover;background:#000}
   .logo h1{font-size:32px;margin:8px 0 0;color:#fff;letter-spacing:2px;text-shadow:0 2px 10px #000}
   .logo h1 span{color:#00c853}
   .logo p{color:#fff;font-size:12px;letter-spacing:4px;margin:6px 0}
-  .card{background:rgba(255,255,255,.96);border:2px solid #000;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 0 0 3px #00c853}
-  .card-black{background:rgba(0,0,0,.88);border:2px solid #00c853;border-radius:20px;padding:18px;margin-bottom:14px;color:#fff}
+  .card{background:rgba(255,255,255,.96);border:2px solid #000;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 0 0 3px #00c853}
+  .card-black{background:rgba(0,0,0,.88);border:2px solid #00c853;border-radius:20px;padding:16px;margin-bottom:14px;color:#fff}
   label{font-size:12px;font-weight:bold;letter-spacing:1px}
-  input,select{width:100%;padding:14px;border-radius:12px;border:2px solid #000;background:#fff;color:#000;margin:6px 0 12px;font-size:16px;outline:none}
-  input:focus{border-color:#00c853;box-shadow:0 0 0 2px #00c853}
-  button{width:100%;border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
+  input,select{width:100%;padding:13px;border-radius:12px;border:2px solid #000;background:#fff;color:#000;margin:6px 0 10px;font-size:16px;outline:none}
+  button{width:100%;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:8px}
   .btn-green{background:#00c853;color:#fff;border:2px solid #000}
   .btn-black{background:#000;color:#fff;border:2px solid #00c853}
-  #msg{font-size:14px;text-align:center;padding:8px;font-weight:bold;min-height:20px}
-  .plan{border:2px solid #000;border-radius:16px;padding:16px;margin-bottom:12px;background:#fff;color:#000}
+  .plan{border:2px solid #000;border-radius:16px;padding:14px;margin-bottom:12px;background:#fff;color:#000}
   .plan.active{border:3px solid #00c853;box-shadow:0 0 0 2px #00c853}
-  .plan h3{margin:0;font-size:18px}
-  .plan .price{font-size:26px;font-weight:bold;margin:6px 0;color:#00c853}
+  .plan .price{font-size:24px;font-weight:bold;margin:6px 0;color:#00c853}
   .badge{display:inline-block;background:#00c853;color:#fff;font-size:11px;font-weight:bold;padding:4px 10px;border-radius:20px}
   .badge-black{background:#000;color:#fff}
-  .center{text-align:center;font-size:12px;color:#000}
   .feature{padding:10px;border-radius:10px;background:#000;color:#fff;margin:6px 0;font-size:14px;display:flex;justify-content:space-between}
   .feature b{color:#00c853}
+  .signal{border:2px solid #000;border-radius:14px;padding:12px;margin:8px 0;background:#fff;display:flex;justify-content:space-between;align-items:center}
+  .signal b{font-size:16px}
+  .buy{color:#00c853} .sell{color:#ff1744}
+  .pill{padding:6px 12px;border-radius:20px;font-weight:bold;font-size:12px;color:#fff}
+  .pill-buy{background:#00c853} .pill-sell{background:#ff1744} .pill-wait{background:#000}
+  .row{display:flex;gap:8px} .row>div{flex:1}
+  .ticker{border-radius:12px;overflow:hidden;margin-bottom:14px;border:2px solid #00c853}
+  .chartBox{border-radius:14px;overflow:hidden;border:2px solid #000;background:#000}
+  .session{padding:10px;border-radius:10px;background:#fff;color:#000;margin:6px 0;font-size:13px;display:flex;justify-content:space-between;border:2px solid #000}
+  .live-dot{color:#00c853}
 </style>
 </head>
 <body>
@@ -46,64 +52,87 @@
     <p>GREEN • WHITE • BLACK</p>
   </div>
 
+  <!-- LIVE TICKER -->
+  <div class="ticker">
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+      {"symbols":[{"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},{"proName":"FOREXCOM:NSXUSD","title":"US 100"},{"proName":"FX_IDC:EURUSD","title":"EUR/USD"},{"proName":"FX_IDC:GBPUSD","title":"GBP/USD"},{"proName":"FX_IDC:USDJPY","title":"USD/JPY"},{"proName":"BITSTAMP:BTCUSD","title":"Bitcoin"},{"proName":"BITSTAMP:ETHUSD","title":"Ethereum"},{"proName":"OANDA:XAUUSD","title":"Gold"}],"showSymbolLogo":true,"colorTheme":"dark","isTransparent":false,"displayMode":"adaptive","locale":"en"}
+      </script>
+    </div>
+  </div>
+
   <div class="card-black">
     <label style="color:#00c853">🤖 YOUR PLAN</label>
-    <div id="currentPlan" style="font-size:19px;font-weight:bold;margin:6px 0;color:#fff">FREE PLAN - Basic Login</div>
-    <div id="planMsg" style="color:#fff">Upgrade to unlock Pro features</div>
+    <div id="currentPlan" style="font-size:19px;font-weight:bold;margin:6px 0">FREE PLAN</div>
+    <div id="planMsg">Upgrade to unlock VIP signals</div>
   </div>
 
+  <!-- LIVE CHART -->
   <div class="card">
-    <h3 style="margin:0">🔐 MT5 LOGIN - DERIV</h3>
-    <p style="color:#333;font-size:13px">Type your login yourself - never saved to GitHub</p>
-    <label>Broker</label>
-    <input value="Deriv" readonly>
-    <label>MT5 Login</label>
-    <input id="mt5Login" type="text" inputmode="numeric" placeholder="Enter MT5 login">
-    <label>MT5 Password</label>
-    <input id="mt5Pass" type="password" placeholder="Enter MT5 password">
-    <label>Server</label>
-    <select id="mt5Server">
-      <option value="Deriv-Server">Deriv-Server</option>
-      <option value="Deriv-Server-02">Deriv-Server-02</option>
-      <option value="Deriv-Demo">Deriv-Demo</option>
+    <h3 style="margin:0 0 8px">📈 LIVE CHART - TradingView</h3>
+    <label>Choose Pair</label>
+    <select id="pairSelect">
+      <option value="FX:EURUSD">EUR/USD</option>
+      <option value="FX:GBPUSD">GBP/USD</option>
+      <option value="FX:USDJPY">USD/JPY</option>
+      <option value="OANDA:XAUUSD">GOLD - XAU/USD</option>
+      <option value="BINANCE:BTCUSDT">BTC / USDT</option>
+      <option value="BINANCE:ETHUSDT">ETH / USDT</option>
+      <option value="CAPITALCOM:US100">US100</option>
+      <option value="CAPITALCOM:US500">US500</option>
     </select>
-    <div id="msg"></div>
-    <button class="btn-green" id="openMt5Btn">🚀 OPEN MT5 WEB TERMINAL →</button>
-    <button class="btn-black" id="clearBtn">Clear</button>
+    <div class="chartBox">
+      <div id="tvChart" style="height:380px"></div>
+    </div>
+    <p style="font-size:12px;color:#555;margin:8px 0 0">Chart from TradingView • Tap pair to change • Use tools on chart</p>
   </div>
 
+  <!-- SIGNALS -->
+  <div class="card">
+    <h3 style="margin:0 0 6px">⚡ NEXON SIGNALS <span class="live-dot">● LIVE</span></h3>
+    <p style="font-size:12px;color:#555;margin:0">Auto refresh every 30s • For learning, not financial advice</p>
+    <button class="btn-green" id="newSignalBtn">🔄 Generate New Signal</button>
+    <div id="signalsBox"></div>
+  </div>
+
+  <!-- RISK CALCULATOR -->
+  <div class="card">
+    <h3 style="margin:0 0 8px">🧮 RISK CALCULATOR</h3>
+    <div class="row">
+      <div><label>Balance (R)</label><input id="balance" type="number" value="1000"></div>
+      <div><label>Risk %</label><input id="riskPct" type="number" value="2"></div>
+    </div>
+    <div class="row">
+      <div><label>Stop Loss (pips)</label><input id="slPips" type="number" value="20"></div>
+      <div><label>Pip Value (R)</label><input id="pipVal" type="number" value="10"></div>
+    </div>
+    <button class="btn-black" id="calcBtn">Calculate Lot Size</button>
+    <div id="calcResult" style="text-align:center;font-weight:bold;font-size:18px;margin-top:10px;color:#00c853">Lot: 0.10</div>
+    <div id="calcDetail" style="text-align:center;font-size:12px;color:#333">Risk Amount: R20</div>
+  </div>
+
+  <!-- MARKET SESSIONS -->
+  <div class="card-black">
+    <h3 style="margin:0 0 10px">🌍 MARKET SESSIONS - SA TIME</h3>
+    <div class="session"><span>🇿🇦 London</span><b>10:00 - 18:30</b></div>
+    <div class="session"><span>🇺🇸 New York</span><b>15:30 - 00:00</b></div>
+    <div class="session"><span>🇯🇵 Tokyo / Asia</span><b>02:00 - 10:00</b></div>
+    <div class="session"><span>🇦🇺 Sydney</span><b>00:00 - 08:00</b></div>
+    <div style="font-size:12px;color:#ccc;margin-top:8px">Best time to trade: London + New York overlap 15:30 - 18:30 SA time 🔥</div>
+  </div>
+
+  <!-- SUBSCRIPTIONS -->
   <div class="card">
     <h3 style="margin:0 0 12px">💎 SUBSCRIPTIONS</h3>
-    <div class="plan" id="planFree">
-      <h3>FREE <span class="badge badge-black">CURRENT</span></h3>
-      <div class="price" style="color:#000">R0 / month</div>
-      <ul><li>MT5 Login</li><li>Basic Dashboard</li></ul>
-      <button class="btn-black" onclick="choosePlan('FREE')">Choose Free</button>
-    </div>
-    <div class="plan" id="planPro">
-      <h3>PRO <span class="badge">POPULAR</span></h3>
-      <div class="price">R149 / month</div>
-      <ul><li>Everything in Free</li><li>Green Live Chart</li><li>Auto Trade Signals</li><li>Priority Support</li></ul>
-      <button class="btn-green" onclick="choosePlan('PRO')">Subscribe PRO - R149</button>
-    </div>
-    <div class="plan" id="planVip">
-      <h3>VIP 👑</h3>
-      <div class="price">R299 / month</div>
-      <ul><li>Everything in PRO</li><li>VIP Quantum Signals</li><li>1-on-1 Setup Help</li><li>Early Access to V9</li></ul>
-      <button class="btn-black" onclick="choosePlan('VIP')">Subscribe VIP - R299</button>
-    </div>
-    <div class="center">Tap Subscribe, send proof to admin to activate.</div>
-  </div>
-
-  <div class="card-black">
-    <h3 style="margin:0 0 10px">⚡ PRO FEATURES</h3>
-    <div class="feature"><span>Green Live Chart</span><b id="f1">🔒 Locked</b></div>
-    <div class="feature"><span>Auto Trade Signals</span><b id="f2">🔒 Locked</b></div>
-    <div class="feature"><span>VIP Quantum Signals</span><b id="f3">🔒 Locked</b></div>
+    <div class="plan" id="planFree"><h3>FREE <span class="badge badge-black">CURRENT</span></h3><div class="price" style="color:#000">R0 / month</div><ul><li>Live Chart</li><li>1 Signal / Day</li></ul><button class="btn-black" onclick="choosePlan('FREE')">Choose Free</button></div>
+    <div class="plan" id="planPro"><h3>PRO <span class="badge">POPULAR</span></h3><div class="price">R149 / month</div><ul><li>Unlimited Signals</li><li>Risk Calculator Pro</li><li>Priority Support</li></ul><button class="btn-green" onclick="choosePlan('PRO')">Subscribe PRO - R149</button></div>
+    <div class="plan" id="planVip"><h3>VIP 👑</h3><div class="price">R299 / month</div><ul><li>Everything in PRO</li><li>VIP Quantum Signals</li><li>1-on-1 Setup</li></ul><button class="btn-black" onclick="choosePlan('VIP')">Subscribe VIP - R299</button></div>
   </div>
 
 </div>
 
+<script src="https://s3.tradingview.com/tv.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
