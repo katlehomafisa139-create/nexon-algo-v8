@@ -3,52 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXON FUTURE // MT5</title>
+<title>NEXON // GREEN WHITE BLACK</title>
 <style>
-  *{box-sizing:border-box} body{margin:0;background:#050510;color:#fff;font-family:Arial,sans-serif;padding:14px;overflow-x:hidden}
-  body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 20% 0%, #ff00cc33 0%, transparent 40%),radial-gradient(circle at 90% 20%, #00e5ff33 0%, transparent 40%),radial-gradient(circle at 50% 100%, #7b00ff33 0%, transparent 40%);pointer-events:none;z-index:0}
-  .wrap{position:relative;z-index:1;max-width:460px;margin:0 auto}
-  .logo{text-align:center;padding:14px 0 4px}
-  .logo h1{font-size:30px;margin:0;letter-spacing:2px} .logo h1 span{background:linear-gradient(90deg,#00e676,#00e5ff,#ff00cc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-  .logo p{color:#aaa;font-size:12px;letter-spacing:3px;margin:4px 0}
-  .card{background:rgba(20,20,40,.85);backdrop-filter:blur(10px);border:1px solid #3a3a6a;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 0 30px #00e5ff22}
-  .glow{border:1px solid #00e676;box-shadow:0 0 25px #00e67655}
-  label{font-size:12px;color:#aaa;letter-spacing:1px}
-  input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #444;background:#0a0a1a;color:#fff;margin:6px 0 12px;font-size:16px;outline:none}
-  input:focus{border-color:#00e5ff;box-shadow:0 0 12px #00e5ff66}
+  *{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;padding:14px;color:#000;
+    background:#000 url('wallpaper.png') no-repeat center center fixed;
+    background-size:cover;
+  }
+  .wrap{max-width:460px;margin:0 auto}
+  .logo{text-align:center;padding:10px 0 6px}
+  .logo img{width:110px;height:110px;border-radius:26px;border:3px solid #00c853;box-shadow:0 0 25px #00c853;object-fit:cover;background:#000}
+  .logo h1{font-size:32px;margin:8px 0 0;color:#fff;letter-spacing:2px;text-shadow:0 2px 10px #000} .logo h1 span{color:#00c853}
+  .logo p{color:#fff;font-size:12px;letter-spacing:4px;margin:6px 0;opacity:.9}
+  .card{background:rgba(255,255,255,.96);border:2px solid #000;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 0 0 3px #00c853}
+  .card-black{background:rgba(0,0,0,.88);border:2px solid #00c853;border-radius:20px;padding:18px;margin-bottom:14px;color:#fff}
+  label{font-size:12px;color:#000;font-weight:bold;letter-spacing:1px}
+  .card-black label{color:#fff}
+  input,select{width:100%;padding:14px;border-radius:12px;border:2px solid #000;background:#fff;color:#000;margin:6px 0 12px;font-size:16px;outline:none}
+  input:focus{border-color:#00c853;box-shadow:0 0 0 2px #00c853}
   button{width:100%;border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
-  .btn-neon{background:linear-gradient(90deg,#00e676,#00e5ff);color:#000}
-  .btn-pink{background:linear-gradient(90deg,#ff00cc,#7b00ff);color:#fff}
-  .btn-grey{background:#222;color:#fff}
-  #msg{font-size:14px;text-align:center;padding:8px;color:#ffcc00;min-height:20px}
-  .plan{border:1px solid #333;border-radius:16px;padding:16px;margin-bottom:12px;background:#0c0c22}
-  .plan.active{border:2px solid #00e676;box-shadow:0 0 20px #00e67644}
-  .plan h3{margin:0;font-size:18px} .plan .price{font-size:26px;font-weight:bold;margin:6px 0}
-  .plan ul{margin:8px 0;padding-left:18px;font-size:13px;color:#ccc;line-height:1.6}
-  .badge{display:inline-block;background:#00e676;color:#000;font-size:11px;font-weight:bold;padding:4px 10px;border-radius:20px}
-  .badge-pro{background:#ff00cc;color:#fff}
-  .center{text-align:center;font-size:12px;color:#aaa}
-  .feature{padding:10px;border-radius:10px;background:#111130;margin:6px 0;font-size:14px;display:flex;justify-content:space-between}
-  .locked{opacity:.45}
+  .btn-green{background:#00c853;color:#fff;border:2px solid #000}
+  .btn-black{background:#000;color:#fff;border:2px solid #00c853}
+  #msg{font-size:14px;text-align:center;padding:8px;color:#000;font-weight:bold;min-height:20px}
+  .plan{border:2px solid #000;border-radius:16px;padding:16px;margin-bottom:12px;background:#fff;color:#000}
+  .plan.active{border:3px solid #00c853;box-shadow:0 0 0 2px #00c853}
+  .plan h3{margin:0;font-size:18px} .plan .price{font-size:26px;font-weight:bold;margin:6px 0;color:#00c853}
+  .plan ul{margin:8px 0;padding-left:18px;font-size:13px;line-height:1.6}
+  .badge{display:inline-block;background:#00c853;color:#fff;font-size:11px;font-weight:bold;padding:4px 10px;border-radius:20px}
+  .badge-black{background:#000;color:#fff}
+  .center{text-align:center;font-size:12px;color:#000}
+  .feature{padding:10px;border-radius:10px;background:#000;color:#fff;margin:6px 0;font-size:14px;display:flex;justify-content:space-between}
+  .feature b{color:#00c853}
+  .divider{height:3px;background:#00c853;border-radius:10px;margin:10px 0}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <div class="logo">
+    <img src="bot-face.png" alt="NEXON BOT">
     <h1>NEXON <span>FUTURE</span></h1>
-    <p>MT5 • DERIV • 2099 EDITION</p>
+    <p>GREEN • WHITE • BLACK</p>
   </div>
 
-  <div class="card glow">
-    <label>🤖 YOUR PLAN</label>
-    <div id="currentPlan" style="font-size:18px;font-weight:bold;margin:6px 0">FREE PLAN - Basic Login</div>
-    <div class="center" id="planMsg">Upgrade to unlock Pro features</div>
+  <div class="card-black">
+    <label style="color:#00c853">🤖 YOUR PLAN</label>
+    <div id="currentPlan" style="font-size:19px;font-weight:bold;margin:6px 0;color:#fff">FREE PLAN - Basic Login</div>
+    <div id="planMsg" style="color:#fff">Upgrade to unlock Pro features</div>
+    <div class="divider"></div>
+    <div style="font-size:12px;color:#fff">MT5 • DERIV • GREEN EDITION</div>
   </div>
 
   <div class="card">
     <h3 style="margin:0">🔐 MT5 LOGIN - DERIV</h3>
-    <p style="color:#aaa;font-size:13px">Type your login yourself - never saved to GitHub</p>
+    <p style="color:#333;font-size:13px">Type your login yourself - never saved to GitHub</p>
     <label>Broker</label>
     <input value="Deriv" readonly>
     <label>MT5 Login</label>
@@ -62,53 +69,36 @@
       <option value="Deriv-Demo">Deriv-Demo</option>
     </select>
     <div id="msg"></div>
-    <button class="btn-neon" id="openMt5Btn">🚀 OPEN MT5 WEB TERMINAL →</button>
-    <button class="btn-grey" id="clearBtn">Clear</button>
+    <button class="btn-green" id="openMt5Btn">🚀 OPEN MT5 WEB TERMINAL →</button>
+    <button class="btn-black" id="clearBtn">Clear</button>
   </div>
 
   <div class="card">
     <h3 style="margin:0 0 12px">💎 SUBSCRIPTIONS</h3>
-
     <div class="plan" id="planFree">
-      <h3>FREE <span class="badge">CURRENT</span></h3>
-      <div class="price">R0 / month</div>
-      <ul>
-        <li>MT5 Login</li>
-        <li>Basic Dashboard</li>
-      </ul>
-      <button class="btn-grey" onclick="choosePlan('FREE')">Choose Free</button>
+      <h3>FREE <span class="badge badge-black">CURRENT</span></h3>
+      <div class="price" style="color:#000">R0 / month</div>
+      <ul><li>MT5 Login</li><li>Basic Dashboard</li></ul>
+      <button class="btn-black" onclick="choosePlan('FREE')">Choose Free</button>
     </div>
-
     <div class="plan" id="planPro">
-      <h3>PRO <span class="badge badge-pro">POPULAR</span></h3>
+      <h3>PRO <span class="badge">POPULAR</span></h3>
       <div class="price">R149 / month</div>
-      <ul>
-        <li>Everything in Free</li>
-        <li>Futuristic Live Chart</li>
-        <li>Auto Trade Signals</li>
-        <li>Priority Support</li>
-      </ul>
-      <button class="btn-neon" onclick="choosePlan('PRO')">Subscribe PRO - R149</button>
+      <ul><li>Everything in Free</li><li>Green Live Chart</li><li>Auto Trade Signals</li><li>Priority Support</li></ul>
+      <button class="btn-green" onclick="choosePlan('PRO')">Subscribe PRO - R149</button>
     </div>
-
     <div class="plan" id="planVip">
       <h3>VIP 👑</h3>
       <div class="price">R299 / month</div>
-      <ul>
-        <li>Everything in PRO</li>
-        <li>VIP Quantum Signals</li>
-        <li>1-on-1 Setup Help</li>
-        <li>Early Access to V9</li>
-      </ul>
-      <button class="btn-pink" onclick="choosePlan('VIP')">Subscribe VIP - R299</button>
+      <ul><li>Everything in PRO</li><li>VIP Quantum Signals</li><li>1-on-1 Setup Help</li><li>Early Access to V9</li></ul>
+      <button class="btn-black" onclick="choosePlan('VIP')">Subscribe VIP - R299</button>
     </div>
-
-    <div class="center">After you tap Subscribe, send proof to admin to activate.<br>For now it saves your choice on your phone.</div>
+    <div class="center">Tap Subscribe, send proof to admin to activate.</div>
   </div>
 
-  <div class="card" id="proFeatures">
+  <div class="card-black">
     <h3 style="margin:0 0 10px">⚡ PRO FEATURES</h3>
-    <div class="feature"><span>Futuristic Live Chart</span><b id="f1">🔒 Locked</b></div>
+    <div class="feature"><span>Green Live Chart</span><b id="f1">🔒 Locked</b></div>
     <div class="feature"><span>Auto Trade Signals</span><b id="f2">🔒 Locked</b></div>
     <div class="feature"><span>VIP Quantum Signals</span><b id="f3">🔒 Locked</b></div>
   </div>
@@ -135,7 +125,6 @@ function choosePlan(p){
   if(p!=='FREE') alert('You chose '+p+'! 🔥\nSend payment proof to admin to activate fully.');
 }
 renderPlan();
-
 document.getElementById('openMt5Btn').onclick = () => {
   const login = document.getElementById('mt5Login').value.trim();
   const pass = document.getElementById('mt5Pass').value.trim();
