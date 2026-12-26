@@ -24,10 +24,8 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
 .btn{width:100%;padding:14px;border:none;border-radius:10px;font-weight:900;font-size:14px;letter-spacing:1.5px;cursor:pointer;margin-top:10px;text-transform:uppercase;transition:0.25s}
 .btn-vip{background:linear-gradient(135deg,#7e22ce 0%,#a855f7 50%,#eab308 100%);color:#fff;box-shadow:0 0 22px rgba(168,85,247,0.5)}
-.btn-vip:active{transform:scale(0.98)}
 .btn-stop{background:linear-gradient(90deg,#e11d48,#881337);color:#fff;box-shadow:0 0 20px rgba(244,63,94,0.45)}
 input,select{width:100%;padding:12px;margin-top:8px;border-radius:8px;border:1px solid rgba(34,211,238,0.45);background:rgba(5,3,14,0.95);color:var(--gold);font-weight:700;font-size:14px;outline:none}
-input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 12px rgba(253,224,71,0.25)}
 .badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:1px;background:rgba(34,211,238,0.12);border:1px solid var(--cyan);color:var(--cyan)}
 .row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(168,85,247,0.18);font-size:13px}
 .row:last-child{border-bottom:none}
@@ -36,7 +34,7 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 12px rgba(253,2
 .logo-ring{position:relative;width:82px;height:82px;margin:0 auto 10px auto;border-radius:50%;padding:3px;background:conic-gradient(from 0deg,var(--cyan),var(--purple),var(--gold),var(--cyan));box-shadow:0 0 25px rgba(34,211,238,0.45)}
 .logo-ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;background:#04020a}
 .chart-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
-.tab-btn{padding:8px 4px;border-radius:6px;border:1px solid rgba(168,85,247,0.4);background:rgba(7,4,18,0.9);color:#c084fc;font-weight:800;font-size:11px;letter-spacing:0.5px;cursor:pointer;transition:0.2s}
+.tab-btn{padding:8px 4px;border-radius:6px;border:1px solid rgba(168,85,247,0.4);background:rgba(7,4,18,0.9);color:#c084fc;font-weight:800;font-size:11px;cursor:pointer}
 .tab-btn.active{border-color:var(--cyan);background:rgba(34,211,238,0.16);color:#fff;box-shadow:0 0 12px rgba(34,211,238,0.3)}
 .chart-wrap{position:relative;height:310px;border-radius:10px;overflow:hidden;border:1px solid rgba(34,211,238,0.35);background:#060312}
 #tv_chart_container{width:100%;height:100%}
@@ -60,44 +58,38 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 12px rgba(253,2
     <div class="mono" style="font-size:10px;color:var(--cyan);letter-spacing:2.5px;margin-top:3px">QUANTUM NEURAL SCANNER // VIP</div>
   </div>
 
-  <!-- ACCESS PORTAL -->
   <div id="lockScreen" class="hud-card">
     <div class="badge" style="margin-bottom:8px">ENCRYPTED GATEWAY</div>
     <h3 style="margin:4px 0;color:var(--gold);font-size:17px">VIP QUANTUM ACCESS</h3>
     <p style="color:#cbd5e1;font-size:12px;line-height:1.5">Authenticate with your Nexon v8 Master Key to initialize live T100, Gold &amp; BTC telemetry.</p>
-    <input id="keyInput" type="password" placeholder="ENTER ACCESS KEY" onkeydown="if(event.key==='Enter') unlock()">
-    <button type="button" class="btn btn-vip" onclick="unlock()">INITIALIZE SYSTEM</button>
+    <input id="keyInput" type="password" placeholder="ENTER ACCESS KEY">
+    <button type="button" id="unlockBtn" class="btn btn-vip">INITIALIZE SYSTEM</button>
   </div>
 
-  <!-- MAIN SCANNER DASHBOARD -->
   <div id="mainApp" class="hidden">
-    <!-- ENGINE CONTROL -->
     <div class="hud-card">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div>
           <div class="mono" style="color:#a855f7;font-size:10px;letter-spacing:1px">CORE ENGINE TELEMETRY</div>
-          <div id="statusTxt" class="mono" style="font-weight:800;color:var(--red);font-size:13px;margin-top:4px">
-            <span id="statusDot" class="pulse-dot"></span>STANDBY MODE
-          </div>
+          <div id="statusTxt" class="mono" style="font-weight:800;color:var(--red);font-size:13px;margin-top:4px"><span class="pulse-dot"></span>STANDBY MODE</div>
         </div>
         <span class="badge">v8.4 LIVE</span>
       </div>
       <div id="scanProgress" class="scan-bar hidden"><div class="scan-fill"></div></div>
-      <button type="button" id="toggleBtn" class="btn btn-vip" onclick="toggleBot()">ENGAGE AUTO-SCANNER</button>
+      <button type="button" id="toggleBtn" class="btn btn-vip">ENGAGE AUTO-SCANNER</button>
       <div id="liveAlert" class="sigbox hidden"></div>
     </div>
 
-    <!-- LIVE CHART SCANNER -->
     <div class="hud-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
         <h4 class="mono" style="margin:0;color:var(--gold);font-size:13px">◈ LIVE CHART SCANNER</h4>
         <span id="chartLabel" class="mono" style="font-size:11px;color:var(--cyan);font-weight:700">T100 // US100</span>
       </div>
       <div class="chart-tabs">
-        <button type="button" class="tab-btn active" id="tab-T100" onclick="selectAsset('T100')">T100</button>
-        <button type="button" class="tab-btn" id="tab-XAU" onclick="selectAsset('XAU')">GOLD</button>
-        <button type="button" class="tab-btn" id="tab-BTC" onclick="selectAsset('BTC')">BTC</button>
-        <button type="button" class="tab-btn" id="tab-EUR" onclick="selectAsset('EUR')">EUR/USD</button>
+        <button type="button" class="tab-btn active" data-asset="T100">T100</button>
+        <button type="button" class="tab-btn" data-asset="XAU">GOLD</button>
+        <button type="button" class="tab-btn" data-asset="BTC">BTC</button>
+        <button type="button" class="tab-btn" data-asset="EUR">EUR/USD</button>
       </div>
       <div class="chart-wrap">
         <div id="laserBeam" class="laser-line hidden"></div>
@@ -105,7 +97,6 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 12px rgba(253,2
       </div>
     </div>
 
-    <!-- LIVE MARKET RADAR -->
     <div class="hud-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
         <h4 class="mono" style="margin:0;color:var(--gold);font-size:13px">◈ MULTI-ASSET RADAR</h4>
@@ -114,11 +105,10 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 12px rgba(253,2
       <div id="feedList" class="mono" style="font-size:12px;color:#c084fc">Establishing satellite feed...</div>
     </div>
 
-    <!-- EXECUTION PARAMETERS -->
     <div class="hud-card">
       <h4 class="mono" style="margin:0 0 8px 0;color:var(--gold);font-size:13px">◈ EXECUTION PARAMETERS</h4>
       <label class="mono" style="font-size:11px;color:var(--cyan)">TARGET INSTRUMENT</label>
-      <select id="assetSel" onchange="selectAsset(this.value)">
+      <select id="assetSel">
         <option value="T100">T100 (US Tech 100)</option>
         <option value="XAU">XAUUSD (Gold Spot)</option>
         <option value="BTC">Bitcoin (BTC/USDT)</option>
@@ -131,13 +121,35 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 12px rgba(253,2
 </div>
 
 <script>
-let running = false;
+(function() {
+  var running = false;
 
-const TV_SYMBOLS = {
-  T100: { symbol: "FOREXCOM:NSXUSD", label: "T100 // US TECH 100" },
-  XAU:  { symbol: "OANDA:XAUUSD",    label: "XAUUSD // GOLD SPOT" },
-  BTC:  { symbol: "BINANCE:BTCUSDT", label: "BTCUSDT // BITCOIN" },
-  EUR:  { symbol: "FX:EURUSD",       label: "EURUSD // FOREX" }
-};
+  var TV_SYMBOLS = {
+    T100: { symbol: "FOREXCOM:NSXUSD", label: "T100 // US TECH 100" },
+    XAU:  { symbol: "OANDA:XAUUSD",    label: "XAUUSD // GOLD SPOT" },
+    BTC:  { symbol: "BINANCE:BTCUSDT", label: "BTCUSDT // BITCOIN" },
+    EUR:  { symbol: "FX:EURUSD",       label: "EURUSD // FOREX" }
+  };
 
-function injectTVScript(callback) {
+  function buildUrl(parts) {
+    return "https://" + parts.join(".");
+  }
+
+  function injectTVScript(callback) {
+    if (window.TradingView) {
+      callback();
+      return;
+    }
+    var existing = document.getElementById("tv-lib");
+    if (existing) {
+      existing.addEventListener("load", callback);
+      return;
+    }
+    var s = document.createElement("script");
+    s.id = "tv-lib";
+    s.src = buildUrl(["s3", "tradingview", "com"]) + "/tv.js";
+    s.onload = callback;
+    document.head.appendChild(s);
+  }
+
+  function loadChart(assetKey) {
