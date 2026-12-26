@@ -3,164 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXON ALGO v8 // QUANTUM</title>
+<title>NEXON ALGO v8 // SIGNAL ONLY</title>
 <style>
   *{box-sizing:border-box} body{margin:0;background:#0a0a0f;color:#fff;font-family:Arial,sans-serif;padding:12px}
   .card{background:#14141d;border:1px solid #2a2a3a;border-radius:14px;padding:14px;margin-bottom:12px}
   h1{font-size:20px;margin:0} h1 span{color:#00e676} .sub{color:#aaa;font-size:12px}
-  button{width:100%;border:none;border-radius:10px;padding:14px;font-size:16px;font-weight:bold;cursor:pointer}
-  .red{background:#ff444f;color:#fff} .green{background:#00c853;color:#fff} .grey{background:#333;color:#fff}
-  input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0a0a0f;color:#fff;margin:6px 0;font-size:15px}
-  label{font-size:12px;color:#aaa} .row{display:flex;gap:8px} .row>div{flex:1}
-  #status{font-size:13px;text-align:center;padding:8px}
+  button{width:100%;border:none;border-radius:10px;padding:14px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
+  .green{background:#00c853;color:#fff} .red{background:#ff444f;color:#fff} .grey{background:#333;color:#fff} .blue{background:#2979ff;color:#fff}
+  select{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0a0a0f;color:#fff;margin:6px 0}
+  label{font-size:12px;color:#aaa} #status{font-size:13px;text-align:center;padding:8px}
   .stat{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
-  #log{font-size:12px;max-height:160px;overflow:auto;background:#000;padding:8px;border-radius:8px;color:#0f0}
+  #lastDigit{font-size:64px;text-align:center;font-weight:bold;margin:6px 0}
+  #signal{font-size:22px;text-align:center;font-weight:bold;padding:14px;border-radius:12px;margin:8px 0}
+  .sig-over{background:#00c853} .sig-under{background:#ff444f} .sig-wait{background:#333}
+  #log{font-size:12px;max-height:140px;overflow:auto;background:#000;padding:8px;border-radius:8px;color:#0f0}
+  .row{display:flex;gap:8px} .row button{flex:1}
 </style>
 </head>
 <body>
 
 <div class="card">
-  <h1>NEXON ALGO <span>v8 // QUANTUM</span></h1>
-  <div class="sub">Nexonv8_8 • Fixed Connection • Volatility 24/7</div>
-  <div id="status">Not connected</div>
+  <h1>NEXON ALGO <span>v8 // SIGNAL ONLY</span></h1>
+  <div class="sub">No Login • No Token • Just Signals • You Trade Manually</div>
+  <div id="status">Connecting to live feed...</div>
 </div>
 
 <div class="card">
-  <button class="red" id="loginBtn">Login with Deriv</button>
-  <p style="font-size:12px;color:#aaa;text-align:center">Option 1: Login</p>
-  <label>Option 2: Paste Token</label>
-  <input id="manualToken" type="password" placeholder="Paste your token here">
-  <button class="green" id="connectTokenBtn">CONNECT WITH TOKEN</button>
-  <button class="grey" id="logoutBtn" style="margin-top:8px">Logout / Clear Token</button>
+  <label>Market</label>
+  <select id="symbol">
+    <option value="R_100">Volatility 100</option>
+    <option value="R_75">Volatility 75</option>
+    <option value="R_50">Volatility 50</option>
+    <option value="R_25">Volatility 25</option>
+    <option value="R_10">Volatility 10</option>
+  </select>
+  <div>Last Digit Live</div>
+  <div id="lastDigit">-</div>
+  <div id="signal" class="sig-wait">WAITING FOR TICK...</div>
+  <div style="font-size:12px;color:#aaa;text-align:center">Signal updates every tick. When it says BUY, open Deriv app and trade it yourself in 5 ticks.</div>
 </div>
 
 <div class="card">
+  <div class="stat"><span>Wins (you tap)</span><b id="wl">0 / 0</b></div>
+  <div class="stat"><span>Last 10 Digits</span><b id="history">-</b></div>
   <div class="row">
-    <div><label>Market</label>
-      <select id="symbol"><option value="R_100">Volatility 100</option><option value="R_75">Volatility 75</option><option value="R_50">Volatility 50</option><option value="R_25">Volatility 25</option><option value="R_10">Volatility 10</option></select>
-    </div>
-    <div><label>Stake ($)</label><input id="stake" type="number" value="1"></div>
+    <button class="green" id="winBtn">I WON ✓</button>
+    <button class="red" id="lossBtn">I LOST ✗</button>
   </div>
-  <div class="row">
-    <div><label>Trade Type</label>
-      <select id="tradeType"><option value="DIGITOVER">Digit OVER</option><option value="DIGITUNDER">Digit UNDER</option><option value="CALL">Rise</option><option value="PUT">Fall</option></select>
-    </div>
-    <div><label>Digit / Prediction</label><input id="digit" type="number" value="5" min="0" max="9"></div>
-  </div>
-  <div class="row">
-    <div><label>Duration (ticks)</label><input id="duration" type="number" value="5"></div>
-    <div><label>Take Profit ($)</label><input id="tp" type="number" value="10"></div>
-  </div>
-  <button class="green" id="startBtn">▶ START BOT</button>
-  <button class="grey" id="stopBtn" style="margin-top:8px">■ STOP BOT</button>
-</div>
-
-<div class="card">
-  <div class="stat"><span>Balance</span><b id="balance">-</b></div>
-  <div class="stat"><span>Account</span><b id="account">-</b></div>
-  <div class="stat"><span>Wins / Losses</span><b id="wl">0 / 0</b></div>
-  <div class="stat"><span>Profit</span><b id="profit">$0.00</b></div>
-  <div class="stat"><span>Last Digit</span><b id="lastDigit">-</b></div>
-  <div id="log">Log ready...<br></div>
+  <button class="grey" id="resetBtn">Reset Score</button>
+  <div id="log">Signal bot ready...<br></div>
 </div>
 
 <script>
-const APP_ID = '35ltELZhtLwHiYlna1KSy';
-const WS_APP_ID = '1089';
-const REDIRECT = 'https://katlehomafisa139-create.github.io/nexon-algo-v8/';
-let ws = null, token = localStorage.getItem('deriv_token') || '';
-let running = false, wins=0, losses=0, startBalance=0, profit=0;
-
-function log(m){ const l=document.getElementById('log'); l.innerHTML += m+'<br>'; l.scrollTop=l.scrollHeight; }
+let ws=null, wins=0, losses=0, digits=[];
+function log(m){ const l=document.getElementById('log'); l.innerHTML+=m+'<br>'; l.scrollTop=l.scrollHeight; }
 function setStatus(t){ document.getElementById('status').textContent=t; }
 
-const params = new URLSearchParams(window.location.search);
-const t1 = params.get('token1');
-if(t1){ token=t1; localStorage.setItem('deriv_token', t1); window.history.replaceState({}, '', window.location.pathname); log('Login returned from Deriv ✓'); }
-
-document.getElementById('loginBtn').onclick = () => {
-  const url = 'https://oauth.deriv.com/oauth2/authorize?app_id='+encodeURIComponent(APP_ID)+'&l=en&brand=deriv&redirect_uri='+encodeURIComponent(REDIRECT);
-  window.location.href = url;
-};
-document.getElementById('connectTokenBtn').onclick = () => {
-  const t = document.getElementById('manualToken').value.trim();
-  if(!t){ alert('Paste token first'); return; }
-  localStorage.setItem('deriv_token', t);
-  token=t; log('Token saved - connecting...'); connect();
-};
-document.getElementById('logoutBtn').onclick = () => {
-  localStorage.removeItem('deriv_token'); token=''; setStatus('Logged out - Login or paste token'); log('Logged out');
-};
-
 function connect(){
-  if(!token){ setStatus('Login or paste token first'); return; }
+  const sym=document.getElementById('symbol').value;
   if(ws) try{ws.close();}catch(e){}
-  setStatus('Connecting...');
-  ws = new WebSocket('wss://ws.derivws.com/websockets/v3?app_id='+encodeURIComponent(WS_APP_ID));
-  ws.onopen = () => { ws.send(JSON.stringify({authorize: token})); };
-  ws.onmessage = (msg) => {
-    const d = JSON.parse(msg.data);
-    if(d.error){ setStatus('Error: '+d.error.message); log('Error: '+d.error.message); return; }
-    if(d.msg_type==='authorize'){
-      setStatus('CONNECTED - ' + (d.authorize.loginid||''));
-      document.getElementById('account').textContent = d.authorize.loginid||'-';
-      ws.send(JSON.stringify({balance:1, subscribe:1}));
-      ws.send(JSON.stringify({ticks: document.getElementById('symbol').value, subscribe:1}));
-      log('Connected ✓');
-    }
-    if(d.msg_type==='balance'){ document.getElementById('balance').textContent = '$'+Number(d.balance.balance).toFixed(2); if(!startBalance) startBalance=d.balance.balance; }
+  digits=[]; document.getElementById('history').textContent='-';
+  setStatus('Connecting to live feed...');
+  ws=new WebSocket('wss://ws.derivws.com/websockets/v3?app_id=1089');
+  ws.onopen=()=>{ ws.send(JSON.stringify({ticks:sym, subscribe:1})); };
+  ws.onmessage=(msg)=>{
+    const d=JSON.parse(msg.data);
     if(d.msg_type==='tick'){
-      const s = String(d.tick.quote);
-      const ld = Number(s[s.length-1]);
-      document.getElementById('lastDigit').textContent = ld;
-      if(running) maybeTrade(ld);
-    }
-    if(d.msg_type==='buy'){ log('Trade placed: '+d.buy.contract_id); }
-    if(d.msg_type==='proposal_open_contract'){
-      const c = d.proposal_open_contract;
-      if(c && c.is_sold){
-        const p = Number(c.profit); profit+=p;
-        if(p>0) wins++; else losses++;
-        document.getElementById('wl').textContent = wins+' / '+losses;
-        document.getElementById('profit').textContent = '$'+profit.toFixed(2);
-        log('Result: '+(p>0?'WIN +$'+p.toFixed(2):'LOSS $'+p.toFixed(2)));
+      const s=String(d.tick.quote);
+      const ld=Number(s[s.length-1]);
+      document.getElementById('lastDigit').textContent=ld;
+      setStatus('LIVE • '+sym+' • '+d.tick.quote);
+      digits.push(ld); if(digits.length>10) digits.shift();
+      document.getElementById('history').textContent=digits.join(' - ');
+      // Simple Quantum logic: if last 3 digits are low, next often goes OVER
+      // We show signal based on last digit + recent average
+      let sigEl=document.getElementById('signal');
+      // Count how many of last 5 were OVER 5
+      let last5=digits.slice(-5);
+      let overCount=last5.filter(x=>x>5).length;
+      if(digits.length>=3){
+        if(overCount<=1){ sigEl.textContent='🟢 SIGNAL: BUY DIGIT OVER 5'; sigEl.className='sig-over'; }
+        else if(overCount>=4){ sigEl.textContent='🔴 SIGNAL: BUY DIGIT UNDER 5'; sigEl.className='sig-under'; }
+        else { sigEl.textContent='⏳ WAIT - No Clear Signal'; sigEl.className='sig-wait'; }
       }
     }
   };
-  ws.onclose = () => { setStatus('CLOSED - Login or paste token again'); };
-  ws.onerror = () => { setStatus('Connection error - check internet'); };
+  ws.onclose=()=>{ setStatus('Feed paused - reopening...'); setTimeout(connect,2000); };
 }
-
-function maybeTrade(ld){
-  if(window._trading) return;
-  const type = document.getElementById('tradeType').value;
-  let should=false;
-  if(type==='DIGITOVER' && ld > Number(document.getElementById('digit').value)) should=true;
-  if(type==='DIGITUNDER' && ld < Number(document.getElementById('digit').value)) should=true;
-  if(type==='CALL' || type==='PUT') should=true;
-  if(!should) return;
-  window._trading=true;
-  const stake = Number(document.getElementById('stake').value);
-  const duration = Number(document.getElementById('duration').value);
-  const symbol = document.getElementById('symbol').value;
-  let barrier = undefined;
-  if(type==='DIGITOVER' || type==='DIGITUNDER') barrier = String(document.getElementById('digit').value);
-  const req = {buy:1, price: stake, parameters:{amount: stake, basis:'stake', contract_type: type, currency:'USD', duration: duration, duration_unit:'t', symbol: symbol}};
-  if(barrier) req.parameters.barrier = barrier;
-  ws.send(JSON.stringify(req));
-  log('Buying '+type+' stake $'+stake);
-  setTimeout(()=>{ window._trading=false; }, 6000);
-}
-
-document.getElementById('startBtn').onclick = () => {
-  if(!token){ alert('Login or paste token first'); return; }
-  if(!ws || ws.readyState!==1) connect();
-  running=true; log('BOT STARTED ▶'); setStatus('BOT RUNNING');
-};
-document.getElementById('stopBtn').onclick = () => { running=false; log('BOT STOPPED ■'); setStatus('Stopped - still connected'); };
-
-if(token){ setStatus('Saved login found - connecting...'); connect(); }
-else { setStatus('Not connected - Login or paste token'); }
+document.getElementById('symbol').onchange=()=>{ connect(); };
+document.getElementById('winBtn').onclick=()=>{ wins++; document.getElementById('wl').textContent=wins+' / '+losses; log('You marked: WIN ✓'); };
+document.getElementById('lossBtn').onclick=()=>{ losses++; document.getElementById('wl').textContent=wins+' / '+losses; log('You marked: LOSS ✗'); };
+document.getElementById('resetBtn').onclick=()=>{ wins=0; losses=0; document.getElementById('wl').textContent='0 / 0'; log('Score reset'); };
+connect();
 </script>
 </body>
 </html>
