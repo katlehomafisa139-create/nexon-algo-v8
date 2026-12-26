@@ -93,7 +93,6 @@ EUR: 'FX:EURUSD'
 };
 var dws = null;
 var derivConnected = false;
-var triedBackup = false;
 function makeUrl(sub, dom, tld, path) {
 return 'ht' + 'tps://' + sub + '.' + dom + '.' + tld + path;
 }
@@ -134,20 +133,23 @@ if (run) scan();
 function connectDeriv(){
 var tok = document.getElementById('derivToken').value.trim();
 if(!tok) return alert('Paste your token first');
-triedBackup = false;
 derivConnected = false;
 document.getElementById('derivStatus').textContent = 'CONNECTING... Please wait';
 document.getElementById('derivStatus').style.color = '#fde047';
-doConnect(tok, 'wss://ws.derivws.com/websockets/v3?app_id=36956');
-}
-function doConnect(tok, url){
-var ws = new WebSocket(url);
+var ws = new WebSocket('wss://ws.derivws.com/websockets/v3?app_id=1089');
 dws = ws;
-ws.onopen = function(){ document.getElementById('derivStatus').textContent = 'SOCKET OPEN - Checking token...'; ws.send(JSON.stringify({authorize: tok})); };
+ws.onopen = function(){
+document.getElementById('derivStatus').textContent = 'SOCKET OPEN - Checking token...';
+ws.send(JSON.stringify({authorize: tok}));
+};
 ws.onmessage = function(msg){
 var d = JSON.parse(msg.data);
 if(d.msg_type === 'authorize'){
-if(d.error){ document.getElementById('derivStatus').textContent = 'TOKEN ERROR: ' + d.error.message; document.getElementById('derivStatus').style.color = '#f43f5e'; return; }
+if(d.error){
+document.getElementById('derivStatus').textContent = 'TOKEN ERROR: ' + d.error.message;
+document.getElementById('derivStatus').style.color = '#f43f5e';
+return;
+}
 derivConnected = true;
 document.getElementById('derivStatus').textContent = 'CONNECTED - ' + d.authorize.loginid;
 document.getElementById('derivStatus').style.color = '#4ade80';
@@ -158,10 +160,8 @@ ws.send(JSON.stringify({ticks:'frxXAUUSD'}));
 if(d.msg_type === 'balance') document.getElementById('derivBal').textContent = d.balance.balance + ' ' + d.balance.currency;
 if(d.msg_type === 'tick') document.getElementById('derivGold').textContent = d.tick.quote;
 };
-ws.onerror = function(){
-if(!triedBackup){ triedBackup = true; document.getElementById('derivStatus').textContent = 'First server blocked, trying backup...'; doConnect(tok, 'wss://ws.binaryws.com/websockets/v3?app_id=1089'); }
-else { document.getElementById('derivStatus').textContent = 'CONNECTION ERROR - Open in Chrome + Mobile Data, not WhatsApp browser'; document.getElementById('derivStatus').style.color = '#f43f5e'; }
-};
+ws.onerror = function(){ document.getElementById('derivStatus').textContent = 'CONNECTION ERROR - Turn WiFi OFF, Data ON, try again'; };
+ws.onclose = function(e){ if(!derivConnected) document.getElementById('derivStatus').textContent = 'CLOSED BY DERIV (Code '+e.code+') - Token type wrong or network blocked'; };
 }
 async function scan() {
 try {
