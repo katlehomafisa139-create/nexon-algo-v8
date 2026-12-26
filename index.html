@@ -9,31 +9,37 @@
 <link rel="apple-touch-icon" href="app.png">
 <meta name="theme-color" content="#00c853">
 <style>
-  *{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;padding:14px;color:#000;background:#000 url('wallpaper.png') no-repeat center center fixed;background-size:cover}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,sans-serif;padding:14px;color:#000;background:#000 url('wallpaper.png') no-repeat center center fixed;background-size:cover}
   .wrap{max-width:460px;margin:0 auto}
   .logo{text-align:center;padding:10px 0 6px}
   .logo img{width:115px;height:115px;border-radius:26px;border:3px solid #00c853;box-shadow:0 0 25px #00c853;object-fit:cover;background:#000}
-  .logo h1{font-size:32px;margin:8px 0 0;color:#fff;letter-spacing:2px;text-shadow:0 2px 10px #000} .logo h1 span{color:#00c853}
+  .logo h1{font-size:32px;margin:8px 0 0;color:#fff;letter-spacing:2px;text-shadow:0 2px 10px #000}
+  .logo h1 span{color:#00c853}
   .logo p{color:#fff;font-size:12px;letter-spacing:4px;margin:6px 0}
   .card{background:rgba(255,255,255,.96);border:2px solid #000;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 0 0 3px #00c853}
   .card-black{background:rgba(0,0,0,.88);border:2px solid #00c853;border-radius:20px;padding:18px;margin-bottom:14px;color:#fff}
   label{font-size:12px;font-weight:bold;letter-spacing:1px}
-  input,select{width:100%;padding:14px;border-radius:12px;border:2px solid #000;background:#fff;margin:6px 0 12px;font-size:16px;outline:none}
+  input,select{width:100%;padding:14px;border-radius:12px;border:2px solid #000;background:#fff;color:#000;margin:6px 0 12px;font-size:16px;outline:none}
+  input:focus{border-color:#00c853;box-shadow:0 0 0 2px #00c853}
   button{width:100%;border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
   .btn-green{background:#00c853;color:#fff;border:2px solid #000}
   .btn-black{background:#000;color:#fff;border:2px solid #00c853}
   #msg{font-size:14px;text-align:center;padding:8px;font-weight:bold;min-height:20px}
-  .plan{border:2px solid #000;border-radius:16px;padding:16px;margin-bottom:12px;background:#fff}
+  .plan{border:2px solid #000;border-radius:16px;padding:16px;margin-bottom:12px;background:#fff;color:#000}
   .plan.active{border:3px solid #00c853;box-shadow:0 0 0 2px #00c853}
+  .plan h3{margin:0;font-size:18px}
   .plan .price{font-size:26px;font-weight:bold;margin:6px 0;color:#00c853}
   .badge{display:inline-block;background:#00c853;color:#fff;font-size:11px;font-weight:bold;padding:4px 10px;border-radius:20px}
   .badge-black{background:#000;color:#fff}
+  .center{text-align:center;font-size:12px;color:#000}
   .feature{padding:10px;border-radius:10px;background:#000;color:#fff;margin:6px 0;font-size:14px;display:flex;justify-content:space-between}
   .feature b{color:#00c853}
 </style>
 </head>
 <body>
 <div class="wrap">
+
   <div class="logo">
     <img src="app.png" alt="NEXON BOT">
     <h1>NEXON <span>FUTURE</span></h1>
@@ -42,27 +48,51 @@
 
   <div class="card-black">
     <label style="color:#00c853">🤖 YOUR PLAN</label>
-    <div id="currentPlan" style="font-size:19px;font-weight:bold;margin:6px 0">FREE PLAN</div>
-    <div id="planMsg">Upgrade to unlock Pro features</div>
+    <div id="currentPlan" style="font-size:19px;font-weight:bold;margin:6px 0;color:#fff">FREE PLAN - Basic Login</div>
+    <div id="planMsg" style="color:#fff">Upgrade to unlock Pro features</div>
   </div>
 
   <div class="card">
     <h3 style="margin:0">🔐 MT5 LOGIN - DERIV</h3>
+    <p style="color:#333;font-size:13px">Type your login yourself - never saved to GitHub</p>
+    <label>Broker</label>
+    <input value="Deriv" readonly>
     <label>MT5 Login</label>
-    <input id="mt5Login" type="text" placeholder="Enter MT5 login">
+    <input id="mt5Login" type="text" inputmode="numeric" placeholder="Enter MT5 login">
     <label>MT5 Password</label>
     <input id="mt5Pass" type="password" placeholder="Enter MT5 password">
     <label>Server</label>
-    <select id="mt5Server"><option>Deriv-Server</option><option>Deriv-Server-02</option><option>Deriv-Demo</option></select>
+    <select id="mt5Server">
+      <option value="Deriv-Server">Deriv-Server</option>
+      <option value="Deriv-Server-02">Deriv-Server-02</option>
+      <option value="Deriv-Demo">Deriv-Demo</option>
+    </select>
     <div id="msg"></div>
     <button class="btn-green" id="openMt5Btn">🚀 OPEN MT5 WEB TERMINAL →</button>
+    <button class="btn-black" id="clearBtn">Clear</button>
   </div>
 
   <div class="card">
     <h3 style="margin:0 0 12px">💎 SUBSCRIPTIONS</h3>
-    <div class="plan" id="planFree"><h3>FREE <span class="badge badge-black">CURRENT</span></h3><div class="price" style="color:#000">R0 / month</div><button class="btn-black" onclick="choosePlan('FREE')">Choose Free</button></div>
-    <div class="plan" id="planPro"><h3>PRO <span class="badge">POPULAR</span></h3><div class="price">R149 / month</div><button class="btn-green" onclick="choosePlan('PRO')">Subscribe PRO - R149</button></div>
-    <div class="plan" id="planVip"><h3>VIP 👑</h3><div class="price">R299 / month</div><button class="btn-black" onclick="choosePlan('VIP')">Subscribe VIP - R299</button></div>
+    <div class="plan" id="planFree">
+      <h3>FREE <span class="badge badge-black">CURRENT</span></h3>
+      <div class="price" style="color:#000">R0 / month</div>
+      <ul><li>MT5 Login</li><li>Basic Dashboard</li></ul>
+      <button class="btn-black" onclick="choosePlan('FREE')">Choose Free</button>
+    </div>
+    <div class="plan" id="planPro">
+      <h3>PRO <span class="badge">POPULAR</span></h3>
+      <div class="price">R149 / month</div>
+      <ul><li>Everything in Free</li><li>Green Live Chart</li><li>Auto Trade Signals</li><li>Priority Support</li></ul>
+      <button class="btn-green" onclick="choosePlan('PRO')">Subscribe PRO - R149</button>
+    </div>
+    <div class="plan" id="planVip">
+      <h3>VIP 👑</h3>
+      <div class="price">R299 / month</div>
+      <ul><li>Everything in PRO</li><li>VIP Quantum Signals</li><li>1-on-1 Setup Help</li><li>Early Access to V9</li></ul>
+      <button class="btn-black" onclick="choosePlan('VIP')">Subscribe VIP - R299</button>
+    </div>
+    <div class="center">Tap Subscribe, send proof to admin to activate.</div>
   </div>
 
   <div class="card-black">
@@ -71,31 +101,9 @@
     <div class="feature"><span>Auto Trade Signals</span><b id="f2">🔒 Locked</b></div>
     <div class="feature"><span>VIP Quantum Signals</span><b id="f3">🔒 Locked</b></div>
   </div>
+
 </div>
 
-<script>
-let plan = localStorage.getItem('nexon_plan') || 'FREE';
-function renderPlan(){
-  document.getElementById('currentPlan').textContent = plan + ' PLAN';
-  document.getElementById('planMsg').textContent = plan==='FREE' ? 'Upgrade to unlock Pro features' : 'Unlocked! Enjoy '+plan;
-  document.querySelectorAll('.plan').forEach(p=>p.classList.remove('active'));
-  if(plan==='FREE') document.getElementById('planFree').classList.add('active');
-  if(plan==='PRO') document.getElementById('planPro').classList.add('active');
-  if(plan==='VIP') document.getElementById('planVip').classList.add('active');
-  document.getElementById('f1').textContent = (plan!=='FREE') ? '✅ Unlocked' : '🔒 Locked';
-  document.getElementById('f2').textContent = (plan!=='FREE') ? '✅ Unlocked' : '🔒 Locked';
-  document.getElementById('f3').textContent = (plan==='VIP') ? '✅ Unlocked' : '🔒 Locked';
-}
-function choosePlan(p){ plan=p; localStorage.setItem('nexon_plan', p); renderPlan(); alert('You chose '+p+'! 🔥'); }
-renderPlan();
-document.getElementById('openMt5Btn').onclick = () => {
-  const login = document.getElementById('mt5Login').value.trim();
-  const pass = document.getElementById('mt5Pass').value.trim();
-  const server = document.getElementById('mt5Server').value;
-  if(!login || !pass){ document.getElementById('msg').textContent='Enter Login + Password first'; return; }
-  window.open('https://trade.mql5.com/trade?servers='+encodeURIComponent(server)+'&trade_server='+encodeURIComponent(server)+'&login='+encodeURIComponent(login), '_blank');
-  document.getElementById('mt5Pass').value='';
-};
-</script>
+<script src="app.js"></script>
 </body>
 </html>
