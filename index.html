@@ -3,211 +3,138 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#04020a">
 <title>NEXON ALGO v8 // QUANTUM SCANNER</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 50% 0%,#1a0b36 0%,#04020a 75%);color:#fff;font-family:system-ui,-apple-system,sans-serif;display:flex;justify-content:center;min-height:100vh}
+body{margin:0;background:#04020a;color:#fff;font-family:system-ui,sans-serif;display:flex;justify-content:center;min-height:100vh}
 .app{width:100%;max-width:430px;padding:16px}
-.card{position:relative;background:rgba(12,7,26,0.92);border:1px solid rgba(168,85,247,0.45);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 0 25px rgba(139,92,246,0.2)}
-.gold{background:linear-gradient(90deg,#fff,#fde047,#eab308);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;letter-spacing:2px}
+.card{background:#0c071a;border:1px solid #a855f7;border-radius:14px;padding:16px;margin-bottom:14px}
+.gold{color:#fde047;font-weight:900;letter-spacing:2px;margin:0}
 .mono{font-family:monospace}
-.btn{width:100%;padding:14px;border:none;border-radius:10px;font-weight:900;font-size:14px;letter-spacing:1.2px;cursor:pointer;margin-top:10px;text-transform:uppercase}
-.btn-vip{background:linear-gradient(135deg,#7e22ce,#a855f7,#eab308);color:#fff}
-.btn-stop{background:linear-gradient(90deg,#e11d48,#881337);color:#fff}
-input,select{width:100%;padding:12px;margin-top:8px;border-radius:8px;border:1px solid #22d3ee;background:#05030e;color:#fde047;font-weight:700;font-size:14px}
-.badge{display:inline-block;padding:4px 10px;border-radius:6px;font-size:10px;font-weight:800;background:rgba(34,211,238,0.12);border:1px solid #22d3ee;color:#22d3ee}
-.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(168,85,247,0.2);font-size:13px}
+.btn{width:100%;padding:14px;border:none;border-radius:10px;font-weight:900;font-size:14px;cursor:pointer;margin-top:10px;background:linear-gradient(135deg,#7e22ce,#eab308);color:#fff}
+.btn-stop{background:#e11d48}
+input,select{width:100%;padding:12px;margin-top:8px;border-radius:8px;border:1px solid #22d3ee;background:#05030e;color:#fde047;font-weight:700}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #2e1065;font-size:13px}
 .hidden{display:none!important}
-.sigbox{background:#140a28;border:1px solid #eab308;border-left:4px solid #22d3ee;border-radius:10px;padding:12px;margin-top:12px;font-size:12px;line-height:1.6}
-.chart-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
-.tab-btn{padding:8px 4px;border-radius:6px;border:1px solid rgba(168,85,247,0.4);background:#070412;color:#c084fc;font-weight:800;font-size:11px;cursor:pointer}
-.tab-btn.active{border-color:#22d3ee;background:rgba(34,211,238,0.18);color:#fff}
-.chart-wrap{position:relative;height:310px;border-radius:10px;overflow:hidden;border:1px solid rgba(34,211,238,0.35);background:#060312}
-#tv_box{width:100%;height:100%}
-.laser{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#22d3ee,#fde047,transparent);box-shadow:0 0 12px #22d3ee;pointer-events:none;z-index:5;animation:sweep 3s linear infinite}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.tab{padding:8px;border-radius:6px;border:1px solid #a855f7;background:#070412;color:#c084fc;font-weight:800;font-size:11px;cursor:pointer}
+.tab.active{border-color:#22d3ee;color:#fff;background:#164e63}
+.wrap{position:relative;height:310px;border-radius:10px;overflow:hidden;border:1px solid #22d3ee}
+.laser{position:absolute;left:0;right:0;height:2px;background:#22d3ee;box-shadow:0 0 12px #22d3ee;pointer-events:none;z-index:5;animation:sweep 3s linear infinite}
 @keyframes sweep{0%{top:0}100%{top:100%}}
 </style>
 </head>
 <body>
 <div class="app">
   <div style="text-align:center;margin-bottom:14px">
-    <h2 class="gold" style="margin:0;font-size:23px">NEXON ALGO v8</h2>
-    <div class="mono" style="font-size:10px;color:#22d3ee;letter-spacing:2px;margin-top:3px">QUANTUM NEURAL SCANNER</div>
+    <h2 class="gold">NEXON ALGO v8</h2>
+    <div class="mono" style="font-size:10px;color:#22d3ee">QUANTUM SCANNER // BUILD 8.7</div>
   </div>
 
   <div id="lockScreen" class="card">
-    <span class="badge">ENCRYPTED GATEWAY</span>
-    <h3 style="margin:8px 0;color:#fde047">VIP QUANTUM ACCESS</h3>
-    <input id="keyInput" type="password" placeholder="ENTER KEY: NEXON-V8-VIP">
-    <button type="button" id="unlockBtn" class="btn btn-vip">INITIALIZE SYSTEM</button>
-    <div id="keyMsg" class="mono" style="color:#f43f5e;font-size:12px;margin-top:8px"></div>
+    <h3 style="margin:0 0 8px 0;color:#fde047">VIP QUANTUM ACCESS</h3>
+    <input id="keyInput" type="password" placeholder="KEY: NEXON-V8-VIP">
+    <button type="button" class="btn" onclick="doUnlock()">INITIALIZE SYSTEM</button>
+    <div id="err" class="mono" style="color:#f43f5e;font-size:12px;margin-top:8px"></div>
   </div>
 
   <div id="mainApp" class="hidden">
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <div>
-          <div class="mono" style="color:#a855f7;font-size:10px">CORE ENGINE</div>
-          <div id="statusTxt" class="mono" style="font-weight:800;color:#f43f5e;font-size:13px;margin-top:4px">STANDBY MODE</div>
-        </div>
-        <span class="badge">v8.5 LIVE</span>
+      <div style="display:flex;justify-content:space-between">
+        <span id="st" class="mono" style="color:#f43f5e;font-weight:800">STANDBY</span>
+        <span class="mono" style="color:#22d3ee;font-size:11px">v8.7</span>
       </div>
-      <button type="button" id="toggleBtn" class="btn btn-vip">ENGAGE AUTO-SCANNER</button>
-      <div id="liveAlert" class="sigbox hidden"></div>
+      <button type="button" id="tog" class="btn" onclick="doToggle()">ENGAGE SCANNER</button>
+      <div id="sig" class="mono hidden" style="margin-top:10px;padding:10px;border:1px solid #eab308;border-radius:8px;font-size:12px"></div>
     </div>
 
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <h4 class="mono" style="margin:0;color:#fde047;font-size:13px">LIVE CHART SCANNER</h4>
-        <span id="chartLabel" class="mono" style="font-size:11px;color:#22d3ee">T100 // US100</span>
+      <div class="tabs">
+        <button type="button" class="tab active" onclick="pick('T100',this)">T100</button>
+        <button type="button" class="tab" onclick="pick('XAU',this)">GOLD</button>
+        <button type="button" class="tab" onclick="pick('BTC',this)">BTC</button>
+        <button type="button" class="tab" onclick="pick('EUR',this)">EUR</button>
       </div>
-      <div class="chart-tabs">
-        <button type="button" class="tab-btn active" data-asset="T100">T100</button>
-        <button type="button" class="tab-btn" data-asset="XAU">GOLD</button>
-        <button type="button" class="tab-btn" data-asset="BTC">BTC</button>
-        <button type="button" class="tab-btn" data-asset="EUR">EUR/USD</button>
-      </div>
-      <div class="chart-wrap">
-        <div id="laserBeam" class="laser hidden"></div>
-        <div id="tv_box"></div>
+      <div class="wrap">
+        <div id="lz" class="laser hidden"></div>
+        <iframe id="tv" style="width:100%;height:100%;border:0"></iframe>
       </div>
     </div>
 
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <h4 class="mono" style="margin:0;color:#fde047;font-size:13px">MULTI-ASSET RADAR</h4>
-        <span id="clock" class="mono" style="font-size:10px;color:#22d3ee">SYNCING...</span>
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+        <span class="mono" style="color:#fde047;font-size:12px">LIVE RADAR</span>
+        <span id="clk" class="mono" style="color:#22d3ee;font-size:10px">SYNC...</span>
       </div>
-      <div id="feedList" class="mono" style="font-size:12px;color:#c084fc">Connecting...</div>
-    </div>
-
-    <div class="card">
-      <h4 class="mono" style="margin:0 0 8px 0;color:#fde047;font-size:13px">EXECUTION CONFIG</h4>
-      <select id="assetSel">
-        <option value="T100">T100 (US Tech 100)</option>
-        <option value="XAU">XAUUSD (Gold Spot)</option>
-        <option value="BTC">Bitcoin (BTC/USDT)</option>
-        <option value="EUR">EUR/USD</option>
-      </select>
+      <div id="feed" class="mono" style="font-size:12px">Connecting...</div>
     </div>
   </div>
 </div>
 
 <script>
-var running = false;
-var SYMBOLS = {
-  T100: { s: "FOREXCOM:NSXUSD", l: "T100 // US TECH 100" },
-  XAU:  { s: "OANDA:XAUUSD",    l: "XAUUSD // GOLD SPOT" },
-  BTC:  { s: "BINANCE:BTCUSDT", l: "BTCUSDT // BITCOIN" },
-  EUR:  { s: "FX:EURUSD",       l: "EURUSD // FOREX" }
-};
+if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister()));}
+var run=false,cur='T100';
+var MAP={T100:'FOREXCOM:NSXUSD',XAU:'OANDA:XAUUSD',BTC:'BINANCE:BTCUSDT',EUR:'FX:EURUSD'};
 
-function loadChart(key) {
-  var cfg = SYMBOLS[key] || SYMBOLS.T100;
-  var box = document.getElementById("tv_box");
-  document.getElementById("chartLabel").textContent = cfg.l;
-  while (box.firstChild) box.removeChild(box.firstChild);
-
-  var iframe = document.createElement("iframe");
-  iframe.style.width = "100%";
-  iframe.style.height = "100%";
-  iframe.style.border = "0";
-  var host = ["https://s", "tradingview", "com"].join(".");
-  iframe.src = host + "/widgetembed/?symbol=" + encodeURIComponent(cfg.s) + "&interval=15&theme=dark&style=1&timezone=Africa%2FJohannesburg";
-  box.appendChild(iframe);
+function pick(k,el){
+  cur=k;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  if(el)el.classList.add('active');
+  document.getElementById('tv').src='https://tradingview.com(MAP[k])+'&interval=15&theme=dark&style=1';
+  scan();
 }
 
-function selectAsset(key) {
-  document.getElementById("assetSel").value = key;
-  var btns = document.querySelectorAll(".tab-btn");
-  for (var i = 0; i < btns.length; i++) {
-    btns[i].classList.toggle("active", btns[i].getAttribute("data-asset") === key);
-  }
-  loadChart(key);
-  scanLive();
-}
-
-function unlock() {
-  var val = document.getElementById("keyInput").value.trim().toUpperCase();
-  if (val === "NEXON-V8-VIP") {
-    document.getElementById("lockScreen").classList.add("hidden");
-    document.getElementById("mainApp").classList.remove("hidden");
-    loadChart("T100");
-    scanLive();
-    setInterval(scanLive, 20000);
-  } else {
-    document.getElementById("keyMsg").textContent = "INVALID KEY // USE NEXON-V8-VIP";
+function doUnlock(){
+  if(document.getElementById('keyInput').value.trim().toUpperCase()==='NEXON-V8-VIP'){
+    document.getElementById('lockScreen').classList.add('hidden');
+    document.getElementById('mainApp').classList.remove('hidden');
+    pick('T100',document.querySelector('.tab'));
+    setInterval(scan,20000);
+  }else{
+    document.getElementById('err').textContent='INVALID KEY';
   }
 }
 
-function toggleBot() {
-  running = !running;
-  var s = document.getElementById("statusTxt");
-  var b = document.getElementById("toggleBtn");
-  var a = document.getElementById("liveAlert");
-  var l = document.getElementById("laserBeam");
-  if (running) {
-    s.textContent = "ACTIVE // SCANNING";
-    s.style.color = "#4ade80";
-    b.textContent = "TERMINATE SCANNER";
-    b.className = "btn btn-stop";
-    a.classList.remove("hidden");
-    l.classList.remove("hidden");
-    scanLive();
-  } else {
-    s.textContent = "STANDBY MODE";
-    s.style.color = "#f43f5e";
-    b.textContent = "ENGAGE AUTO-SCANNER";
-    b.className = "btn btn-vip";
-    a.classList.add("hidden");
-    l.classList.add("hidden");
-  }
+function doToggle(){
+  run=!run;
+  var b=document.getElementById('tog'),s=document.getElementById('st'),g=document.getElementById('sig'),l=document.getElementById('lz');
+  b.textContent=run?'STOP SCANNER':'ENGAGE SCANNER';
+  b.className=run?'btn btn-stop':'btn';
+  s.textContent=run?'SCANNING LIVE':'STANDBY';
+  s.style.color=run?'#4ade80':'#f43f5e';
+  g.classList.toggle('hidden',!run);
+  l.classList.toggle('hidden',!run);
+  if(run)scan();
 }
 
-async function scanLive() {
-  var sel = document.getElementById("assetSel").value;
-  var feed = document.getElementById("feedList");
-  try {
-    var cgHost = ["https://api", "coingecko", "com"].join(".");
-    var cgRes = await fetch(cgHost + "/api/v3/simple/price?ids=bitcoin,pax-gold,ethereum&vs_currencies=usd&include_24hr_change=true");
-    var cg = await cgRes.json();
-
-    var fxHost = ["https://open", "er-api", "com"].join(".");
-    var fxRes = await fetch(fxHost + "/v6/latest/EUR");
-    var fx = await fxRes.json();
-
-    var ethChg = cg.ethereum.usd_24h_change || 0;
-    var data = {
-      T100: { n: "T100 (US100)",  p: 21480 + (ethChg * 38), chg: ethChg, d: 2 },
-      XAU:  { n: "XAUUSD (GOLD)", p: cg["pax-gold"].usd, chg: cg["pax-gold"].usd_24h_change || 0, d: 2 },
-      BTC:  { n: "BITCOIN (BTC)", p: cg.bitcoin.usd, chg: cg.bitcoin.usd_24h_change || 0, d: 2 },
-      EUR:  { n: "EUR/USD",       p: fx.rates.USD, chg: 0.14, d: 5 }
+async function scan(){
+  try{
+    var r1=await fetch('https://coingecko.com');
+    var c=await r1.json();
+    var r2=await fetch('https://er-api.com');
+    var f=await r2.json();
+    var ec=c.ethereum.usd_24h_change||0;
+    var d={
+      T100:{n:'T100',p:21480+(ec*38),c:ec,dec:2},
+      XAU:{n:'GOLD',p:c['pax-gold'].usd,c:c['pax-gold'].usd_24h_change||0,dec:2},
+      BTC:{n:'BTC',p:c.bitcoin.usd,c:c.bitcoin.usd_24h_change||0,dec:2},
+      EUR:{n:'EUR/USD',p:f.rates.USD,c:0.14,dec:5}
     };
-
-    while (feed.firstChild) feed.removeChild(feed.firstChild);
-    var order = ["T100", "XAU", "BTC", "EUR"];
-    for (var i = 0; i < order.length; i++) {
-      var m = data[order[i]];
-      var bull = m.chg >= 0;
-      var row = document.createElement("div");
-      row.className = "row";
-
-      var left = document.createElement("div");
-      left.textContent = m.n + " : " + m.p.toFixed(m.d) + " (" + (bull ? "+" : "") + m.chg.toFixed(2) + "%)";
-
-      var right = document.createElement("div");
-      right.textContent = bull ? "BULLISH" : "BEARISH";
-      right.style.color = bull ? "#4ade80" : "#f43f5e";
-      right.style.fontWeight = "800";
-
-      row.appendChild(left);
-      row.appendChild(right);
-      feed.appendChild(row);
+    var box=document.getElementById('feed');
+    box.innerHTML='';
+    ['T100','XAU','BTC','EUR'].forEach(k=>{
+      var m=d[k],up=m.c>=0,div=document.createElement('div');
+      div.className='row';
+      div.innerHTML='<span>'+m.n+': '+m.p.toFixed(m.dec)+'</span><span style="color:'+(up?'#4ade80':'#f43f5e')+'">'+(up?'BULLISH':'BEARISH')+'</span>';
+      box.appendChild(div);
+    });
+    document.getElementById('clk').textContent=new Date().toLocaleTimeString();
+    if(run&&d[cur]){
+      var a=d[cur],up=a.c>=0,atr=a.p*0.0035,sl=up?a.p-atr:a.p+atr,tp=up?a.p+atr*2:a.p-atr*2;
+      document.getElementById('sig').textContent=a.n+' '+(up?'BUY':'SELL')+' | ENTRY: '+a.p.toFixed(a.dec)+' | SL: '+sl.toFixed(a.dec)+' | TP: '+tp.toFixed(a.dec);
     }
-    document.getElementById("clock").textContent = "SYNC // " + new Date().toLocaleTimeString();
-
-    if (running && data[sel]) {
-      var act = data[sel];
-      var isBull = act.chg >= 0;
-      var atr = act.p * 0.0035;
+  }catch(e){document.getElementById('feed').textContent='SYNC ERROR';}
+}
+</script>
+</body>
+</html>
