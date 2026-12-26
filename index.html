@@ -13,6 +13,9 @@ body{margin:0;background:radial-gradient(circle at 50% 0%,#1a0b36 0%,#04020a 75%
 .mono{font-family:monospace}
 .btn{width:100%;padding:14px;border:none;border-radius:10px;font-weight:900;font-size:14px;letter-spacing:1.2px;cursor:pointer;margin-top:10px;background:linear-gradient(135deg,#7e22ce,#a855f7,#eab308);color:#fff}
 .btn-stop{background:#e11d48}
+.copy-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btn-copy{padding:10px;border:1px solid #22d3ee;border-radius:8px;background:#071921;color:#22d3ee;font-weight:800;font-size:12px;cursor:pointer}
+.btn-copy:active{background:#22d3ee;color:#04020a}
 input{width:100%;padding:12px;margin-top:8px;border-radius:8px;border:1px solid #22d3ee;background:#05030e;color:#fde047;font-weight:700}
 .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #2e1065;font-size:13px}
 .hidden{display:none!important}
@@ -28,7 +31,7 @@ input{width:100%;padding:12px;margin-top:8px;border-radius:8px;border:1px solid 
 <div class="app">
   <div style="text-align:center;margin-bottom:14px">
     <h2 class="gold">NEXON ALGO v8</h2>
-    <div class="mono" style="font-size:10px;color:#22d3ee">QUANTUM SCANNER // BUILD 8.8</div>
+    <div class="mono" style="font-size:10px;color:#22d3ee">MOBILE MT5 COMPANION // BUILD 9.0</div>
   </div>
 
   <div id="lockScreen" class="card">
@@ -42,10 +45,18 @@ input{width:100%;padding:12px;margin-top:8px;border-radius:8px;border:1px solid 
     <div class="card">
       <div style="display:flex;justify-content:space-between">
         <span id="st" class="mono" style="color:#f43f5e;font-weight:800">STANDBY</span>
-        <span class="mono" style="color:#22d3ee;font-size:11px">v8.8</span>
+        <span class="mono" style="color:#22d3ee;font-size:11px">FREE EDITION</span>
       </div>
       <button type="button" id="tog" class="btn" onclick="doToggle()">ENGAGE SCANNER</button>
-      <div id="sig" class="mono hidden" style="margin-top:10px;padding:10px;border:1px solid #eab308;border-radius:8px;font-size:12px"></div>
+
+      <div id="sigBox" class="hidden" style="margin-top:12px;padding:12px;border:1px solid #eab308;border-radius:10px;background:#120924">
+        <div id="sig" class="mono" style="font-size:12px;line-height:1.6"></div>
+        <div class="copy-grid">
+          <button type="button" class="btn-copy" onclick="copyVal('sl')">COPY SL</button>
+          <button type="button" class="btn-copy" onclick="copyVal('tp')">COPY TP</button>
+        </div>
+        <div id="copyNote" class="mono" style="color:#4ade80;font-size:11px;margin-top:6px;text-align:center"></div>
+      </div>
     </div>
 
     <div class="card">
@@ -80,6 +91,8 @@ if('serviceWorker' in navigator){
 
 var run = false;
 var cur = 'T100';
+var lastSL = '';
+var lastTP = '';
 var MAP = {
   T100: 'FOREXCOM:NSXUSD',
   XAU:  'OANDA:XAUUSD',
@@ -96,8 +109,7 @@ function pick(k, el) {
   var tabs = document.querySelectorAll('.tab');
   for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
   if (el) el.classList.add('active');
-  var tvUrl = makeUrl('s', 'tradingview', 'com', '/widgetembed/?symbol=' + encodeURIComponent(MAP[k]) + '&interval=15&theme=dark&style=1');
-  document.getElementById('tv').src = tvUrl;
+  document.getElementById('tv').src = makeUrl('s', 'tradingview', 'com', '/widgetembed/?symbol=' + encodeURIComponent(MAP[k]) + '&interval=15&theme=dark&style=1');
   scan();
 }
 
@@ -117,25 +129,32 @@ function doToggle() {
   run = !run;
   var b = document.getElementById('tog');
   var s = document.getElementById('st');
-  var g = document.getElementById('sig');
+  var box = document.getElementById('sigBox');
   var l = document.getElementById('lz');
   b.textContent = run ? 'STOP SCANNER' : 'ENGAGE SCANNER';
   b.className = run ? 'btn btn-stop' : 'btn';
   s.textContent = run ? 'SCANNING LIVE' : 'STANDBY';
   s.style.color = run ? '#4ade80' : '#f43f5e';
-  g.classList.toggle('hidden', !run);
+  box.classList.toggle('hidden', !run);
   l.classList.toggle('hidden', !run);
   if (run) scan();
 }
 
+function copyVal(type) {
+  var val = type === 'sl' ? lastSL : lastTP;
+  if (!val) return;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(val);
+  }
+  document.getElementById('copyNote').textContent = 'COPIED ' + type.toUpperCase() + ': ' + val + ' (PASTE IN MT5)';
+}
+
 async function scan() {
   try {
-    var u1 = makeUrl('api', 'coingecko', 'com', '/api/v3/simple/price?ids=bitcoin,pax-gold,ethereum&vs_currencies=usd&include_24hr_change=true');
-    var r1 = await fetch(u1);
+    var r1 = await fetch(makeUrl('api', 'coingecko', 'com', '/api/v3/simple/price?ids=bitcoin,pax-gold,ethereum&vs_currencies=usd&include_24hr_change=true'));
     var c = await r1.json();
 
-    var u2 = makeUrl('open', 'er-api', 'com', '/v6/latest/EUR');
-    var r2 = await fetch(u2);
+    var r2 = await fetch(makeUrl('open', 'er-api', 'com', '/v6/latest/EUR'));
     var f = await r2.json();
 
     var ec = c.ethereum.usd_24h_change || 0;
@@ -169,9 +188,11 @@ async function scan() {
       var a = d[cur];
       var isUp = a.c >= 0;
       var atr = a.p * 0.0035;
-      var sl = isUp ? a.p - atr : a.p + atr;
-      var tp = isUp ? a.p + atr * 2 : a.p - atr * 2;
-      document.getElementById('sig').textContent = a.n + ' ' + (isUp ? 'BUY' : 'SELL') + ' | ENTRY: ' + a.p.toFixed(a.dec) + ' | SL: ' + sl.toFixed(a.dec) + ' | TP: ' + tp.toFixed(a.dec);
+      lastSL = (isUp ? a.p - atr : a.p + atr).toFixed(a.dec);
+      lastTP = (isUp ? a.p + atr * 2 : a.p - atr * 2).toFixed(a.dec);
+      var sigEl = document.getElementById('sig');
+      sigEl.style.color = isUp ? '#4ade80' : '#f43f5e';
+      sigEl.textContent = a.n + ' ' + (isUp ? 'BUY' : 'SELL') + ' | ENTRY: ' + a.p.toFixed(a.dec) + ' | SL: ' + lastSL + ' | TP: ' + lastTP;
     }
   } catch (e) {
     document.getElementById('feed').textContent = 'SYNC ERROR: ' + e.message;
