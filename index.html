@@ -21,26 +21,29 @@
   .card-black{background:rgba(0,0,0,.88);border:2px solid #00c853;border-radius:20px;padding:16px;margin-bottom:14px;color:#fff}
   label{font-size:12px;font-weight:bold;letter-spacing:1px}
   input,select{width:100%;padding:13px;border-radius:12px;border:2px solid #000;background:#fff;color:#000;margin:6px 0 10px;font-size:16px;outline:none}
+  input:focus{border-color:#00c853;box-shadow:0 0 0 2px #00c853}
   button{width:100%;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:8px}
   .btn-green{background:#00c853;color:#fff;border:2px solid #000}
   .btn-black{background:#000;color:#fff;border:2px solid #00c853}
   .plan{border:2px solid #000;border-radius:16px;padding:14px;margin-bottom:12px;background:#fff;color:#000}
   .plan.active{border:3px solid #00c853;box-shadow:0 0 0 2px #00c853}
+  .plan h3{margin:0;font-size:18px}
   .plan .price{font-size:24px;font-weight:bold;margin:6px 0;color:#00c853}
+  .plan ul{margin:8px 0;padding-left:18px;font-size:13px;line-height:1.6}
   .badge{display:inline-block;background:#00c853;color:#fff;font-size:11px;font-weight:bold;padding:4px 10px;border-radius:20px}
   .badge-black{background:#000;color:#fff}
   .feature{padding:10px;border-radius:10px;background:#000;color:#fff;margin:6px 0;font-size:14px;display:flex;justify-content:space-between}
   .feature b{color:#00c853}
   .signal{border:2px solid #000;border-radius:14px;padding:12px;margin:8px 0;background:#fff;display:flex;justify-content:space-between;align-items:center}
   .signal b{font-size:16px}
-  .buy{color:#00c853} .sell{color:#ff1744}
   .pill{padding:6px 12px;border-radius:20px;font-weight:bold;font-size:12px;color:#fff}
-  .pill-buy{background:#00c853} .pill-sell{background:#ff1744} .pill-wait{background:#000}
+  .pill-buy{background:#00c853} .pill-sell{background:#ff1744}
   .row{display:flex;gap:8px} .row>div{flex:1}
   .ticker{border-radius:12px;overflow:hidden;margin-bottom:14px;border:2px solid #00c853}
   .chartBox{border-radius:14px;overflow:hidden;border:2px solid #000;background:#000}
   .session{padding:10px;border-radius:10px;background:#fff;color:#000;margin:6px 0;font-size:13px;display:flex;justify-content:space-between;border:2px solid #000}
   .live-dot{color:#00c853}
+  .center{text-align:center;font-size:12px;color:#000}
 </style>
 </head>
 <body>
@@ -64,11 +67,11 @@
 
   <div class="card-black">
     <label style="color:#00c853">🤖 YOUR PLAN</label>
-    <div id="currentPlan" style="font-size:19px;font-weight:bold;margin:6px 0">FREE PLAN</div>
-    <div id="planMsg">Upgrade to unlock VIP signals</div>
+    <div id="currentPlan" style="font-size:19px;font-weight:bold;margin:6px 0;color:#fff">FREE PLAN - Basic</div>
+    <div id="planMsg" style="color:#fff">Upgrade to unlock VIP signals</div>
   </div>
 
-  <!-- LIVE CHART -->
+  <!-- LIVE CHART - IFRAME FIX -->
   <div class="card">
     <h3 style="margin:0 0 8px">📈 LIVE CHART - TradingView</h3>
     <label>Choose Pair</label>
@@ -83,7 +86,7 @@
       <option value="CAPITALCOM:US500">US500</option>
     </select>
     <div class="chartBox">
-      <div id="tvChart" style="height:380px"></div>
+      <iframe id="tvFrame" src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview_chart&symbol=FX%3AEURUSD&interval=15&hidesidetoolbar=0&hidetoptoolbar=0&symboledit=1&saveimage=1&toolbarbg=f1f3f6&studies=%5B%5D&theme=dark&style=1&timezone=Africa%2FJohannesburg&withdateranges=1&hidevolume=0&allow_symbol_change=1&calendar=1&locale=en" style="width:100%;height:400px;border:0;" allowtransparency="true" scrolling="no" allowfullscreen></iframe>
     </div>
     <p style="font-size:12px;color:#555;margin:8px 0 0">Chart from TradingView • Tap pair to change • Use tools on chart</p>
   </div>
@@ -119,20 +122,35 @@
     <div class="session"><span>🇺🇸 New York</span><b>15:30 - 00:00</b></div>
     <div class="session"><span>🇯🇵 Tokyo / Asia</span><b>02:00 - 10:00</b></div>
     <div class="session"><span>🇦🇺 Sydney</span><b>00:00 - 08:00</b></div>
-    <div style="font-size:12px;color:#ccc;margin-top:8px">Best time to trade: London + New York overlap 15:30 - 18:30 SA time 🔥</div>
+    <div style="font-size:12px;color:#ccc;margin-top:8px">Best time: London + New York overlap 15:30 - 18:30 SA time 🔥</div>
   </div>
 
   <!-- SUBSCRIPTIONS -->
   <div class="card">
     <h3 style="margin:0 0 12px">💎 SUBSCRIPTIONS</h3>
-    <div class="plan" id="planFree"><h3>FREE <span class="badge badge-black">CURRENT</span></h3><div class="price" style="color:#000">R0 / month</div><ul><li>Live Chart</li><li>1 Signal / Day</li></ul><button class="btn-black" onclick="choosePlan('FREE')">Choose Free</button></div>
-    <div class="plan" id="planPro"><h3>PRO <span class="badge">POPULAR</span></h3><div class="price">R149 / month</div><ul><li>Unlimited Signals</li><li>Risk Calculator Pro</li><li>Priority Support</li></ul><button class="btn-green" onclick="choosePlan('PRO')">Subscribe PRO - R149</button></div>
-    <div class="plan" id="planVip"><h3>VIP 👑</h3><div class="price">R299 / month</div><ul><li>Everything in PRO</li><li>VIP Quantum Signals</li><li>1-on-1 Setup</li></ul><button class="btn-black" onclick="choosePlan('VIP')">Subscribe VIP - R299</button></div>
+    <div class="plan" id="planFree">
+      <h3>FREE <span class="badge badge-black">CURRENT</span></h3>
+      <div class="price" style="color:#000">R0 / month</div>
+      <ul><li>Live Chart</li><li>1 Signal / Day</li></ul>
+      <button class="btn-black" onclick="choosePlan('FREE')">Choose Free</button>
+    </div>
+    <div class="plan" id="planPro">
+      <h3>PRO <span class="badge">POPULAR</span></h3>
+      <div class="price">R149 / month</div>
+      <ul><li>Unlimited Signals</li><li>Risk Calculator Pro</li><li>Priority Support</li></ul>
+      <button class="btn-green" onclick="choosePlan('PRO')">Subscribe PRO - R149</button>
+    </div>
+    <div class="plan" id="planVip">
+      <h3>VIP 👑</h3>
+      <div class="price">R299 / month</div>
+      <ul><li>Everything in PRO</li><li>VIP Quantum Signals</li><li>1-on-1 Setup</li></ul>
+      <button class="btn-black" onclick="choosePlan('VIP')">Subscribe VIP - R299</button>
+    </div>
+    <div class="center">Tap Subscribe, send proof to admin to activate.</div>
   </div>
 
 </div>
 
-<script src="https://s3.tradingview.com/tv.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
