@@ -21,15 +21,15 @@
 
 <div class="card">
   <h1>NEXON ALGO <span>v8 // QUANTUM</span></h1>
-  <div class="sub">Nexonv8_8 • Login or Token • No more Code 1006</div>
+  <div class="sub">Nexonv8_8 • Fixed Connection • Volatility 24/7</div>
   <div id="status">Not connected</div>
 </div>
 
 <div class="card">
   <button class="red" id="loginBtn">Login with Deriv</button>
-  <p style="font-size:12px;color:#aaa;text-align:center">Option 1: Tap Login - if it comes back, you're in.</p>
-  <label>Option 2: Paste Token (if Login doesn't jump back)</label>
-  <input id="manualToken" type="password" placeholder="Paste your Nexonv8_8 token here">
+  <p style="font-size:12px;color:#aaa;text-align:center">Option 1: Login</p>
+  <label>Option 2: Paste Token</label>
+  <input id="manualToken" type="password" placeholder="Paste your token here">
   <button class="green" id="connectTokenBtn">CONNECT WITH TOKEN</button>
   <button class="grey" id="logoutBtn" style="margin-top:8px">Logout / Clear Token</button>
 </div>
@@ -66,6 +66,7 @@
 
 <script>
 const APP_ID = '35ltELZhtLwHiYlna1KSy';
+const WS_APP_ID = '1089';
 const REDIRECT = 'https://katlehomafisa139-create.github.io/nexon-algo-v8/';
 let ws = null, token = localStorage.getItem('deriv_token') || '';
 let running = false, wins=0, losses=0, startBalance=0, profit=0;
@@ -73,7 +74,6 @@ let running = false, wins=0, losses=0, startBalance=0, profit=0;
 function log(m){ const l=document.getElementById('log'); l.innerHTML += m+'<br>'; l.scrollTop=l.scrollHeight; }
 function setStatus(t){ document.getElementById('status').textContent=t; }
 
-// If Deriv sends us back with token1, save it
 const params = new URLSearchParams(window.location.search);
 const t1 = params.get('token1');
 if(t1){ token=t1; localStorage.setItem('deriv_token', t1); window.history.replaceState({}, '', window.location.pathname); log('Login returned from Deriv ✓'); }
@@ -96,7 +96,7 @@ function connect(){
   if(!token){ setStatus('Login or paste token first'); return; }
   if(ws) try{ws.close();}catch(e){}
   setStatus('Connecting...');
-  ws = new WebSocket('wss://ws.derivws.com/websockets/v3?app_id='+encodeURIComponent(APP_ID));
+  ws = new WebSocket('wss://ws.derivws.com/websockets/v3?app_id='+encodeURIComponent(WS_APP_ID));
   ws.onopen = () => { ws.send(JSON.stringify({authorize: token})); };
   ws.onmessage = (msg) => {
     const d = JSON.parse(msg.data);
