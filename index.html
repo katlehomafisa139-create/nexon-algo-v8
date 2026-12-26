@@ -21,14 +21,17 @@
 
 <div class="card">
   <h1>NEXON ALGO <span>v8 // QUANTUM</span></h1>
-  <div class="sub">Nexonv8_8 • Deriv Login • No Token Copy</div>
+  <div class="sub">Nexonv8_8 • Login or Token • No more Code 1006</div>
   <div id="status">Not connected</div>
 </div>
 
 <div class="card">
   <button class="red" id="loginBtn">Login with Deriv</button>
-  <p style="font-size:12px;color:#aaa;text-align:center">Tap Login, log in on Deriv, it comes back here connected.</p>
-  <button class="grey" id="logoutBtn" style="margin-top:6px">Logout / Change Account</button>
+  <p style="font-size:12px;color:#aaa;text-align:center">Option 1: Tap Login - if it comes back, you're in.</p>
+  <label>Option 2: Paste Token (if Login doesn't jump back)</label>
+  <input id="manualToken" type="password" placeholder="Paste your Nexonv8_8 token here">
+  <button class="green" id="connectTokenBtn">CONNECT WITH TOKEN</button>
+  <button class="grey" id="logoutBtn" style="margin-top:8px">Logout / Clear Token</button>
 </div>
 
 <div class="card">
@@ -62,41 +65,38 @@
 </div>
 
 <script>
-   const APP_ID = '35ltELZhtLwHiYlna1KSy';
+const APP_ID = '35ltELZhtLwHiYlna1KSy';
 const REDIRECT = 'https://katlehomafisa139-create.github.io/nexon-algo-v8/';
 let ws = null, token = localStorage.getItem('deriv_token') || '';
 let running = false, wins=0, losses=0, startBalance=0, profit=0;
-let lastDigit = -1;
 
 function log(m){ const l=document.getElementById('log'); l.innerHTML += m+'<br>'; l.scrollTop=l.scrollHeight; }
 function setStatus(t){ document.getElementById('status').textContent=t; }
 
-// 1. Deriv sends us back with ?token1=...&acct1=...
+// If Deriv sends us back with token1, save it
 const params = new URLSearchParams(window.location.search);
 const t1 = params.get('token1');
-const a1 = params.get('acct1');
-if(t1){
-  token = t1; localStorage.setItem('deriv_token', t1);
-  if(a1) localStorage.setItem('deriv_acct', a1);
-  window.history.replaceState({}, '', window.location.pathname);
-  log('Login returned from Deriv ✓');
-}
+if(t1){ token=t1; localStorage.setItem('deriv_token', t1); window.history.replaceState({}, '', window.location.pathname); log('Login returned from Deriv ✓'); }
 
-// 2. Login button
 document.getElementById('loginBtn').onclick = () => {
-  const url = 'https://oauth.deriv.com/oauth2/authorize?app_id='+APP_ID+'&l=en&brand=deriv&redirect_uri='+encodeURIComponent(REDIRECT);
+  const url = 'https://oauth.deriv.com/oauth2/authorize?app_id='+encodeURIComponent(APP_ID)+'&l=en&brand=deriv&redirect_uri='+encodeURIComponent(REDIRECT);
   window.location.href = url;
 };
+document.getElementById('connectTokenBtn').onclick = () => {
+  const t = document.getElementById('manualToken').value.trim();
+  if(!t){ alert('Paste token first'); return; }
+  localStorage.setItem('deriv_token', t);
+  token=t; log('Token saved - connecting...'); connect();
+};
 document.getElementById('logoutBtn').onclick = () => {
-  localStorage.removeItem('deriv_token'); token=''; setStatus('Logged out - tap Login with Deriv'); log('Logged out');
+  localStorage.removeItem('deriv_token'); token=''; setStatus('Logged out - Login or paste token'); log('Logged out');
 };
 
-// 3. Connect
 function connect(){
-  if(!token){ setStatus('Tap Login with Deriv first'); return; }
-  if(ws) ws.close();
+  if(!token){ setStatus('Login or paste token first'); return; }
+  if(ws) try{ws.close();}catch(e){}
   setStatus('Connecting...');
-  ws = new WebSocket('wss://ws.derivws.com/websockets/v3?app_id='+APP_ID);
+  ws = new WebSocket('wss://ws.derivws.com/websockets/v3?app_id='+encodeURIComponent(APP_ID));
   ws.onopen = () => { ws.send(JSON.stringify({authorize: token})); };
   ws.onmessage = (msg) => {
     const d = JSON.parse(msg.data);
@@ -106,27 +106,20 @@ function connect(){
       document.getElementById('account').textContent = d.authorize.loginid||'-';
       ws.send(JSON.stringify({balance:1, subscribe:1}));
       ws.send(JSON.stringify({ticks: document.getElementById('symbol').value, subscribe:1}));
-      log('Connected ✓ Balance loading...');
+      log('Connected ✓');
     }
     if(d.msg_type==='balance'){ document.getElementById('balance').textContent = '$'+Number(d.balance.balance).toFixed(2); if(!startBalance) startBalance=d.balance.balance; }
     if(d.msg_type==='tick'){
-      const price = Number(d.tick.quote);
-      const digit = Math.floor((price % 1)*100) % 10; // last digit
-      // Better: use last char of price string
       const s = String(d.tick.quote);
       const ld = Number(s[s.length-1]);
-      lastDigit = ld;
       document.getElementById('lastDigit').textContent = ld;
       if(running) maybeTrade(ld);
     }
-    if(d.msg_type==='buy'){
-      log('Trade placed: '+d.buy.contract_id);
-    }
+    if(d.msg_type==='buy'){ log('Trade placed: '+d.buy.contract_id); }
     if(d.msg_type==='proposal_open_contract'){
       const c = d.proposal_open_contract;
       if(c && c.is_sold){
-        const p = Number(c.profit);
-        profit += p;
+        const p = Number(c.profit); profit+=p;
         if(p>0) wins++; else losses++;
         document.getElementById('wl').textContent = wins+' / '+losses;
         document.getElementById('profit').textContent = '$'+profit.toFixed(2);
@@ -134,47 +127,40 @@ function connect(){
       }
     }
   };
-  ws.onclose = () => { setStatus('CLOSED - tap Login again if needed'); };
+  ws.onclose = () => { setStatus('CLOSED - Login or paste token again'); };
   ws.onerror = () => { setStatus('Connection error - check internet'); };
 }
 
 function maybeTrade(ld){
-  // Simple v8 logic: OVER/UNDER on digit, only 1 trade at a time
   if(window._trading) return;
   const type = document.getElementById('tradeType').value;
-  let should = false;
+  let should=false;
   if(type==='DIGITOVER' && ld > Number(document.getElementById('digit').value)) should=true;
   if(type==='DIGITUNDER' && ld < Number(document.getElementById('digit').value)) should=true;
-  if(type==='CALL' || type==='PUT') should=true; // for Rise/Fall trade every tick check - throttled
+  if(type==='CALL' || type==='PUT') should=true;
   if(!should) return;
-  window._trading = true;
+  window._trading=true;
   const stake = Number(document.getElementById('stake').value);
   const duration = Number(document.getElementById('duration').value);
   const symbol = document.getElementById('symbol').value;
-  let contract_type = type;
   let barrier = undefined;
   if(type==='DIGITOVER' || type==='DIGITUNDER') barrier = String(document.getElementById('digit').value);
-  const req = {buy:1, price: stake, parameters:{amount: stake, basis:'stake', contract_type: contract_type, currency:'USD', duration: duration, duration_unit:'t', symbol: symbol}};
+  const req = {buy:1, price: stake, parameters:{amount: stake, basis:'stake', contract_type: type, currency:'USD', duration: duration, duration_unit:'t', symbol: symbol}};
   if(barrier) req.parameters.barrier = barrier;
   ws.send(JSON.stringify(req));
-  log('Buying '+contract_type+' stake $'+stake);
+  log('Buying '+type+' stake $'+stake);
   setTimeout(()=>{ window._trading=false; }, 6000);
 }
 
 document.getElementById('startBtn').onclick = () => {
-  if(!token){ alert('Tap Login with Deriv first'); return; }
+  if(!token){ alert('Login or paste token first'); return; }
   if(!ws || ws.readyState!==1) connect();
-  running = true; log('BOT STARTED ▶'); setStatus('BOT RUNNING');
+  running=true; log('BOT STARTED ▶'); setStatus('BOT RUNNING');
 };
 document.getElementById('stopBtn').onclick = () => { running=false; log('BOT STOPPED ■'); setStatus('Stopped - still connected'); };
 
-// Auto-connect if we already logged in before
-if(token){
-  setStatus('Logged in - connecting...');
-  connect();
-} else {
-  setStatus('Not connected - tap Login with Deriv');
-}
+if(token){ setStatus('Saved login found - connecting...'); connect(); }
+else { setStatus('Not connected - Login or paste token'); }
 </script>
 </body>
 </html>
