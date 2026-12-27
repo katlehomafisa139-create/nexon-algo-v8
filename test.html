@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEST</title></head>
+<body style="background:#000;color:#fff;font-family:Arial;text-align:center;padding:20px">
+<h1>NEXON V8 TEST</h1>
+<p>If buttons below work, your phone is OK</p>
+<button onclick="alert('✅ START WORKS!')" style="padding:16px 30px;background:#00e676;border:none;border-radius:12px;font-weight:900;font-size:18px">START TEST</button><br><br>
+<button onclick="alert('✅ ADD ROBOT WORKS!')" style="padding:16px 30px;background:#fff;border:none;border-radius:12px;font-weight:900">+ ADD ROBOT TEST</button><br><br>
+<button onclick="speakTest()" style="padding:16px 30px;background:#ffeb3b;border:none;border-radius:12px;font-weight:900">🎤 VOICE TEST</button>
+<script>
+function speakTest(){ try{ speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance('Hello, Nexon V8 voice works'); u.lang='en-ZA'; speechSynthesis.speak(u); alert('✅ VOICE SENT - turn volume UP'); }catch(e){ alert('Voice error: '+e.message); } }
+</script>
+</body></html>
