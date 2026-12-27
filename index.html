@@ -27,6 +27,10 @@
 #lockScreen{position:fixed;inset:0;z-index:9999;background:linear-gradient(180deg,rgba(0,200,83,.92),rgba(0,0,0,.98));display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:22px 16px 30px}#lockScreen.hidden{display:none}.lock-logo{width:130px;height:130px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 30px #00c853;object-fit:cover;background:#000;margin-top:10px}.lock-title{font-size:34px;text-align:center;line-height:1;margin:14px 0 4px}.lock-sub{font-size:13px;letter-spacing:3px;color:#c8ffd9;margin-bottom:16px}.lock-box{background:#fff;color:#000;border-radius:20px;padding:18px;width:100%;max-width:440px;text-align:center}.lock-box input{width:100%;padding:14px;border-radius:12px;border:2px solid #000;font-size:18px;text-align:center;letter-spacing:3px;margin:10px 0;text-transform:uppercase}.lock-btn{background:#00c853;color:#fff;border:none;border-radius:12px;padding:15px;width:100%;font-size:16px;font-weight:bold;cursor:pointer}.lock-btn-black{background:#000;color:#fff;border:2px solid #00c853;border-radius:12px;padding:14px;width:100%;font-size:15px;font-weight:bold;cursor:pointer;margin-top:8px}.lock-error{color:#ff1744;font-weight:bold;font-size:13px;min-height:18px;margin-top:6px}.lock-plans{width:100%;max-width:440px;margin-top:16px}
 .plan{border:2px solid #000;border-radius:16px;padding:14px;margin-bottom:12px;background:#fff;color:#000;text-align:left}.plan h3{margin:0}.plan .price{font-size:24px;font-weight:bold;margin:6px 0;color:#00c853}.plan ul{margin:8px 0;padding-left:18px;font-size:13px;line-height:1.6}
 .top{display:flex;justify-content:space-between;align-items:center;padding:6px 4px}.top b{font-size:22px}.top .menu{border:1px solid rgba(255,255,255,.6);border-radius:14px;padding:8px 12px;font-size:14px}.hero{text-align:center;padding:18px 0 6px}.hero-img{width:215px;height:215px;border-radius:50%;border:4px solid #00c853;box-shadow:0 0 35px #00c853,0 0 60px #00c853;object-fit:cover;background:#000}.hero p{font-size:18px;font-weight:bold;margin:18px 0 4px}.hero h1{font-size:42px;line-height:1;margin:4px 0}.hero h2{font-size:19px;letter-spacing:3px;margin:8px 0;color:#7cffb2}.actions{display:flex;gap:10px;align-items:center;margin:18px 0}.pill-btn{flex:1;background:#001a0c;border:2px solid rgba(255,255,255,.7);color:#fff;border-radius:30px;padding:14px;font-weight:bold;font-size:16px}.start-btn{width:105px;height:105px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#00e676,#006400);border:3px solid rgba(255,255,255,.5);color:#fff;font-weight:bold;font-size:13px;line-height:1.2;box-shadow:0 0 25px #00c853;flex:none}.powered{text-align:center;margin:10px 0}.powered span{display:inline-block;background:rgba(0,0,0,.45);border-radius:30px;padding:10px 22px;font-weight:bold}.powered span i{color:#00e676;font-style:normal}.card{background:rgba(255,255,255,.96);color:#000;border-radius:20px;padding:16px;margin:14px 0}.card-black{background:rgba(0,0,0,.75);border:2px solid #00c853;border-radius:20px;padding:16px;margin:14px 0}label{font-size:12px;font-weight:bold}input,select{width:100%;padding:13px;border-radius:12px;border:2px solid #000;background:#fff;color:#000;margin:6px 0 10px;font-size:16px}button{width:100%;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:8px}.btn-green{background:#00c853;color:#fff}.btn-black{background:#000;color:#fff;border:2px solid #00c853}.signal{border:2px solid #000;border-radius:14px;padding:12px;margin:8px 0;background:#fff;display:flex;justify-content:space-between;align-items:center;color:#000}.pill{padding:6px 12px;border-radius:20px;font-weight:bold;font-size:12px;color:#fff}.pill-buy{background:#00c853}.pill-sell{background:#ff1744}.row{display:flex;gap:8px}.row>div{flex:1}.ticker{border-radius:12px;overflow:hidden;margin:10px 0;border:2px solid #00c853}.chartBox{border-radius:14px;overflow:hidden;border:2px solid #000;background:#000}.bot-list-title{font-size:24px;font-weight:bold;margin:18px 0 10px}.bot-item{display:flex;align-items:center;gap:12px;background:#00c853;border-radius:18px;padding:12px;margin:10px 0}.bot-item img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#000}.bot-item b{font-size:18px;flex:1}.bot-item .go{width:42px;height:42px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.25);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center}#mainApp{display:none}#mainApp.show{display:block}
+.voiceRow{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.voiceBtn{width:auto !important;padding:10px 16px;border-radius:30px;border:2px solid #00e676;background:#00e676;color:#000;font-weight:900;font-size:13px;cursor:pointer}
+.voiceBtn.off{background:#111;color:#fff;border-color:#fff}
+.voiceBtn.test{background:#111;color:#fff;border-color:#fff}
 </style>
 </head>
 <body>
@@ -56,14 +60,16 @@
 <div class="wrap" id="mainApp">
 <div class="top"><b>Katleho Mafisa</b><div class="menu" onclick="lockBot()">🔒</div></div>
 <div class="hero"><img class="hero-img" src="owner.png"><p>You are trading with</p><h1>NEXON<br>SCALPER AI</h1><h2>POWERED BY NEXON</h2>
-
-<!-- DEMO / REAL - 2 OPTIONS -->
 <div style="display:flex;gap:10px;justify-content:center;margin:14px 10px 6px">
 <button id="demoBtn" onclick="setMode('DEMO')" style="flex:1;padding:14px;border-radius:30px;border:3px solid #00e676;background:#00e676;color:#000;font-weight:900;font-size:16px">🎮 DEMO</button>
 <button id="realBtn" onclick="setMode('REAL')" style="flex:1;padding:14px;border-radius:30px;border:3px solid #ff1744;background:#111;color:#fff;font-weight:900;font-size:16px">💰 REAL</button>
 </div>
 <p id="modeLabel" style="font-size:13px;color:#00e676;text-align:center;font-weight:bold;margin:0">🎮 DEMO MODE - Practice Only, No Real Money</p>
-
+<div class="voiceRow">
+<button id="voiceBtn" class="voiceBtn" onclick="toggleVoice()">🔊 VOICE: ON</button>
+<button class="voiceBtn test" onclick="speak('Hello, I am Nexon Scalper A I. I am ready to trade with you.')">🎤 TEST VOICE</button>
+</div>
+<p style="font-size:11px;color:#ccc;margin:0">Bot will speak signals out loud</p>
 <p style="font-size:12px;color:#ccc">Best Forex Scalper Bot in South Africa | Owner of NEXON is Katleho Mafisa, Young Founder and CEO | NEXON Scalper AI for Gold, EUR/USD, BTC</p></div>
 <div class="actions"><button class="pill-btn" onclick="document.getElementById('chartCard').scrollIntoView({behavior:'smooth'})">Pairs</button><button class="start-btn" id="startBtn" onclick="toggleBot()">Start trading<br><span>5/5</span></button><button class="pill-btn" onclick="removeBot()">Remove bot</button></div>
 <div class="powered"><span>Powered by <i>NexonEA</i> • <span id="modeBadge" style="color:#00e676">DEMO</span></span></div>
@@ -84,11 +90,36 @@
 
 <script>
 const PASSKEY = "NEXON-V8-VIP";
-const ADMIN_WHATSAPP = "27600000000";
+const ADMIN_WHATSAPP = "27652167962";
 let plan = localStorage.getItem('nexon_plan') || 'FREE';
 let tradeMode = localStorage.getItem('nexon_mode') || 'DEMO';
+let botOn = false;
+let voiceOn = true;
 const pairs = ["EUR/USD","GBP/USD","USD/JPY","XAU/USD","BTC/USDT","ETH/USDT","US100","US500"];
 if(location.search.includes('reset=1')){localStorage.setItem('nexon_plan','FREE');location.href='./index.html';}
+function speak(text){
+  if(!voiceOn) return;
+  try{
+    if(typeof window === 'undefined' || typeof window.speechSynthesis === 'undefined' || !window.speechSynthesis) { alert('VOICE BLOCKED - Open in Chrome'); return; }
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.rate = 1.0; u.pitch = 1.0; u.volume = 1.0; u.lang = 'en-ZA';
+    try{
+      var voices = window.speechSynthesis.getVoices() || [];
+      var v = voices.find(function(v){ return v.lang && v.lang.indexOf('en') !== -1; }) || voices[0];
+      if(v) u.voice = v;
+    }catch(e){}
+    window.speechSynthesis.speak(u);
+  }catch(e){ alert('Voice error: '+e.message); }
+}
+function toggleVoice(){
+  voiceOn = !voiceOn;
+  var b = document.getElementById('voiceBtn');
+  if(b){
+    if(voiceOn){ b.innerText = '🔊 VOICE: ON'; b.classList.remove('off'); speak('Voice turned on.'); }
+    else { try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){} b.innerText = '🔇 VOICE: OFF'; b.classList.add('off'); }
+  }
+}
 function setMode(mode){
   tradeMode = mode; localStorage.setItem('nexon_mode', mode);
   var d=document.getElementById('demoBtn'); var r=document.getElementById('realBtn');
@@ -99,23 +130,18 @@ function setMode(mode){
     label.innerText='🎮 DEMO MODE - Practice Only, No Real Money'; label.style.color='#00e676';
     badge.innerText='DEMO'; badge.style.color='#00e676';
     sm.innerText='DEMO'; sm.style.background='#00e676'; sm.style.color='#000';
+    speak('Demo mode. Practice only.');
   } else {
     r.style.background='#ff1744'; r.style.color='#fff'; r.style.borderColor='#ff1744';
     d.style.background='#111'; d.style.color='#fff'; d.style.borderColor='#555';
     label.innerText='💰 REAL MODE - Real Money = Real Risk! Use Risk Manager!'; label.style.color='#ff4d4d';
     badge.innerText='REAL'; badge.style.color='#ff1744';
     sm.innerText='REAL'; sm.style.background='#ff1744'; sm.style.color='#fff';
+    speak('Real mode. Real money, real risk.');
     alert('⚠️ REAL MODE ON\n\n1. Bot does NOT auto-trade your real broker\n2. Place trades YOURSELF on MT5 / broker\n3. Use Risk Manager - Max 2% per trade');
   }
   showSignals();
 }
-function unlockBot(){const v=document.getElementById('passInput').value.trim().toUpperCase();if(v===PASSKEY){sessionStorage.setItem('nexon_unlocked','yes');document.getElementById('lockScreen').classList.add('hidden');document.getElementById('mainApp').classList.add('show');window.scrollTo(0,0);}else{document.getElementById('lockError').textContent='❌ Wrong passkey! Buy a plan below to get passkey.';}}
+function unlockBot(){const v=document.getElementById('passInput').value.trim().toUpperCase();if(v===PASSKEY){sessionStorage.setItem('nexon_unlocked','yes');document.getElementById('lockScreen').classList.add('hidden');document.getElementById('mainApp').classList.add('show');window.scrollTo(0,0);speak('Welcome back. Nexon unlocked.');}else{document.getElementById('lockError').textContent='❌ Wrong passkey! Buy a plan below to get passkey.';speak('Wrong passkey.');}}
 function lockBot(){sessionStorage.removeItem('nexon_unlocked');document.getElementById('lockScreen').classList.remove('hidden');document.getElementById('mainApp').classList.remove('show');}
-function buyPlan(p){if(p==='FREE'){sessionStorage.setItem('nexon_unlocked','yes');document.getElementById('lockScreen').classList.add('hidden');document.getElementById('mainApp').classList.add('show');choosePlan('FREE');return;}const price=p==='PRO'?'R149':'R299';const msg=encodeURIComponent('Hi Katleho Mafisa! I want to buy NEXON '+p+' ('+price+'/month). Please send me my PASSKEY. I have proof of payment.');if(confirm('You chose '+p+' - '+price+'\n\nSend proof to admin on WhatsApp to get PASSKEY.\n\nOpen WhatsApp now?')){window.open('https://wa.me/'+ADMIN_WHATSAPP+'?text='+msg,'_blank');}}
-if(sessionStorage.getItem('nexon_unlocked')==='yes'){document.getElementById('lockScreen').classList.add('hidden');document.getElementById('mainApp').classList.add('show');}
-document.getElementById('passInput').addEventListener('keypress',function(e){if(e.key==='Enter')unlockBot();});
-function renderPlan(){const cp=document.getElementById('currentPlan');if(!cp)return;cp.textContent=plan+' PLAN - '+(plan==='FREE'?'Basic':plan==='PRO'?'Pro Unlocked':'VIP Unlocked 👑');const pm=document.getElementById('planMsg');if(pm)pm.textContent=plan==='FREE'?'Upgrade to unlock VIP signals':'Unlocked! Enjoy '+plan;}
-function choosePlan(p){plan=p;localStorage.setItem('nexon_plan',p);renderPlan();if(p!=='FREE')alert('You chose '+p+'! 🔥\nSend payment proof to admin to activate.');}
-function loadChart(symbol){const frame=document.getElementById('tvFrame');if(!frame)return;const map={"FX:EURUSD":"FX%3AEURUSD","FX:GBPUSD":"FX%3AGBPUSD","FX:USDJPY":"FX%3AUSDJPY","OANDA:XAUUSD":"OANDA%3AXAUUSD","BINANCE:BTCUSDT":"BINANCE%3ABTCUSDT","BINANCE:ETHUSDT":"BINANCE%3AETHUSDT","CAPITALCOM:US100":"CAPITALCOM%3AUS100","CAPITALCOM:US500":"CAPITALCOM%3AUS500"};const s=map[symbol]||"FX%3AEURUSD";frame.src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview_chart&symbol="+s+"&interval=15&theme=dark&style=1&timezone=Africa%2FJohannesburg&locale=en&allow_symbol_change=1";}
-function randomSignal(){const pair=pairs[Math.floor(Math.random()*pairs.length)];const dir=Math.random()>0.5?'BUY':'SELL';const price=(Math.random()*2000+100).toFixed(2);const tp=(parseFloat(price)+(dir==='BUY'?45:-45)).toFixed(2);const sl=(parseFloat(price)+(dir==='BUY'?-25:25)).toFixed(2);const conf=Math.floor(Math.random()*25+70);return{pair,dir,price,tp,sl,conf};}
-function showSignals(){const box=document.getElementById('signalsBox');if(!box)return;let html='';const count=plan==
+function buyPlan(p){if(p==='FREE'){sessionStorage.setItem('nexon_unlocked','yes');document.getElementById('lockScreen').classList.add('hidden');document.getElementById('mainApp').classList.add('show');choosePlan('FREE');speak('Welcome to Nexon free plan.');return;}const price=p==='PRO'?'R149':'R299';const msg=encodeURIComponent('Hi Katleho Mafisa! I want to buy NEXON '+p+' ('+price+'/month). Please send me my PASSKEY. I have proof of payment.');if(confirm('You chose '+p+' - '+price+'\n\nSend proof to admin on WhatsApp to get PASSKEY.\n\nOpen WhatsApp now?')){window.open('https
