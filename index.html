@@ -43,10 +43,11 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #555;ba
 .bottom button{flex:1;background:none;border:none;color:#aaa;padding:12px 0;font-size:11px;font-weight:bold}
 .bottom button.on{color:#00e676}.bottom button span{display:block;font-size:20px}
 .plan{background:#fff;color:#000;border-radius:14px;padding:14px;margin-bottom:10px}.plan h3{margin:0}.plan .price{font-size:22px;font-weight:900;color:#00c853}
-#lockScreen{position:fixed;inset:0;z-index:9999;background:#000 url('owner.png') center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
-#lockScreen:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.78)}
-.lockBox{position:relative;z-index:2;background:#fff;color:#000;border-radius:20px;padding:18px;width:100%;max-width:400px;text-align:center}
-.lockBox input{width:100%;padding:14px;border-radius:12px;border:2px solid #000;text-align:center;font-size:18px;letter-spacing:3px;text-transform:uppercase}
+/* FIXED LOCK SCREEN - CAN TYPE + SCROLL NOW */
+#lockScreen{position:fixed;inset:0;z-index:9999;background:#000 url('owner.png') center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:20px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#lockScreen:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.78);pointer-events:none}
+.lockBox{position:relative;z-index:2;background:#fff;color:#000;border-radius:20px;padding:18px;width:100%;max-width:400px;text-align:center;pointer-events:auto}
+.lockBox input{width:100%;padding:14px;border-radius:12px;border:2px solid #000;text-align:center;font-size:18px;letter-spacing:3px;text-transform:uppercase;pointer-events:auto}
 #cfgModal{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.85);display:none;align-items:flex-end;justify-content:center}
 #cfgModal.show{display:flex}
 .cfg{background:#111;width:100%;max-width:430px;border-radius:22px 22px 0 0;padding:18px;padding-bottom:30px;max-height:92vh;overflow:auto;border-top:3px solid #00c853}
@@ -64,10 +65,10 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #555;ba
 <body>
 
 <div id="lockScreen">
-<div style="position:relative;z-index:2;text-align:center">
-<img src="app.png" style="width:130px;height:130px;border-radius:50%;border:4px solid #00c853;box-shadow:0 0 30px #00c853;object-fit:cover">
-<h1 style="font-size:34px;line-height:1;margin:14px 0">NEXON<br>SCALPER AI</h1>
-<p style="letter-spacing:3px;font-size:12px;color:#c8ffd9">POWERED BY NEXON • KATLEHO MAFISA</p>
+<div style="position:relative;z-index:2;text-align:center;flex:none">
+<img src="app.png" style="width:110px;height:110px;border-radius:50%;border:4px solid #00c853;box-shadow:0 0 30px #00c853;object-fit:cover">
+<h1 style="font-size:30px;line-height:1;margin:10px 0">NEXON<br>SCALPER AI</h1>
+<p style="letter-spacing:3px;font-size:11px;color:#c8ffd9">POWERED BY NEXON • KATLEHO MAFISA</p>
 </div>
 <div class="lockBox">
 <b>🔒 ENTER PASSKEY TO ENTER BOT</b>
@@ -86,19 +87,15 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #555;ba
 
 <div class="wrap" id="mainApp" style="display:none">
 <div class="top"><b>Katleho Mafisa</b><div style="display:flex;gap:8px"><div class="dot">🔔</div><div class="dot" onclick="lockBot()">⋮</div></div></div>
-
 <div class="hero"><img class="hero-img" src="owner.png"><h1>NEXON<br>SCALPER AI</h1><p>POWERED BY NEXON • GREEN EDITION</p>
-<!-- VOICE BUTTON -->
 <div style="margin-top:12px;display:flex;gap:8px;justify-content:center">
 <button id="voiceBtn" class="voiceBtn" onclick="toggleVoice()">🔊 VOICE: ON</button>
 <button class="voiceBtn" style="background:#111;color:#fff;border-color:#fff" onclick="speak('Hello, I am Nexon Scalper A I. I am ready to trade with you, Katleho.')">🎤 TEST VOICE</button>
 </div>
 <p style="font-size:11px;color:#aaa;margin-top:6px">Bot will speak signals out loud</p>
 </div>
-
 <div class="mode"><button id="demoBtn" onclick="setMode('DEMO')">🎮 DEMO</button><button id="realBtn" onclick="setMode('REAL')">💰 REAL</button></div>
 <p id="modeLabel">🎮 DEMO MODE - Practice Only, No Real Money</p>
-
 <div class="card">
 <div style="display:flex;justify-content:space-between;align-items:center"><h3>NEXON SCALPER AI</h3><span style="font-size:11px;background:#00e676;color:#000;padding:4px 8px;border-radius:10px;font-weight:900">● LIVE</span></div>
 <div class="row3"><button id="startBtn" onclick="toggleBot()">START</button><button onclick="showSignals()">QUOTE</button><button onclick="stopBot()">REMOVE</button></div>
@@ -112,9 +109,7 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #555;ba
 >> Mode: DEMO</div>
 <div style="display:flex;gap:8px;margin-top:10px;font-size:11px;color:#aaa"><span>Balance: <b style="color:#fff" id="balTxt">R1,000</b></span><span>•</span><span>Plan: <b style="color:#fff" id="planTxt">FREE</b></span><span>•</span><span id="modeBadge" style="color:#00e676">DEMO</span></div>
 </div>
-
 <div class="card" style="padding:10px"><button class="addBtn" onclick="openCfg()"><span>+ ADD ROBOT</span><span>↗</span></button><p style="font-size:11px;color:#aaa;margin:8px 0 0">Tap to configure XAUUSD robot for IFX MT5</p></div>
-
 <div class="card" style="background:rgba(255,255,255,.96);color:#000">
 <h3 style="color:#000">📈 TRADINGVIEW - LIVE GRAPH <span style="color:#00c853">● LIVE</span></h3>
 <p style="font-size:12px;color:#555;margin:4px 0">Pair: <b id="tvPairName">XAUUSD - GOLD</b> • Timeframe: 15m</p>
@@ -133,7 +128,6 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #555;ba
 <button class="btn btn-black" style="flex:1" onclick="setTVTF('D')">1D</button>
 </div>
 </div>
-
 <div class="card" style="border:2px solid #00c853">
 <h3>📈 MT5 - COPY FROM NEXON</h3>
 <p style="font-size:12px;color:#ccc;margin:6px 0">No PC needed. Copy NEXON Master in MT5 app.</p>
@@ -150,17 +144,12 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #555;ba
 <p id="copyMsg" style="font-size:12px;color:#00e676;text-align:center;min-height:16px"></p>
 <div id="eaSettingsBox" style="background:#000;border:1px solid #00c853;border-radius:10px;padding:10px;font-family:monospace;font-size:12px;line-height:1.7;color:#00e676">Broker: IFX Brokers<br>Server: IFXBrokers-Demo<br>Pair: XAUUSD<br>Timeframe: M15<br>Lot: 0.05<br>SL: 20 pips<br>TP: 40 pips<br>Max Trades: 1<br>Mode: SCALPING</div>
 </div>
-
 <div class="card" style="background:rgba(255,255,255,.96);color:#000"><h3 style="color:#000">⚡ NEXON SIGNALS <span style="color:#00c853">● LIVE</span> <span id="signalMode" style="font-size:11px;background:#00e676;color:#000;padding:3px 8px;border-radius:10px">DEMO</span></h3><button class="btn btn-green" onclick="showSignals()">🔄 Generate New Signal</button><div id="signalsBox"></div></div>
-
 <div class="card"><h3>🧮 RISK CALCULATOR</h3><div style="display:flex;gap:8px"><div style="flex:1"><label>Balance (R)</label><input id="balance" type="number" value="1000"></div><div style="flex:1"><label>Risk %</label><input id="riskPct" type="number" value="2"></div></div><div style="display:flex;gap:8px"><div style="flex:1"><label>SL (pips)</label><input id="slPips" type="number" value="20"></div><div style="flex:1"><label>Pip Value</label><input id="pipVal" type="number" value="10"></div></div><button class="btn btn-green" onclick="calcLot()">Calculate Lot Size</button><div id="calcResult" style="text-align:center;font-weight:900;font-size:18px;margin-top:10px;color:#00e676">Lot: 0.10</div><div id="calcDetail" style="text-align:center;font-size:12px;color:#ccc">Risk: R20</div></div>
-
 <div class="card" style="background:rgba(255,255,255,.96);color:#000"><h3 style="color:#000">💎 SUBSCRIPTIONS</h3><div class="plan"><h3>FREE</h3><div class="price" style="color:#000">R0</div><button class="btn btn-black" onclick="buyPlan('FREE')">Choose Free</button></div><div class="plan" style="border:3px solid #00c853"><h3>PRO 🔥</h3><div class="price">R149</div><button class="btn btn-green" onclick="buyPlan('PRO')">Buy PRO - R149</button></div><div class="plan"><h3>VIP 👑</h3><div class="price">R299</div><button class="btn btn-black" onclick="buyPlan('VIP')">Buy VIP - R299</button></div></div>
 <p style="text-align:center;font-size:11px;color:#ccc;position:relative;z-index:2">NEXON FUTURE • Owner Katleho Mafisa • IFX Brokers • MT5 Copy • TradingView • Voice AI • © 2026</p>
 </div>
-
 <div class="bottom"><button onclick="howToCopyMT5()"><span>📈</span>METATRADER</button><button class="on" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>HOME</button><button onclick="alert('Settings: Change DEMO/REAL, Lot Size, Risk % in ADD ROBOT')"><span>⚙️</span>SETTINGS</button></div>
-
 <div id="cfgModal"><div class="cfg">
 <div style="display:flex;justify-content:space-between"><h2>XAUUSD - IFX</h2><button onclick="closeCfg()" style="width:36px;height:36px;border-radius:50%;background:#333;color:#fff;border:none">✕</button></div>
 <label>PAIR</label><select id="cfgPair" onchange="syncPairFromCfg()"><option>XAUUSD</option><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option></select>
@@ -176,7 +165,6 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #555;ba
 <button class="btn btn-green" onclick="confirmCfg()">CONFIGURE SYMBOL</button>
 <button class="btn btn-yellow" onclick="copyEASettings()">📋 COPY EA SETTINGS FOR IFX</button>
 </div></div>
-
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
 const PASSKEY="NEXON-V8-VIP"; const ADMIN_WHATSAPP="27600000000";
@@ -188,57 +176,17 @@ let currentTVTF='15';
 let botOn=false;
 let voiceOn=true;
 const pairs=["EUR/USD","GBP/USD","USD/JPY","XAU/USD","BTC/USDT","ETH/USDT"];
-
-// 🔊 BOT SPEAKS - THIS IS THE VOICE CODE
 function speak(text){
   if(!voiceOn) return;
-  try{
-    window.speechSynthesis.cancel();
-    let u = new SpeechSynthesisUtterance(text);
-    u.rate = 1.0; u.pitch = 1.0; u.volume = 1.0;
-    u.lang = 'en-ZA';
-    // Try to pick English voice
-    let voices = window.speechSynthesis.getVoices();
-    let v = voices.find(v=>v.lang.includes('en')) || voices[0];
-    if(v) u.voice = v;
-    window.speechSynthesis.speak(u);
-  }catch(e){}
+  try{ window.speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(text); u.rate=1.0; u.pitch=1.0; u.volume=1.0; u.lang='en-ZA'; let voices=window.speechSynthesis.getVoices(); let v=voices.find(v=>v.lang.includes('en'))||voices[0]; if(v) u.voice=v; window.speechSynthesis.speak(u); }catch(e){}
 }
-function toggleVoice(){
-  voiceOn = !voiceOn;
-  let b = document.getElementById('voiceBtn');
-  if(voiceOn){ b.innerText='🔊 VOICE: ON'; b.style.background='#00e676'; b.style.color='#000'; speak('Voice turned on. I am Nexon, ready to trade.'); }
-  else { window.speechSynthesis.cancel(); b.innerText='🔇 VOICE: OFF'; b.style.background='#111'; b.style.color='#fff'; }
-}
+function toggleVoice(){ voiceOn=!voiceOn; let b=document.getElementById('voiceBtn'); if(voiceOn){ b.innerText='🔊 VOICE: ON'; b.style.background='#00e676'; b.style.color='#000'; speak('Voice turned on. I am Nexon, ready to trade.'); } else { window.speechSynthesis.cancel(); b.innerText='🔇 VOICE: OFF'; b.style.background='#111'; b.style.color='#fff'; } }
 function seg(el,val){let p=el.parentElement; [...p.children].forEach(b=>b.classList.remove('on')); el.classList.add('on'); cfgPlatform=val;}
-function loadTV(){
-  document.getElementById('tradingview_chart').innerHTML='';
-  new TradingView.widget({autosize:true, symbol:currentTVSymbol, interval:currentTVTF, timezone:"Africa/Johannesburg", theme:"dark", style:"1", locale:"en", toolbar_bg:"#000", enable_publishing:false, container_id:"tradingview_chart"});
-}
-function setTVPair(sym, name, btn){
-  currentTVSymbol=sym; document.getElementById('tvPairName').innerText=name;
-  document.querySelectorAll('.pairBtns button').forEach(b=>b.classList.remove('on'));
-  if(btn) btn.classList.add('on');
-  loadTV(); log('>> TradingView changed to '+name); speak('Chart changed to '+name);
-}
+function loadTV(){ document.getElementById('tradingview_chart').innerHTML=''; new TradingView.widget({autosize:true, symbol:currentTVSymbol, interval:currentTVTF, timezone:"Africa/Johannesburg", theme:"dark", style:"1", locale:"en", toolbar_bg:"#000", enable_publishing:false, container_id:"tradingview_chart"}); }
+function setTVPair(sym, name, btn){ currentTVSymbol=sym; document.getElementById('tvPairName').innerText=name; document.querySelectorAll('.pairBtns button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); loadTV(); log('>> TradingView changed to '+name); speak('Chart changed to '+name); }
 function setTVTF(tf){ currentTVTF=tf; loadTV(); }
-function syncPairFromCfg(){
-  let p=document.getElementById('cfgPair').value;
-  let map={XAUUSD:'OANDA:XAUUSD',EURUSD:'FX:EURUSD',GBPUSD:'FX:GBPUSD',USDJPY:'FX:USDJPY'};
-  if(map[p]){ currentTVSymbol=map[p]; document.getElementById('tvPairName').innerText=p; loadTV(); }
-}
-function setMode(m){
- tradeMode=m; localStorage.setItem('nexon_mode',m);
- let d=document.getElementById('demoBtn'), r=document.getElementById('realBtn'), l=document.getElementById('modeLabel'), b=document.getElementById('modeBadge'), s=document.getElementById('signalMode');
- let server = m==='DEMO' ? 'IFXBrokers-Demo' : 'IFXBrokers-Real';
- document.getElementById('copyServerTxt').innerText = server;
- if(m==='DEMO'){d.style.background='#00e676';d.style.color='#000';r.style.background='#111';r.style.color='#fff';l.innerText='🎮 DEMO MODE - Practice Only, No Real Money';l.style.color='#00e676';b.innerText='DEMO';b.style.color='#00e676';s.innerText='DEMO';s.style.background='#00e676';s.style.color='#000';log('>> Switched to DEMO'); speak('Demo mode. Practice only, no real money.');}
- else{r.style.background='#ff1744';r.style.color='#fff';d.style.background='#111';d.style.color='#fff';l.innerText='💰 REAL MODE - Real Money = Real Risk!';l.style.color='#ff4d4d';b.innerText='REAL';b.style.color='#ff1744';s.innerText='REAL';s.style.background='#ff1744';s.style.color='#fff';log('>> Switched to REAL'); speak('Warning. Real mode. Real money, real risk. Use risk manager.');}
- showSignals();
-}
+function syncPairFromCfg(){ let p=document.getElementById('cfgPair').value; let map={XAUUSD:'OANDA:XAUUSD',EURUSD:'FX:EURUSD',GBPUSD:'FX:GBPUSD',USDJPY:'FX:USDJPY'}; if(map[p]){ currentTVSymbol=map[p]; document.getElementById('tvPairName').innerText=p; loadTV(); } }
+function setMode(m){ tradeMode=m; localStorage.setItem('nexon_mode',m); let d=document.getElementById('demoBtn'), r=document.getElementById('realBtn'), l=document.getElementById('modeLabel'), b=document.getElementById('modeBadge'), s=document.getElementById('signalMode'); let server=m==='DEMO'?'IFXBrokers-Demo':'IFXBrokers-Real'; document.getElementById('copyServerTxt').innerText=server; if(m==='DEMO'){d.style.background='#00e676';d.style.color='#000';r.style.background='#111';r.style.color='#fff';l.innerText='🎮 DEMO MODE - Practice Only, No Real Money';l.style.color='#00e676';b.innerText='DEMO';b.style.color='#00e676';s.innerText='DEMO';s.style.background='#00e676';s.style.color='#000';log('>> Switched to DEMO'); speak('Demo mode. Practice only, no real money.');} else {r.style.background='#ff1744';r.style.color='#fff';d.style.background='#111';d.style.color='#fff';l.innerText='💰 REAL MODE - Real Money = Real Risk!';l.style.color='#ff4d4d';b.innerText='REAL';b.style.color='#ff1744';s.innerText='REAL';s.style.background='#ff1744';s.style.color='#fff';log('>> Switched to REAL'); speak('Warning. Real mode. Real money, real risk.');} showSignals(); }
 function log(t){let el=document.getElementById('logBox'); el.innerText+='\n'+t;}
-function toggleBot(){
-  botOn=true; document.getElementById('startBtn').classList.add('on'); document.getElementById('startBtn').innerText='RUNNING';
-  log('>> NEXON STARTED ['+tradeMode+']'); log('>> Scanning XAUUSD IFX... Signal found!');
-  speak('Nexon started. Scanning gold, X A U U S D. Signal found. Check your screen.');
-  showSignals(); alert('NEXON BOT STARTED 🔥
+function toggleBot(){ botOn=true; document.getElementById('startBtn').classList.add('on'); document.getElementById('startBtn').innerText='RUNNING'; log('>> NEXON STARTED ['+tradeMode+']'); log('>> Scanning XAUUSD IFX... Signal found!'); speak('Nexon started. Scanning gold. Signal found.'); showSignals(); alert('NEXON BOT STARTED 🔥 ['+tradeMode+']'); }
+function stopBot(){botOn=false; document.getElementById('startBtn').cla
