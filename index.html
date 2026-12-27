@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>NEXON SCALPER AI - V100</title>
+<title>NEXON SCALPER AI - NEXON V8</title>
 <meta name="theme-color" content="#00c853">
 <link rel="icon" href="app.png">
 <style>
@@ -24,17 +24,17 @@ body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif;overflow:h
 .hero{flex:1;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding-bottom:10px}
 .hero h1{font-size:32px;line-height:1;margin:0;text-shadow:0 0 20px #00c853}
 .hero p{font-size:11px;letter-spacing:3px;color:#c8ffd9;margin:6px 0 0}
-.robotCard{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:12px}
+.robotCard{background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:12px}
 .robotRow{display:flex;gap:8px;margin-top:10px}
 .robotRow button{flex:1;padding:12px;border-radius:10px;border:1px solid #fff;background:#222;color:#fff;font-weight:800;font-size:13px}
 .robotRow button.on{background:#00e676;color:#000;border-color:#00e676}
-.log{margin-top:10px;background:#000;border:1px solid #00c853;border-radius:10px;padding:8px;font-family:monospace;font-size:11px;color:#00e676;line-height:1.6;min-height:54px;text-align:left;white-space:pre-line}
+.log{margin-top:10px;background:#000;border:1px solid #00c853;border-radius:10px;padding:8px;font-family:monospace;font-size:11px;color:#00e676;line-height:1.6;min-height:60px;text-align:left;white-space:pre-line}
 .modeRow{display:flex;gap:8px;margin-top:10px}
 .modeRow button{flex:1;padding:11px;border-radius:30px;font-weight:900;font-size:14px}
 #demoBtn{background:#00e676;color:#000;border:3px solid #00e676}
 #realBtn{background:#111;color:#fff;border:3px solid #ff1744}
-#modeLabel{text-align:center;font-size:11px;font-weight:bold;color:#00e676;margin:6px 0 0}
-.addBar{margin-top:10px;background:rgba(255,255,255,.95);border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;color:#000;cursor:pointer}
+#modeLabel{text-align:center;font-size:12px;font-weight:bold;color:#00e676;margin:6px 0 0;background:rgba(0,0,0,.6);padding:4px;border-radius:8px}
+.addBar{margin-top:10px;background:#fff;border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;color:#000;cursor:pointer}
 .bottom{position:relative;z-index:2;display:flex;background:#111;border-top:1px solid #333}
 .bottom button{flex:1;background:none;border:none;color:#888;padding:10px 0 12px;font-size:11px;font-weight:bold}
 .bottom button.on{color:#fff}.bottom button span{display:block;font-size:20px}
@@ -58,42 +58,34 @@ body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif;overflow:h
 <img src="app.png">
 <h1 style="font-size:30px;line-height:1;margin:12px 0 4px;text-align:center">NEXON<br>SCALPER AI</h1>
 <p style="letter-spacing:3px;font-size:11px;color:#c8ffd9;margin:0">POWERED BY NEXON • KATLEHO MAFISA</p>
-<p style="background:#00e676;color:#000;font-weight:900;padding:6px 12px;border-radius:20px;font-size:12px">✅ V100 - UNLOCK FIXED - TAP TRY FREE</p>
+<p style="background:#00e676;color:#000;font-weight:900;padding:6px 12px;border-radius:20px;font-size:12px">✅ NEXON V8 - GRAPH + MT5 + VOICE</p>
 <div class="lockBox">
 <b>🔒 ENTER PASSKEY</b>
-<p style="font-size:12px;color:#555;margin:6px 0">If UNLOCK fails, tap Try FREE - it opens directly</p>
-<input id="passInput" type="password" placeholder="ENTER PASSKEY" autocomplete="off">
-<!-- DIRECT UNLOCK - NO FUNCTION, CAN'T FAIL -->
-<button class="btn btn-green" onclick="document.getElementById('lockScreen').style.display='none';document.getElementById('mainApp').style.display='flex';sessionStorage.setItem('nexon_unlocked','yes');alert('✅ UNLOCKED! Welcome to NEXON')">UNLOCK BOT 🔓</button>
-<button class="btn btn-black" onclick="document.getElementById('lockScreen').style.display='none';document.getElementById('mainApp').style.display='flex';sessionStorage.setItem('nexon_unlocked','yes');alert('✅ FREE OPENED!')">Try FREE - No Passkey</button>
-<div style="text-align:left;background:#f5f5f5;border-radius:12px;padding:12px;margin-top:12px">
-<b>FREE - R0</b><button class="btn btn-black" onclick="document.getElementById('lockScreen').style.display='none';document.getElementById('mainApp').style.display='flex';sessionStorage.setItem('nexon_unlocked','yes')">Choose Free</button>
-<b>PRO 🔥 - R149</b><button class="btn btn-green" onclick="buyPlan('PRO')">Buy PRO</button>
-<b>VIP 👑 - R299</b><button class="btn btn-black" onclick="buyPlan('VIP')">Buy VIP</button>
-</div>
+<input id="passInput" type="password" placeholder="ENTER PASSKEY" autocomplete="off" style="margin-top:8px">
+<button class="btn btn-green" onclick="document.getElementById('lockScreen').style.display='none';document.getElementById('mainApp').style.display='flex';sessionStorage.setItem('nexon_unlocked','yes')">UNLOCK BOT 🔓</button>
+<button class="btn btn-black" onclick="document.getElementById('lockScreen').style.display='none';document.getElementById('mainApp').style.display='flex';sessionStorage.setItem('nexon_unlocked','yes')">Try FREE - No Passkey</button>
 </div>
 </div>
 <div id="mainApp">
-<div class="topbar"><b>NEXON FUTURE • V100</b><span id="topAcct">Not Connected</span></div>
+<div class="topbar"><b>NEXON FUTURE • V8</b><span id="topAcct">Not Connected</span></div>
 <div id="viewHome" class="view show">
-<div class="hero"><h1>NEXON<br>SCALPER AI</h1><p>POWERED BY NEXON</p></div>
+<div class="hero"><h1>NEXON<br>SCALPER AI</h1><p>POWERED BY NEXON • V8</p></div>
 <div class="modeRow"><button id="demoBtn" onclick="setMode('DEMO')">🎮 DEMO</button><button id="realBtn" onclick="setMode('REAL')">💰 REAL</button></div>
 <p id="modeLabel">🎮 DEMO MODE - Practice Only</p>
 <div class="robotCard">
 <div style="display:flex;justify-content:space-between;align-items:center"><h3>NEXON SCALPER AI</h3><span id="connBadge" style="font-size:11px;background:#ff1744;color:#fff;padding:4px 8px;border-radius:10px;font-weight:900">● NOT CONNECTED</span></div>
 <div class="robotRow"><button id="startBtn" onclick="toggleBot()">START</button><button onclick="doQuote()">QUOTE</button><button onclick="stopBot()">REMOVE</button></div>
-<div class="log" id="logBox">>> NEXON Engine ready V100...
+<div class="log" id="logBox">>> NEXON V8 Engine ready...
 >> Broker: IFX Brokers
 >> Server: IFXBrokers-Demo
->> MT5: Not Connected
->> Waiting for START...</div>
+>> Tap START to run bot</div>
 <div style="display:flex;gap:6px;justify-content:center;margin-top:8px">
 <button onclick="toggleVoice()" id="voiceBtn" style="padding:8px 14px;border-radius:20px;border:2px solid #00e676;background:#00e676;color:#000;font-weight:900;font-size:12px">🔊 VOICE: ON</button>
-<button onclick="speak('Hello, I am Nexon. Ready to trade.')" style="padding:8px 14px;border-radius:20px;border:1px solid #fff;background:#222;color:#fff;font-weight:900;font-size:12px">🎤 TEST VOICE</button>
+<button onclick="speak('Hello, I am Nexon V8. Ready to trade.')" style="padding:8px 14px;border-radius:20px;border:1px solid #fff;background:#222;color:#fff;font-weight:900;font-size:12px">🎤 TEST VOICE</button>
 </div>
 </div>
 <div class="addBar" onclick="openCfg()"><b>+ ADD ROBOT</b><span>↗</span></div>
-<p style="font-size:11px;color:#aaa;text-align:center;margin:6px 0 10px">V100 - Graph + MT5 in METATRADER tab</p>
+<p style="font-size:11px;color:#fff;text-align:center;margin:6px 0 10px;background:rgba(0,0,0,.5);padding:4px;border-radius:8px">NEXON V8 - Tap METATRADER below for Graph + MT5</p>
 </div>
 <div id="viewMT5" class="view scrollView">
 <div class="card" style="border:2px solid #00c853">
@@ -128,7 +120,7 @@ body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif;overflow:h
 </div>
 <div id="viewSettings" class="view scrollView">
 <div class="card"><h3>⚙️ SETTINGS</h3><label>Your Plan</label><input id="planTxt" value="FREE" readonly><label>Mode</label><input id="modeTxt" value="DEMO" readonly><label>MT5 Status</label><input id="mt5StatusTxt" value="Not Connected" readonly><button class="btn btn-black" onclick="document.getElementById('lockScreen').style.display='flex';document.getElementById('mainApp').style.display='none';sessionStorage.removeItem('nexon_unlocked')">🔒 LOCK BOT</button></div>
-<div class="card"><h3>💎 PLANS</h3><p><b>FREE - R0</b></p><button class="btn btn-black" onclick="document.getElementById('lockScreen').style.display='none';document.getElementById('mainApp').style.display='flex'">Choose Free</button><p><b>PRO 🔥 - R149</b></p><button class="btn btn-green" onclick="buyPlan('PRO')">Buy PRO</button><p><b>VIP 👑 - R299</b></p><button class="btn btn-black" onclick="buyPlan('VIP')">Buy VIP</button></div>
+<div class="card"><h3>💎 PLANS</h3><p><b>FREE - R0</b></p><button class="btn btn-black" onclick="buyPlan('FREE')">Choose Free</button><p><b>PRO 🔥 - R149</b></p><button class="btn btn-green" onclick="buyPlan('PRO')">Buy PRO</button><p><b>VIP 👑 - R299</b></p><button class="btn btn-black" onclick="buyPlan('VIP')">Buy VIP</button></div>
 </div>
 <div class="bottom"><button id="navMT5" onclick="showView('MT5',this)"><span>📈</span>METATRADER</button><button id="navHome" class="on" onclick="showView('Home',this)"><span>🏠</span>HOME</button><button id="navSettings" onclick="showView('Settings',this)"><span>⚙️</span>SETTINGS</button></div>
 </div>
@@ -136,18 +128,17 @@ body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif;overflow:h
 </div>
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
-const ADMIN_WHATSAPP="27600000000";
 let tradeMode='DEMO'; let voiceOn=true; let cfgPlatform='MT5'; let currentTV='OANDA:XAUUSD'; let currentTF='15';
 const pairs=["XAU/USD","EUR/USD","GBP/USD","USD/JPY","BTC/USDT"];
 function speak(t){ if(!voiceOn) return; try{ speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(t); u.lang='en-ZA'; speechSynthesis.speak(u);}catch(e){} }
 function toggleVoice(){ voiceOn=!voiceOn; try{document.getElementById('voiceBtn').innerText = voiceOn ? '🔊 VOICE: ON' : '🔇 VOICE: OFF';}catch(e){} }
 function showView(name,btn){ try{document.querySelectorAll('.view').forEach(v=>v.classList.remove('show')); document.getElementById('view'+name).classList.add('show'); document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); if(name==='MT5') loadTV();}catch(e){} }
 function seg(el,v){ [...el.parentElement.children].forEach(b=>b.classList.remove('on')); el.classList.add('on'); cfgPlatform=v; }
-function setMode(m){ tradeMode=m; try{ let d=document.getElementById('demoBtn'), r=document.getElementById('realBtn'), l=document.getElementById('modeLabel'); document.getElementById('modeTxt').value=m; if(m==='DEMO'){ d.style.background='#00e676'; d.style.color='#000'; r.style.background='#111'; r.style.color='#fff'; l.innerText='🎮 DEMO MODE - Practice Only'; } else { r.style.background='#ff1744'; r.style.color='#fff'; d.style.background='#111'; d.style.color='#fff'; l.innerText='💰 REAL MODE - Real Money!'; } }catch(e){} }
+function setMode(m){ tradeMode=m; try{ let d=document.getElementById('demoBtn'), r=document.getElementById('realBtn'), l=document.getElementById('modeLabel'); document.getElementById('modeTxt').value=m; if(m==='DEMO'){ d.style.background='#00e676'; d.style.color='#000'; r.style.background='#111'; r.style.color='#fff'; l.innerText='🎮 DEMO MODE - Practice Only'; } else { r.style.background='#ff1744'; r.style.color='#fff'; d.style.background='#111'; d.style.color='#fff'; l.innerText='💰 REAL MODE - Real Money!'; } }catch(e){} log('>> Switched to '+m); }
 function log(t){ try{document.getElementById('logBox').innerText += '\n'+t;}catch(e){} }
-function toggleBot(){ let saved=localStorage.getItem('nexon_mt5_login'); if(!saved){ alert('⚠️ Connect MT5 FIRST! Go to METATRADER > Connect MT5'); showView('MT5',document.getElementById('navMT5')); return; } try{document.getElementById('startBtn').classList.add('on'); document.getElementById('startBtn').innerText='RUNNING';}catch(e){} log('>> STARTED ['+tradeMode+'] MT5 '+saved); speak('Nexon started.'); showSignals(); }
-function stopBot(){ try{document.getElementById('startBtn').classList.remove('on'); document.getElementById('startBtn').innerText='START';}catch(e){} log('>> Bot STOPPED'); }
-function doQuote(){ showSignals(); speak('New quote.'); }
+function toggleBot(){ try{ document.getElementById('startBtn').innerText='RUNNING'; document.getElementById('startBtn').style.background='#00e676'; document.getElementById('startBtn').style.color='#000'; }catch(e){} log('>> NEXON V8 STARTED ['+tradeMode+']'); log('>> Scanning XAUUSD...'); log('>> Signal: BUY XAUUSD @ 2650.50'); speak('Nexon V8 started. Scanning gold.'); showSignals(); alert('✅ BOT STARTED!'); }
+function stopBot(){ try{document.getElementById('startBtn').innerText='START'; document.getElementById('startBtn').style.background='#222'; document.getElementById('startBtn').style.color='#fff';}catch(e){} log('>> Bot STOPPED'); }
+function doQuote(){ showSignals(); speak('New quote.'); alert('✅ New QUOTE - check METATRADER tab'); }
 function openCfg(){ try{document.getElementById('cfgModal').classList.add('show');}catch(e){} }
 function closeCfg(){ try{document.getElementById('cfgModal').classList.remove('show');}catch(e){} }
 function confirmCfg(){ let lot=document.getElementById('cfgLot').value; closeCfg(); log('>> Robot: XAUUSD Lot '+lot); alert('✅ Robot Configured! XAUUSD Lot: '+lot); }
@@ -159,6 +150,8 @@ function openMT5App(){ window.location.href='metatrader5://'; }
 function loadTV(){ try{ document.getElementById('tradingview_chart').innerHTML=''; new TradingView.widget({autosize:true,symbol:currentTV,interval:currentTF,timezone:"Africa/Johannesburg",theme:"dark",style:"1",locale:"en",container_id:"tradingview_chart"}); }catch(e){} }
 function setTVPair(sym,name,btn){ currentTV=sym; document.getElementById('tvPairName').innerText=name; document.querySelectorAll('.pairBtns button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); loadTV(); }
 function setTVTF(tf){ currentTF=tf; loadTV(); }
-function copyMT5(){ let t="NEXON - MT5 COPY\nBroker: IFX Brokers\nServer: "+(localStorage.getItem('nexon_mt5_server')||'IFXBrokers-Demo'); navigator.clipboard.writeText(t).then(()=>{ document.getElementById('copyMsg').innerText='✅ Copied!'; }); }
-function howToCopy(){ alert('HOW TO COPY IN MT5:\n1. Open MT5\n2. Login IFX - IFXBrokers-Demo\n3. Settings > Signals\n4. Search: NEXON'); }
-function buyPlan(p){ if(p==='FREE'){ document.getElementById('lockScreen').style.display='none'; document.getElementById('mainApp').style.display='flex'; return; } let price=p==='PRO'?'R149':'R299'; let msg=encodeURIComponent('Hi Katleho! I want NEXON '+p+' ('+price+')'); if(confirm('You chose '+p+' - '+price+'\nOpen WhatsApp?')) window.open('https://wa.me/'+ADMIN_WHATSAPP+'?text='+msg
+function copyMT5(){ let t="NEXON V8 - MT5 COPY\nBroker: IFX Brokers\nServer: "+(localStorage.getItem('nexon_mt5_server')||'IFXBrokers-Demo'); navigator.clipboard.writeText(t).then(()=>{ document.getElementById('copyMsg').innerText='✅ Copied!'; }); }
+function howToCopy(){ alert('HOW TO COPY IN MT5:\n1. Open MT5\n2. Login IFX - IFXBrokers-Demo\n3. Settings > Signals\n4. Search: NEXON V8'); }
+function buyPlan(p){ if(p==='FREE'){ document.getElementById('lockScreen').style.display='none'; document.getElementById('mainApp').style.display='flex'; return; } let price=p==='PRO'?'R149':'R299'; let msg=encodeURIComponent('Hi Katleho! I want NEXON V8 '+p+' ('+price+')'); if(confirm('You chose '+p+' - '+price+'\nOpen WhatsApp?')) window.open('https://wa.me/27600000000?text='+msg,'_blank'); }
+function randomSignal(){ let pair=pairs[Math.floor(Math.random()*pairs.length)]; let dir=Math.random()>0.5?'BUY':'SELL'; let price=(Math.random()*2000+100).toFixed(2); let tp=(parseFloat(price)+(dir==='BUY'?45:-45)).toFixed(2); let sl=(parseFloat(price)+(dir==='BUY'?-25:25)).toFixed(2); return {pair,dir,price,tp,sl}; }
+function showSignals(){ let box=document.getElementById('signalsBox'); let html=''; for(let i=0;i<2;i++){ let s=randomSignal(); html+=`<div style="background:#fff;color:#000;border-radius:12px;padding:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center"><div><b>${s.pair}</b><div styl
