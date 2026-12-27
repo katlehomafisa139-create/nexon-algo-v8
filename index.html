@@ -58,11 +58,11 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #555;ba
 .pairBtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .pairBtns button{flex:1;min-width:70px;padding:9px;border-radius:20px;border:1px solid #00c853;background:#111;color:#fff;font-size:12px;font-weight:bold}
 .pairBtns button.on{background:#00e676;color:#000}
+.voiceBtn{padding:10px 18px;border-radius:30px;border:2px solid #00e676;background:#00e676;color:#000;font-weight:900;font-size:13px;cursor:pointer}
 </style>
 </head>
 <body>
 
-<!-- PASSKEY HIDDEN -->
 <div id="lockScreen">
 <div style="position:relative;z-index:2;text-align:center">
 <img src="app.png" style="width:130px;height:130px;border-radius:50%;border:4px solid #00c853;box-shadow:0 0 30px #00c853;object-fit:cover">
@@ -87,7 +87,14 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #555;ba
 <div class="wrap" id="mainApp" style="display:none">
 <div class="top"><b>Katleho Mafisa</b><div style="display:flex;gap:8px"><div class="dot">🔔</div><div class="dot" onclick="lockBot()">⋮</div></div></div>
 
-<div class="hero"><img class="hero-img" src="owner.png"><h1>NEXON<br>SCALPER AI</h1><p>POWERED BY NEXON • GREEN EDITION</p></div>
+<div class="hero"><img class="hero-img" src="owner.png"><h1>NEXON<br>SCALPER AI</h1><p>POWERED BY NEXON • GREEN EDITION</p>
+<!-- VOICE BUTTON -->
+<div style="margin-top:12px;display:flex;gap:8px;justify-content:center">
+<button id="voiceBtn" class="voiceBtn" onclick="toggleVoice()">🔊 VOICE: ON</button>
+<button class="voiceBtn" style="background:#111;color:#fff;border-color:#fff" onclick="speak('Hello, I am Nexon Scalper A I. I am ready to trade with you, Katleho.')">🎤 TEST VOICE</button>
+</div>
+<p style="font-size:11px;color:#aaa;margin-top:6px">Bot will speak signals out loud</p>
+</div>
 
 <div class="mode"><button id="demoBtn" onclick="setMode('DEMO')">🎮 DEMO</button><button id="realBtn" onclick="setMode('REAL')">💰 REAL</button></div>
 <p id="modeLabel">🎮 DEMO MODE - Practice Only, No Real Money</p>
@@ -96,6 +103,7 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #555;ba
 <div style="display:flex;justify-content:space-between;align-items:center"><h3>NEXON SCALPER AI</h3><span style="font-size:11px;background:#00e676;color:#000;padding:4px 8px;border-radius:10px;font-weight:900">● LIVE</span></div>
 <div class="row3"><button id="startBtn" onclick="toggleBot()">START</button><button onclick="showSignals()">QUOTE</button><button onclick="stopBot()">REMOVE</button></div>
 <div class="logbox" id="logBox">>> NEXON Engine ready...
+>> Voice: ON 🔊
 >> Broker: IFX Brokers
 >> Server: IFXBrokers-Demo
 >> MT5: Ready to Copy
@@ -107,10 +115,9 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #555;ba
 
 <div class="card" style="padding:10px"><button class="addBtn" onclick="openCfg()"><span>+ ADD ROBOT</span><span>↗</span></button><p style="font-size:11px;color:#aaa;margin:8px 0 0">Tap to configure XAUUSD robot for IFX MT5</p></div>
 
-<!-- TRADINGVIEW GRAPH - NEW -->
 <div class="card" style="background:rgba(255,255,255,.96);color:#000">
 <h3 style="color:#000">📈 TRADINGVIEW - LIVE GRAPH <span style="color:#00c853">● LIVE</span></h3>
-<p style="font-size:12px;color:#555;margin:4px 0">Pair: <b id="tvPairName">XAUUSD - GOLD</b> • Timeframe: 15m • Tap pair below to change graph</p>
+<p style="font-size:12px;color:#555;margin:4px 0">Pair: <b id="tvPairName">XAUUSD - GOLD</b> • Timeframe: 15m</p>
 <div class="pairBtns">
 <button id="btnXAU" class="on" onclick="setTVPair('OANDA:XAUUSD','XAUUSD - GOLD',this)">XAUUSD</button>
 <button onclick="setTVPair('FX:EURUSD','EUR/USD',this)">EURUSD</button>
@@ -118,17 +125,13 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #555;ba
 <button onclick="setTVPair('BINANCE:BTCUSDT','BTC / USDT',this)">BTC</button>
 <button onclick="setTVPair('FX:USDJPY','USD/JPY',this)">USDJPY</button>
 </div>
-<!-- TRADINGVIEW WIDGET -->
-<div class="tvBox">
-<div class="tradingview-widget-container"><div id="tradingview_chart" style="height:420px"></div></div>
-</div>
+<div class="tvBox"><div class="tradingview-widget-container"><div id="tradingview_chart" style="height:420px"></div></div></div>
 <div style="display:flex;gap:8px;margin-top:10px">
 <button class="btn btn-green" style="flex:1" onclick="setTVTF('15')">15m</button>
 <button class="btn btn-black" style="flex:1" onclick="setTVTF('60')">1H</button>
 <button class="btn btn-black" style="flex:1" onclick="setTVTF('240')">4H</button>
 <button class="btn btn-black" style="flex:1" onclick="setTVTF('D')">1D</button>
 </div>
-<p style="font-size:11px;color:#888;text-align:center;margin:6px 0 0">Graph from TradingView • Data: IFX / OANDA • Not financial advice</p>
 </div>
 
 <div class="card" style="border:2px solid #00c853">
@@ -153,7 +156,7 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #555;ba
 <div class="card"><h3>🧮 RISK CALCULATOR</h3><div style="display:flex;gap:8px"><div style="flex:1"><label>Balance (R)</label><input id="balance" type="number" value="1000"></div><div style="flex:1"><label>Risk %</label><input id="riskPct" type="number" value="2"></div></div><div style="display:flex;gap:8px"><div style="flex:1"><label>SL (pips)</label><input id="slPips" type="number" value="20"></div><div style="flex:1"><label>Pip Value</label><input id="pipVal" type="number" value="10"></div></div><button class="btn btn-green" onclick="calcLot()">Calculate Lot Size</button><div id="calcResult" style="text-align:center;font-weight:900;font-size:18px;margin-top:10px;color:#00e676">Lot: 0.10</div><div id="calcDetail" style="text-align:center;font-size:12px;color:#ccc">Risk: R20</div></div>
 
 <div class="card" style="background:rgba(255,255,255,.96);color:#000"><h3 style="color:#000">💎 SUBSCRIPTIONS</h3><div class="plan"><h3>FREE</h3><div class="price" style="color:#000">R0</div><button class="btn btn-black" onclick="buyPlan('FREE')">Choose Free</button></div><div class="plan" style="border:3px solid #00c853"><h3>PRO 🔥</h3><div class="price">R149</div><button class="btn btn-green" onclick="buyPlan('PRO')">Buy PRO - R149</button></div><div class="plan"><h3>VIP 👑</h3><div class="price">R299</div><button class="btn btn-black" onclick="buyPlan('VIP')">Buy VIP - R299</button></div></div>
-<p style="text-align:center;font-size:11px;color:#ccc;position:relative;z-index:2">NEXON FUTURE • Owner Katleho Mafisa • IFX Brokers • MT5 Copy • TradingView • © 2026</p>
+<p style="text-align:center;font-size:11px;color:#ccc;position:relative;z-index:2">NEXON FUTURE • Owner Katleho Mafisa • IFX Brokers • MT5 Copy • TradingView • Voice AI • © 2026</p>
 </div>
 
 <div class="bottom"><button onclick="howToCopyMT5()"><span>📈</span>METATRADER</button><button class="on" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>HOME</button><button onclick="alert('Settings: Change DEMO/REAL, Lot Size, Risk % in ADD ROBOT')"><span>⚙️</span>SETTINGS</button></div>
@@ -183,23 +186,40 @@ let cfgPlatform='MT5';
 let currentTVSymbol='OANDA:XAUUSD';
 let currentTVTF='15';
 let botOn=false;
+let voiceOn=true;
 const pairs=["EUR/USD","GBP/USD","USD/JPY","XAU/USD","BTC/USDT","ETH/USDT"];
+
+// 🔊 BOT SPEAKS - THIS IS THE VOICE CODE
+function speak(text){
+  if(!voiceOn) return;
+  try{
+    window.speechSynthesis.cancel();
+    let u = new SpeechSynthesisUtterance(text);
+    u.rate = 1.0; u.pitch = 1.0; u.volume = 1.0;
+    u.lang = 'en-ZA';
+    // Try to pick English voice
+    let voices = window.speechSynthesis.getVoices();
+    let v = voices.find(v=>v.lang.includes('en')) || voices[0];
+    if(v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function toggleVoice(){
+  voiceOn = !voiceOn;
+  let b = document.getElementById('voiceBtn');
+  if(voiceOn){ b.innerText='🔊 VOICE: ON'; b.style.background='#00e676'; b.style.color='#000'; speak('Voice turned on. I am Nexon, ready to trade.'); }
+  else { window.speechSynthesis.cancel(); b.innerText='🔇 VOICE: OFF'; b.style.background='#111'; b.style.color='#fff'; }
+}
 function seg(el,val){let p=el.parentElement; [...p.children].forEach(b=>b.classList.remove('on')); el.classList.add('on'); cfgPlatform=val;}
-// TRADINGVIEW GRAPH
 function loadTV(){
   document.getElementById('tradingview_chart').innerHTML='';
-  new TradingView.widget({
-    autosize:true, symbol:currentTVSymbol, interval:currentTVTF,
-    timezone:"Africa/Johannesburg", theme:"dark", style:"1", locale:"en",
-    toolbar_bg:"#000", enable_publishing:false, hide_top_toolbar:false,
-    container_id:"tradingview_chart"
-  });
+  new TradingView.widget({autosize:true, symbol:currentTVSymbol, interval:currentTVTF, timezone:"Africa/Johannesburg", theme:"dark", style:"1", locale:"en", toolbar_bg:"#000", enable_publishing:false, container_id:"tradingview_chart"});
 }
 function setTVPair(sym, name, btn){
   currentTVSymbol=sym; document.getElementById('tvPairName').innerText=name;
   document.querySelectorAll('.pairBtns button').forEach(b=>b.classList.remove('on'));
   if(btn) btn.classList.add('on');
-  loadTV(); log('>> TradingView changed to '+name);
+  loadTV(); log('>> TradingView changed to '+name); speak('Chart changed to '+name);
 }
 function setTVTF(tf){ currentTVTF=tf; loadTV(); }
 function syncPairFromCfg(){
@@ -212,22 +232,13 @@ function setMode(m){
  let d=document.getElementById('demoBtn'), r=document.getElementById('realBtn'), l=document.getElementById('modeLabel'), b=document.getElementById('modeBadge'), s=document.getElementById('signalMode');
  let server = m==='DEMO' ? 'IFXBrokers-Demo' : 'IFXBrokers-Real';
  document.getElementById('copyServerTxt').innerText = server;
- if(m==='DEMO'){d.style.background='#00e676';d.style.color='#000';r.style.background='#111';r.style.color='#fff';l.innerText='🎮 DEMO MODE - Practice Only, No Real Money';l.style.color='#00e676';b.innerText='DEMO';b.style.color='#00e676';s.innerText='DEMO';s.style.background='#00e676';s.style.color='#000';log('>> Switched to DEMO - Server: IFXBrokers-Demo');}
- else{r.style.background='#ff1744';r.style.color='#fff';d.style.background='#111';d.style.color='#fff';l.innerText='💰 REAL MODE - Real Money = Real Risk!';l.style.color='#ff4d4d';b.innerText='REAL';b.style.color='#ff1744';s.innerText='REAL';s.style.background='#ff1744';s.style.color='#fff';log('>> Switched to REAL - Server: IFXBrokers-Real');alert('⚠️ REAL MODE ON');}
+ if(m==='DEMO'){d.style.background='#00e676';d.style.color='#000';r.style.background='#111';r.style.color='#fff';l.innerText='🎮 DEMO MODE - Practice Only, No Real Money';l.style.color='#00e676';b.innerText='DEMO';b.style.color='#00e676';s.innerText='DEMO';s.style.background='#00e676';s.style.color='#000';log('>> Switched to DEMO'); speak('Demo mode. Practice only, no real money.');}
+ else{r.style.background='#ff1744';r.style.color='#fff';d.style.background='#111';d.style.color='#fff';l.innerText='💰 REAL MODE - Real Money = Real Risk!';l.style.color='#ff4d4d';b.innerText='REAL';b.style.color='#ff1744';s.innerText='REAL';s.style.background='#ff1744';s.style.color='#fff';log('>> Switched to REAL'); speak('Warning. Real mode. Real money, real risk. Use risk manager.');}
  showSignals();
 }
 function log(t){let el=document.getElementById('logBox'); el.innerText+='\n'+t;}
-function toggleBot(){botOn=true; document.getElementById('startBtn').classList.add('on'); document.getElementById('startBtn').innerText='RUNNING'; log('>> NEXON STARTED ['+tradeMode+']'); log('>> Scanning XAUUSD IFX... Signal found!'); showSignals(); alert('NEXON BOT STARTED 🔥 ['+tradeMode+']');}
-function stopBot(){botOn=false; document.getElementById('startBtn').classList.remove('on'); document.getElementById('startBtn').innerText='START'; log('>> Bot STOPPED / REMOVED');}
-function openCfg(){document.getElementById('cfgModal').classList.add('show');}
-function closeCfg(){document.getElementById('cfgModal').classList.remove('show');}
-function confirmCfg(){
- let pair=document.getElementById('cfgPair').value; let lot=document.getElementById('cfgLot').value; let sl=document.getElementById('cfgSL').value; let tp=document.getElementById('cfgTP').value; let num=document.getElementById('cfgNum').value; let mode=document.getElementById('cfgMode').value; let server=document.getElementById('cfgServer').value;
- closeCfg(); syncPairFromCfg();
- document.getElementById('eaSettingsBox').innerHTML='Broker: IFX Brokers<br>Server: '+server+'<br>Pair: '+pair+'<br>Timeframe: M15<br>Lot: '+lot+'<br>SL: '+sl+' pips<br>TP: '+tp+' pips<br>Max Trades: '+num+'<br>Mode: '+mode;
- document.getElementById('copyServerTxt').innerText=server;
- log('>> Robot configured: '+pair+' Lot '+lot+' | '+cfgPlatform+' | '+server);
- alert('✅ Robot Configured!\n\n'+pair+' - Lot: '+lot+'\nServer: '+server+'\nSL: '+sl+' TP: '+tp+'\n\nTradingView graph also changed to '+pair);
-}
-function copyMT5(){
- let txt = "NEXON SCALPER AI - MT5 COPY\nMaster: Katleho
+function toggleBot(){
+  botOn=true; document.getElementById('startBtn').classList.add('on'); document.getElementById('startBtn').innerText='RUNNING';
+  log('>> NEXON STARTED ['+tradeMode+']'); log('>> Scanning XAUUSD IFX... Signal found!');
+  speak('Nexon started. Scanning gold, X A U U S D. Signal found. Check your screen.');
+  showSignals(); alert('NEXON BOT STARTED 🔥
