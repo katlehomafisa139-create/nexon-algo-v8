@@ -1,7 +1,7 @@
 {
   "name": "NEXON SCALPER AI",
   "short_name": "NEXON",
-  "start_url": "./index.html?v=101",
+  "start_url": "./index.html?v=104",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#00c853",
