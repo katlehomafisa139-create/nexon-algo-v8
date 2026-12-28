@@ -1,14 +1,20 @@
 {
-  "name": "NEXON FUTURE",
+  "name": "NEXON SCALPER AI",
   "short_name": "NEXON",
   "start_url": "./index.html",
-  "scope": "./",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#00c853",
   "icons": [
-    { "src": "icon-192.webp", "sizes": "192x192", "type": "image/webp", "purpose": "any" },
-    { "src": "icon-512.webp", "sizes": "512x512", "type": "image/webp", "purpose": "any" },
-    { "src": "icon-512.webp", "sizes": "512x512", "type": "image/webp", "purpose": "maskable" }
+    {
+      "src": "app.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "owner.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
