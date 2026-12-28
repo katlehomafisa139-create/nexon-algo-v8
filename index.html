@@ -56,11 +56,14 @@
 <div class="wrap" id="mainApp">
 <div class="top"><b>Katleho Mafisa</b><div class="menu" onclick="lockBot()">🔒</div></div>
 <div class="hero"><img class="hero-img" src="owner.png"><p>You are trading with</p><h1>NEXON<br>SCALPER AI</h1><h2>POWERED BY NEXON</h2>
+
+<!-- DEMO / REAL BUTTONS - ONLY ADDITION, GREEN -->
 <div style="display:flex;gap:10px;justify-content:center;margin:14px 10px 6px">
 <button id="demoBtn" onclick="setMode('DEMO')" style="flex:1;padding:14px;border-radius:30px;border:3px solid #00e676;background:#00e676;color:#000;font-weight:900;font-size:16px">🎮 DEMO</button>
-<button id="realBtn" onclick="setMode('REAL')" style="flex:1;padding:14px;border-radius:30px;border:3px solid #ff1744;background:#111;color:#fff;font-weight:900;font-size:16px">💰 REAL</button>
+<button id="realBtn" onclick="setMode('REAL')" style="flex:1;padding:14px;border-radius:30px;border:3px solid #00e676;background:#001a0c;color:#fff;font-weight:900;font-size:16px">💰 REAL</button>
 </div>
 <p id="modeLabel" style="font-size:13px;color:#00e676;text-align:center;font-weight:bold;margin:0">🎮 DEMO MODE - Practice Only, No Real Money</p>
+
 <p style="font-size:12px;color:#ccc">Best Forex Scalper Bot in South Africa | Owner of NEXON is Katleho Mafisa, Young Founder and CEO | NEXON Scalper AI for Gold, EUR/USD, BTC</p></div>
 <div class="actions"><button class="pill-btn" onclick="document.getElementById('chartCard').scrollIntoView({behavior:'smooth'})">Pairs</button><button class="start-btn" id="startBtn" onclick="toggleBot()">Start trading<br><span>5/5</span></button><button class="pill-btn" onclick="removeBot()">Remove bot</button></div>
 <div class="powered"><span>Powered by <i>NexonEA</i> • <span id="modeBadge" style="color:#00e676">DEMO</span></span></div>
@@ -79,81 +82,40 @@
 <div style="text-align:center;padding:20px 0;color:#ccc;font-size:12px">NEXON FUTURE • NEXON Scalper AI • Owner of NEXON is Katleho Mafisa, Young Founder & CEO • Algo Nova V6 Alternative • Forex Bot South Africa • Signals Only - No Auto Trading • © 2026 Katleho Mafisa</div>
 </div>
 
-<!-- VOICE BOT - FIXED: TOP RIGHT, SMALL, NOT BLOCKING -->
 <div id="voiceBot" style="position:fixed;top:10px;right:10px;z-index:100000;text-align:center">
   <button id="voiceBtn" type="button" style="width:55px;height:55px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#00e676,#006400);border:3px solid #fff;color:#fff;font-size:24px;box-shadow:0 0 20px #00c853;cursor:pointer;touch-action:manipulation;padding:0;margin:0">🎙️</button>
   <div id="voiceStatus" style="font-size:10px;font-weight:bold;background:#000;padding:3px 6px;border-radius:10px;margin-top:2px;color:#fff;white-space:nowrap">VOICE OFF</div>
 </div>
 
 <script>
-// ===== NEXON VOICE BOT - SPEAKING =====
-let voiceOn = false;
-let lastSignalObj = null;
-function speak(text){
-  if(!('speechSynthesis' in window)) return;
-  try{
-    window.speechSynthesis.cancel();
-    let msg = new SpeechSynthesisUtterance(text);
-    msg.rate = 1.05; msg.pitch = 1.0; msg.volume = 1;
-    let voices = window.speechSynthesis.getVoices();
-    let enVoice = voices.find(v=>v.lang.includes('en') && v.name.includes('Google')) || voices.find(v=>v.lang.includes('en-ZA')) || voices.find(v=>v.lang.includes('en')) || voices[0];
-    if(enVoice) msg.voice = enVoice;
-    window.speechSynthesis.speak(msg);
-  }catch(e){}
-}
-function toggleVoiceBot(){
-  voiceOn = !voiceOn;
-  let btn = document.getElementById('voiceBtn');
-  let st = document.getElementById('voiceStatus');
-  if(voiceOn){
-    btn.style.background = 'radial-gradient(circle at 35% 30%,#ff1744,#b71c1c)';
-    btn.innerText = '🔊';
-    st.innerText = 'VOICE ON';
-    st.style.color = '#00e676';
-    speak("Hello! I am Nexon Voice Bot. Welcome to Nexon Scalper AI. Owned by Katleho Mafisa, Young Founder. I will read your signals out loud. Tap generate signal to hear me speak.");
-  } else {
-    if('speechSynthesis' in window) window.speechSynthesis.cancel();
-    btn.style.background = 'radial-gradient(circle at 35% 30%,#00e676,#006400)';
-    btn.innerText = '🎙️';
-    st.innerText = 'VOICE OFF';
-    st.style.color = '#fff';
-  }
-}
-function speakLastSignal(){
-  if(!lastSignalObj){ speak("No signal yet. Please generate a new signal first."); return; }
-  if(!voiceOn) toggleVoiceBot();
-  setTimeout(()=>{
-    speak(`Nexon Signal. ${lastSignalObj.dir} ${lastSignalObj.pair}. Entry ${lastSignalObj.price}. Take profit ${lastSignalObj.tp}. Stop loss ${lastSignalObj.sl}. Confidence ${lastSignalObj.conf} percent.`);
-  },200);
-}
-if('speechSynthesis' in window){ window.speechSynthesis.onvoiceschanged = ()=>{}; }
-
-const PASSKEY = "NEXON-V8-VIP";
-const ADMIN_WHATSAPP = "27600000000";
-let plan = localStorage.getItem('nexon_plan') || 'FREE';
-let tradeMode = localStorage.getItem('nexon_mode') || 'DEMO';
-let botRunning = false;
+let voiceOn = false; let lastSignalObj = null;
+function speak(text){ if(!('speechSynthesis' in window)) return; try{ window.speechSynthesis.cancel(); let msg = new SpeechSynthesisUtterance(text); msg.rate = 1.05; msg.pitch = 1.0; msg.volume = 1; let voices = window.speechSynthesis.getVoices(); let enVoice = voices.find(v=>v.lang.includes('en') && v.name.includes('Google')) || voices.find(v=>v.lang.includes('en-ZA')) || voices.find(v=>v.lang.includes('en')) || voices[0]; if(enVoice) msg.voice = enVoice; window.speechSynthesis.speak(msg); }catch(e){} }
+function toggleVoiceBot(){ voiceOn = !voiceOn; let btn = document.getElementById('voiceBtn'); let st = document.getElementById('voiceStatus'); if(voiceOn){ btn.style.background = 'radial-gradient(circle at 35% 30%,#00e676,#006400)'; btn.innerText = '🔊'; st.innerText = 'VOICE ON'; st.style.color = '#00e676'; speak("Hello! I am Nexon Voice Bot. Welcome to Nexon Scalper AI. Owned by Katleho Mafisa, Young Founder. I will read your signals out loud."); } else { if('speechSynthesis' in window) window.speechSynthesis.cancel(); btn.style.background = 'radial-gradient(circle at 35% 30%,#00e676,#006400)'; btn.innerText = '🎙️'; st.innerText = 'VOICE OFF'; st.style.color = '#fff'; } }
+function speakLastSignal(){ if(!lastSignalObj){ speak("No signal yet. Please generate a new signal first."); return; } if(!voiceOn) toggleVoiceBot(); setTimeout(()=>{ speak(`Nexon Signal. ${lastSignalObj.dir} ${lastSignalObj.pair}. Entry ${lastSignalObj.price}. Take profit ${lastSignalObj.tp}. Stop loss ${lastSignalObj.sl}. Confidence ${lastSignalObj.conf} percent.`); },200); }
+const PASSKEY = "NEXON-V8-VIP"; const ADMIN_WHATSAPP = "27600000000";
+let plan = localStorage.getItem('nexon_plan') || 'FREE'; let tradeMode = localStorage.getItem('nexon_mode') || 'DEMO'; let botRunning = false;
 const pairs = ["EUR/USD","GBP/USD","USD/JPY","XAU/USD","BTC/USDT","ETH/USDT","US100","US500"];
 if(location.search.includes('reset=1')){localStorage.setItem('nexon_plan','FREE');location.href='./index.html';}
-
 function setMode(mode){
   tradeMode = mode; localStorage.setItem('nexon_mode', mode);
   var d=document.getElementById('demoBtn'); var r=document.getElementById('realBtn');
   var label=document.getElementById('modeLabel'); var badge=document.getElementById('modeBadge'); var sm=document.getElementById('signalMode');
   if(mode==='DEMO'){
     d.style.background='#00e676'; d.style.color='#000'; d.style.borderColor='#00e676';
-    r.style.background='#111'; r.style.color='#fff'; r.style.borderColor='#ff1744';
+    r.style.background='#001a0c'; r.style.color='#fff'; r.style.borderColor='#00e676';
     label.innerText='🎮 DEMO MODE - Practice Only, No Real Money'; label.style.color='#00e676';
     badge.innerText='DEMO'; badge.style.color='#00e676';
     sm.innerText='DEMO'; sm.style.background='#00e676'; sm.style.color='#000';
     if(voiceOn) speak("Demo mode activated. Practice only. No real money.");
   } else {
-    r.style.background='#ff1744'; r.style.color='#fff'; r.style.borderColor='#ff1744';
-    d.style.background='#111'; d.style.color='#fff'; d.style.borderColor='#555';
-    label.innerText='💰 REAL MODE - Real Money = Real Risk! Use Risk Manager!'; label.style.color='#ff4d4d';
-    badge.innerText='REAL'; badge.style.color='#ff1744';
-    sm.innerText='REAL'; sm.style.background='#ff1744'; sm.style.color='#fff';
-    if(voiceOn) speak("Warning. Real mode activated. Real money equals real risk. Use risk manager. Max two percent per trade.");
+    r.style.background='#00c853'; r.style.color='#fff'; r.style.borderColor='#fff';
+    d.style.background='#001a0c'; d.style.color='#fff'; d.style.borderColor='#00e676';
+    label.innerText='💰 REAL MODE - Real Money = Real Risk! Use Risk Manager!'; label.style.color='#00e676';
+    badge.innerText='REAL'; badge.style.color='#00e676';
+    sm.innerText='REAL'; sm.style.background='#00c853'; sm.style.color='#fff';
+    if(voiceOn) speak("Real mode activated. Real money equals real risk. Use risk manager.");
     alert('⚠️ REAL MODE ON\n\n1. Bot does NOT auto-trade your real broker\n2. Place trades YOURSELF on MT5 / broker\n3. Use Risk Manager - Max 2% per trade');
   }
-  show
+  showSignals();
+}
+function unlockBot(){ const v=document.getElementById('passInput').value.trim().toUpperCase(); if(v===PASSKEY){ sessionStorage.setItem('nexon_unlocked','yes'); document.getElementById('lockScreen').classList.add('hidden'); document.getElementById('mainApp').classList.add('show'); wi
