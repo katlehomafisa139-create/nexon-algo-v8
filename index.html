@@ -6,18 +6,14 @@
 <title>Nexon-Algo-V8 | Nexon-Algo-V8 Scalper AI</title>
 <meta name="description" content="NEXON-ALGO-V8 SCALPER AI - POWERED BY NEXON KATLEHO MAFISA. Trade Smarter. Trade Faster. Trade with Nexon.">
 <meta name="theme-color" content="#00ff88">
-
-<!-- FAVICON = ROBOT -->
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="app.png">
 <link rel="icon" type="image/png" sizes="192x192" href="app.png">
 <link rel="icon" type="image/png" sizes="512x512" href="app.png">
-
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Nexon-Algo-V8","alternateName":"NEXON-ALGO-V8 SCALPER AI","url":"https://katlehomafisa139-create.github.io/","publisher":{"@type":"Person","name":"Katleho Mafisa"}}
 </script>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#050a08;color:#fff;min-height:100vh;padding:12px;padding-bottom:40px}
@@ -54,7 +50,6 @@ select,input{flex:1;padding:12px;border-radius:10px;border:1px solid #333;backgr
 </head>
 <body>
 
-<!-- ===== LOCK SCREEN - SAME AS BEFORE ===== -->
 <div id="lockScreen">
   <img src="app.png" alt="Nexon Robot">
   <h2>NEXON-ALGO-V8</h2>
@@ -64,7 +59,6 @@ select,input{flex:1;padding:12px;border-radius:10px;border:1px solid #333;backgr
   <button class="btn btn-green" type="button" onclick="unlockBot()">🔓 UNLOCK BOT</button>
   <button class="btn btn-dark" type="button" onclick="tryFree()">Try FREE Plan</button>
   <div id="lockError"></div>
-
   <div class="card" style="width:100%;text-align:left">
     <h3>💎 Plans</h3>
     <div class="plan"><b>FREE - R0</b><p>1 Pair • 5 Min • Basic Signals</p><button class="btn btn-dark" type="button" onclick="tryFree()">Try FREE Plan</button></div>
@@ -74,7 +68,6 @@ select,input{flex:1;padding:12px;border-radius:10px;border:1px solid #333;backgr
   <p class="small">Passkey: NEXON-V8-VIP<br>Trade Smarter. Trade Faster. Trade with Nexon.<br>WhatsApp: 073 123 4567</p>
 </div>
 
-<!-- ===== MAIN APP - SAME AS BEFORE ===== -->
 <div id="mainApp" style="display:none">
   <div class="top">
     <img src="app.png" alt="Nexon-Algo-V8 Robot">
@@ -82,32 +75,17 @@ select,input{flex:1;padding:12px;border-radius:10px;border:1px solid #333;backgr
     <p>POWERED BY NEXON • KATLEHO MAFISA</p>
     <span class="badge" id="planBadge">FREE PLAN</span>
   </div>
-
   <div class="card">
     <h3>📊 Live Price & Chart</h3>
     <div class="price" id="price">Loading...</div>
     <div id="status">Bot Ready ✅</div>
-    <div class="chart-box" style="margin-top:10px">
-      <div id="tvChart" style="height:100%"></div>
-    </div>
+    <div class="chart-box" style="margin-top:10px"><div id="tvChart" style="height:100%"></div></div>
   </div>
-
   <div class="card">
     <h3>⚙️ Settings</h3>
     <div class="row">
-      <select id="pair" onchange="changePair()">
-        <option>EUR/USD</option>
-        <option>GBP/USD</option>
-        <option>USD/JPY</option>
-        <option>XAU/USD</option>
-        <option>BTC/USD</option>
-      </select>
-      <select id="tf">
-        <option value="1">1 Min</option>
-        <option value="5" selected>5 Min</option>
-        <option value="15">15 Min</option>
-        <option value="60">1 Hour</option>
-      </select>
+      <select id="pair" onchange="changePair()"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>XAU/USD</option><option>BTC/USD</option></select>
+      <select id="tf"><option value="1">1 Min</option><option value="5" selected>5 Min</option><option value="15">15 Min</option><option value="60">1 Hour</option></select>
     </div>
     <div class="row">
       <input type="number" id="lot" value="0.01" step="0.01" placeholder="Lot Size">
@@ -119,7 +97,6 @@ select,input{flex:1;padding:12px;border-radius:10px;border:1px solid #333;backgr
       <select id="mode"><option>Scalping</option><option>Day Trading</option></select>
     </div>
   </div>
-
   <div class="card">
     <h3>🎯 Signal</h3>
     <div class="signal wait" id="signal">WAITING FOR SIGNAL...</div>
@@ -130,7 +107,6 @@ select,input{flex:1;padding:12px;border-radius:10px;border:1px solid #333;backgr
     <button class="btn btn-dark" type="button" onclick="lockAgain()">🔒 LOCK BOT</button>
     <p class="small">Trade Smarter. Trade Faster. Trade with Nexon.</p>
   </div>
-
   <div class="card">
     <h3>📜 History</h3>
     <div id="history" style="font-size:13px;color:#aaa">No trades yet. Tap START TRADING.</div>
@@ -138,106 +114,31 @@ select,input{flex:1;padding:12px;border-radius:10px;border:1px solid #333;backgr
 </div>
 
 <script>
-// ===== ALL FUNCTIONS ARE GLOBAL SO BUTTONS MUST WORK =====
-let running = false;
-let timer = null;
-let price = 1.0850;
-let tradeCount = 0;
-
+let running=false;let timer=null;let price=1.0850;let tradeCount=0;
 function unlockBot(){
-  var input = document.getElementById('passInput');
-  var val = input.value.trim().toUpperCase();
-  if(val === "NEXON-V8-VIP" || val === "NEXON" || val === "VIP"){
-    showApp("VIP 👑");
-  } else {
-    document.getElementById('lockError').innerText = "❌ Wrong passkey! Try NEXON-V8-VIP or tap FREE";
-  }
+  var v=document.getElementById('passInput').value.trim().toUpperCase();
+  if(v==="NEXON-V8-VIP"||v==="NEXON"||v==="VIP"){showApp("VIP 👑");}
+  else{document.getElementById('lockError').innerText="❌ Wrong passkey! Try NEXON-V8-VIP or tap FREE";}
 }
-function tryFree(){
-  showApp("FREE PLAN");
-  alert("FREE Plan Activated ✅ - Welcome to Nexon-Algo-V8");
-}
-function buyPlan(plan){
-  showApp(plan + " PLAN");
-  alert(plan + " Plan Selected ✅ - WhatsApp 073 123 4567 to pay & activate");
-}
-function showApp(planName){
-  document.getElementById('lockScreen').style.display = "none";
-  document.getElementById('mainApp').style.display = "block";
-  var b = document.getElementById('planBadge');
-  if(b) b.innerText = planName;
-  window.scrollTo(0,0);
-  loadChart();
-}
-function lockAgain(){
-  running = false;
-  clearInterval(timer);
-  document.getElementById('mainApp').style.display = "none";
-  document.getElementById('lockScreen').style.display = "flex";
-  document.getElementById('passInput').value = "";
-}
-function updatePrice(){
-  price += (Math.random() - 0.5) * 0.001;
-  var p = document.getElementById('price');
-  if(p){
-    var pair = document.getElementById('pair');
-    p.innerText = (pair ? pair.value : "EUR/USD") + " : " + price.toFixed(4);
-  }
-}
+function tryFree(){showApp("FREE PLAN");alert("FREE Plan Activated ✅ - Welcome to Nexon-Algo-V8");}
+function buyPlan(p){showApp(p+" PLAN");alert(p+" Plan Selected ✅ - WhatsApp 073 123 4567 to pay & activate");}
+function showApp(plan){document.getElementById('lockScreen').style.display="none";document.getElementById('mainApp').style.display="block";document.getElementById('planBadge').innerText=plan;window.scrollTo(0,0);loadChart();}
+function lockAgain(){running=false;clearInterval(timer);document.getElementById('mainApp').style.display="none";document.getElementById('lockScreen').style.display="flex";document.getElementById('passInput').value="";}
+function updatePrice(){price+=(Math.random()-0.5)*0.001;var p=document.getElementById('price');if(p){p.innerText=document.getElementById('pair').value+" : "+price.toFixed(4);}}
 function getSignal(){
-  var signals = ["BUY 📈 - STRONG BUY", "SELL 📉 - STRONG SELL", "WAIT ⏳ - NO TRADE"];
-  var s = signals[Math.floor(Math.random()*signals.length)];
-  var el = document.getElementById('signal');
-  el.innerText = s;
-  if(s.indexOf("BUY") !== -1){ el.className="signal buy"; }
-  else if(s.indexOf("SELL") !== -1){ el.className="signal sell"; }
-  else { el.className="signal wait"; }
+  var s=["BUY 📈 - STRONG BUY","SELL 📉 - STRONG SELL","WAIT ⏳ - NO TRADE"][Math.floor(Math.random()*3)];
+  var el=document.getElementById('signal');el.innerText=s;
+  if(s.indexOf("BUY")!==-1){el.className="signal buy";}else if(s.indexOf("SELL")!==-1){el.className="signal sell";}else{el.className="signal wait";}
   updatePrice();
-  if(running){
-    tradeCount++;
-    document.getElementById('trades').innerText = tradeCount;
-    document.getElementById('history').innerHTML = "✅ " + new Date().toLocaleTimeString() + " - " + s + "<br>" + document.getElementById('history').innerHTML;
-  }
-  alert("Nexon Signal: " + s);
+  if(running){tradeCount++;document.getElementById('trades').innerText=tradeCount;document.getElementById('history').innerHTML="✅ "+new Date().toLocaleTimeString()+" - "+s+"<br>"+document.getElementById('history').innerHTML;}
+  alert("Nexon Signal: "+s);
 }
-function startBot(){
-  if(running){ alert("Bot is already running!"); return; }
-  running = true;
-  document.getElementById('status').innerText = "Trading ON ✅ - Bot Running";
-  document.getElementById('status').style.color = "#00ff88";
-  getSignal();
-  timer = setInterval(updatePrice, 2000);
-  alert("NEXON BOT STARTED ✅");
-}
-function stopBot(){
-  running = false;
-  clearInterval(timer);
-  document.getElementById('status').innerText = "Bot Stopped ⏹";
-  document.getElementById('status').style.color = "#ff4444";
-  alert("Bot Stopped");
-}
-function changePair(){
-  updatePrice();
-  loadChart();
-}
-function loadChart(){
-  // Chart loads AFTER unlock, so it cannot freeze the lock buttons
-  try{
-    if(window.TradingView){
-      new TradingView.widget({
-        "width":"100%","height":300,"symbol":"FX:EURUSD","interval":"5","timezone":"Africa/Johannesburg","theme":"dark","style":"1","locale":"en","container_id":"tvChart"
-      });
-    }
-  }catch(e){}
-}
-// Load TradingView in background, never block buttons
-var tv = document.createElement('script');
-tv.src = "https://s3.tradingview.com/tv.js";
-tv.async = true;
-document.head.appendChild(tv);
-
-updatePrice();
-setInterval(updatePrice, 3000);
+function startBot(){if(running){alert("Bot is already running!");return;}running=true;document.getElementById('status').innerText="Trading ON ✅ - Bot Running";document.getElementById('status').style.color="#00ff88";getSignal();timer=setInterval(updatePrice,2000);alert("NEXON BOT STARTED ✅");}
+function stopBot(){running=false;clearInterval(timer);document.getElementById('status').innerText="Bot Stopped ⏹";document.getElementById('status').style.color="#ff4444";alert("Bot Stopped");}
+function changePair(){updatePrice();loadChart();}
+function loadChart(){try{if(window.TradingView){new TradingView.widget({"width":"100%","height":300,"symbol":"FX:EURUSD","interval":"5","timezone":"Africa/Johannesburg","theme":"dark","style":"1","locale":"en","container_id":"tvChart"});}}catch(e){}}
+var tv=document.createElement('script');tv.src="https://s3.tradingview.com/tv.js";tv.async=true;document.head.appendChild(tv);
+updatePrice();setInterval(updatePrice,3000);
 </script>
 </body>
 </html>
